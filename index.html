@@ -11,6 +11,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icon.svg" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --navy: #0B192C;
@@ -72,7 +73,7 @@
       display: flex;
     }
     .view.auth-view {
-      padding-bottom: 24px;
+      padding-bottom: 0;
       background: var(--navy);
     }
 
@@ -118,14 +119,14 @@
 
     /* Auth */
     .auth-hero {
-      padding: 36px 22px 24px;
+      padding: 28px 22px 20px;
       color: var(--white);
     }
     .brand-badge {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .brand-logo {
       width: 44px;
@@ -147,97 +148,134 @@
       letter-spacing: 1px;
     }
     .auth-hero h2 {
-      font-size: 24px;
-      font-weight: 700;
+      font-size: 25px;
+      font-weight: 800;
       margin-bottom: 6px;
     }
     .auth-hero p {
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14.5px;
       line-height: 1.45;
     }
     .auth-sheet {
       flex: 1;
       background: var(--white);
       border-radius: 28px 28px 0 0;
-      padding: 26px 22px 32px;
+      padding: 22px 20px 32px;
     }
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: var(--bg);
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 22px;
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 20px;
     }
     .auth-tab {
       border: none;
       background: transparent;
-      padding: 10px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 14px;
+      padding: 13px 10px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 15px;
       color: var(--muted);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.2s, color 0.2s;
     }
     .auth-tab.active {
       background: var(--navy);
       color: var(--white);
+      box-shadow: 0 4px 12px rgba(11, 25, 44, 0.2);
     }
     .form-group {
       margin-bottom: 16px;
     }
     .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--navy);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
     .input-row {
       display: flex;
       align-items: center;
+      min-height: 52px;
       background: var(--bg);
       border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s;
     }
     .input-row:focus-within {
-      border-color: var(--navy-light);
+      border-color: var(--navy);
       background: var(--white);
+    }
+    .field-ic {
+      padding-left: 14px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      flex: none;
     }
     .input-row select,
     .input-row input {
       border: none;
       background: transparent;
-      padding: 13px 12px;
-      font-size: 15px;
+      padding: 14px 12px;
+      font-size: 16px;
       color: var(--text);
       outline: none;
     }
     .input-row select {
       border-right: 1px solid var(--border);
-      font-weight: 600;
+      font-weight: 700;
       color: var(--navy);
     }
     .input-row input {
       flex: 1;
       width: 100%;
+      min-width: 0;
+    }
+    .eye-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+    }
+    .eye-btn:active {
+      color: var(--navy);
     }
     .btn {
       width: 100%;
       border: none;
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 15px;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.1s, opacity 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
+      min-height: 52px;
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
     }
     .btn:active {
       transform: scale(0.98);
@@ -260,16 +298,20 @@
       font-size: 13px;
       border-radius: 10px;
       width: auto;
+      min-height: 0;
     }
     .hint-box {
-      margin-top: 14px;
+      margin-top: 16px;
       background: var(--accent-soft);
       border: 1px solid #BFDBFE;
       color: var(--navy);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.45;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
     }
     .hint-box code {
       background: var(--white);
@@ -279,11 +321,21 @@
       color: var(--navy-light);
     }
     .error-text {
-      color: var(--danger);
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-top: 8px;
-      min-height: 18px;
+      display: none;
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      color: #B91C1C;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      align-items: center;
+      gap: 8px;
+    }
+    .error-text.show {
+      display: flex;
     }
 
     /* Home */
@@ -1491,83 +1543,133 @@
           <div class="brand-name">SGD</div>
         </div>
         <h2 id="auth-title">Créer un compte</h2>
-        <p id="auth-subtitle">Un code d'invitation valide est obligatoire pour s'inscrire sur SGD.</p>
+        <p id="auth-subtitle">Remplissez vos informations et votre code d'activation pour démarrer.</p>
       </div>
       <div class="auth-sheet">
         <div class="auth-tabs">
-          <button class="auth-tab active" data-auth-tab="signup" onclick="switchAuthTab('signup')">S'inscrire</button>
-          <button class="auth-tab" data-auth-tab="login" onclick="switchAuthTab('login')">Connexion</button>
+          <button type="button" class="auth-tab active" data-auth-tab="signup" onclick="switchAuthTab('signup')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            <span>S'inscrire</span>
+          </button>
+          <button type="button" class="auth-tab" data-auth-tab="login" onclick="switchAuthTab('login')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span>Connexion</span>
+          </button>
         </div>
 
         <!-- Signup Form -->
-        <form id="form-signup" onsubmit="handleSignup(event)">
+        <form id="form-signup" onsubmit="handleSignup(event)" novalidate>
           <div class="form-group">
-            <label>Numéro de téléphone</label>
+            <label for="signup-name">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Nom complet</span>
+            </label>
             <div class="input-row">
-              <select id="signup-prefix">
+              <span class="field-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <input type="text" id="signup-name" placeholder="Ex : Koffi Mensah" autocomplete="name" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-phone">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Numéro de téléphone</span>
+            </label>
+            <div class="input-row">
+              <select id="signup-prefix" aria-label="Indicatif pays">
                 <option value="+228">+228</option>
                 <option value="+221">+221</option>
                 <option value="+225">+225</option>
                 <option value="+229">+229</option>
+                <option value="+226">+226</option>
+                <option value="+223">+223</option>
                 <option value="+33">+33</option>
               </select>
-              <input type="tel" id="signup-phone" placeholder="90 00 00 00" required />
+              <input type="tel" id="signup-phone" inputmode="numeric" pattern="[0-9\s]*" placeholder="90 00 00 00" autocomplete="tel-national" required />
             </div>
           </div>
+
           <div class="form-group">
-            <label>Mot de passe</label>
+            <label for="signup-pass">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Mot de passe</span>
+            </label>
             <div class="input-row">
-              <input type="password" id="signup-pass" placeholder="Au moins 6 caractères" required minlength="6" />
+              <span class="field-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <input type="password" id="signup-pass" placeholder="Choisissez un mot de passe" autocomplete="new-password" required />
+              <button type="button" class="eye-btn" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('signup-pass', this)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
           </div>
+
           <div class="form-group">
-            <label>Confirmer le mot de passe</label>
+            <label for="signup-invite">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              <span>Code d'activation (obligatoire)</span>
+            </label>
             <div class="input-row">
-              <input type="password" id="signup-pass2" placeholder="Répéter le mot de passe" required />
+              <span class="field-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+              <input type="text" id="signup-invite" placeholder="Ex : SGD2026" autocomplete="off" autocapitalize="characters" required />
             </div>
           </div>
-          <div class="form-group">
-            <label>Code d'invitation (obligatoire)</label>
-            <div class="input-row">
-              <input type="text" id="signup-invite" placeholder="Ex: SGD2026" autocomplete="off" />
-            </div>
-          </div>
-          <div id="signup-error" class="error-text"></div>
-          <button type="submit" class="btn btn-primary" style="margin-top:8px;">S'inscrire</button>
+
+          <div id="signup-error" class="error-text" role="alert"></div>
+          <button type="submit" id="btn-signup" class="btn btn-primary" style="margin-top:6px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Créer mon compte</span>
+          </button>
+
           <div class="hint-box">
-            <strong>Codes d'invitation de démonstration :</strong><br />
-            <code>SGD2026</code> · <code>VIP100</code> · <code>DEMO01</code><br />
-            Sans un code valide, l'inscription est strictement bloquée.
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div>Demandez votre <strong>code d'activation</strong> à votre responsable pour créer votre compte.</div>
           </div>
         </form>
 
         <!-- Login Form -->
-        <form id="form-login" style="display:none;" onsubmit="handleLogin(event)">
+        <form id="form-login" style="display:none;" onsubmit="handleLogin(event)" novalidate>
           <div class="form-group">
-            <label>Numéro de téléphone</label>
+            <label for="login-phone">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Numéro de téléphone</span>
+            </label>
             <div class="input-row">
-              <select id="login-prefix">
+              <select id="login-prefix" aria-label="Indicatif pays">
                 <option value="+228">+228</option>
                 <option value="+221">+221</option>
                 <option value="+225">+225</option>
                 <option value="+229">+229</option>
+                <option value="+226">+226</option>
+                <option value="+223">+223</option>
                 <option value="+33">+33</option>
               </select>
-              <input type="tel" id="login-phone" placeholder="90 00 00 00" required />
+              <input type="tel" id="login-phone" inputmode="numeric" pattern="[0-9\s]*" placeholder="90 00 00 00" autocomplete="tel-national" required />
             </div>
           </div>
+
           <div class="form-group">
-            <label>Mot de passe</label>
+            <label for="login-pass">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Mot de passe</span>
+            </label>
             <div class="input-row">
-              <input type="password" id="login-pass" placeholder="Votre mot de passe" required />
+              <span class="field-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <input type="password" id="login-pass" placeholder="Votre mot de passe" autocomplete="current-password" required />
+              <button type="button" class="eye-btn" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('login-pass', this)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
           </div>
-          <div id="login-error" class="error-text"></div>
-          <button type="submit" class="btn btn-primary" style="margin-top:8px;">Se connecter</button>
-          <button type="button" class="btn btn-accent" style="margin-top:10px;" onclick="loginAsDemo()">Accès démo rapide</button>
+
+          <div id="login-error" class="error-text" role="alert"></div>
+          <button type="submit" id="btn-login" class="btn btn-primary" style="margin-top:6px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span>Se connecter</span>
+          </button>
+
           <div class="hint-box">
-            <strong>Compte démo :</strong> <code>+228 90000000</code> · Mot de passe : <code>123456</code><br />
-            Ou passe sur <strong>S'inscrire</strong> avec un code d'invitation valide (<code>SGD2026</code>).
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div>Mot de passe oublié ? Contactez votre responsable pour le retrouver facilement.</div>
           </div>
         </form>
       </div>
@@ -2250,8 +2352,30 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'ssdm_app_state_v1';
-    const DEFAULT_INVITE_CODES = ['SGD2026', 'VIP100', 'DEMO01'];
+    // =========================================================================
+    // CONFIGURATION SUPABASE — Remplacez par l'URL et la clé anon de votre projet
+    // (Supabase Dashboard -> Project Settings -> API)
+    // =========================================================================
+    const SUPABASE_URL = 'https://ybcmoujwfrqxmcvubhgn.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InliY21vdWp3ZnJxeG1jdnViaGduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNDA2MTIsImV4cCI6MjExMzcxNjYxMn0.aDAXtezGW4ikMR_fJRvHeiezvqP3s_AOlipV40Ip5Mo';
+
+    const STORAGE_KEY = 'sgd_session_v2';
+
+    let _sbClient = null;
+    function getSupabaseClient() {
+      if (_sbClient) return _sbClient;
+      if (
+        !window.supabase ||
+        !SUPABASE_URL ||
+        !SUPABASE_ANON_KEY ||
+        SUPABASE_URL.startsWith('VOTRE_') ||
+        SUPABASE_ANON_KEY.startsWith('VOTRE_')
+      ) {
+        return null;
+      }
+      _sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      return _sbClient;
+    }
 
     const TIERS = [
       { id: 'tmp', name: 'Membre Temporaire', short: 'Temporaire', quota: 5, reward: 80, desc: 'La période de stage pour les stagiaires est de 4 jours. Cinq commandes doivent être effectuées chaque jour.' },
@@ -2336,31 +2460,28 @@
       },
     ];
 
-    const DEMO_PHONE = '+22890000000';
-    function ensureDemoUser(st) {
-      if (!st.users[DEMO_PHONE]) {
-        st.users[DEMO_PHONE] = {
-          phone: DEMO_PHONE,
-          pass: '123456',
-          ref: '241535260',
-          inviteCode: 'SGD2026',
-          invitedBy: 'SYSTEM',
-          tierId: 'tmp',
-          position: '',
-          teamA: 0,
-          teamTotal: 0,
-          balance: 2000,
-          profits: 400,
-          dailyRevenue: 160,
-          monthlyRevenue: 400,
-          totalWithdraws: 0,
-          ordersDone: 2,
-          transactions: [
-            { id: 'D100001', type: 'deposit', label: 'Dépôt initial démo', amount: 2000, status: 'done', date: '2026-12-24 10:00:00' },
-          ],
-        };
-      }
-      return st;
+    function mapClientRow(row) {
+      if (!row) return null;
+      return {
+        id: row.id,
+        nomComplet: row.nom_complet,
+        phone: row.telephone,
+        activationCode: row.activation_code,
+        isActive: row.is_active !== false,
+        ref: row.ref || String(row.id || '').slice(0, 8).toUpperCase(),
+        inviteCode: row.invite_code || row.activation_code,
+        tierId: row.tier_id || 'tmp',
+        position: row.position || '',
+        teamA: Number(row.team_a || 0),
+        teamTotal: Number(row.team_total || 0),
+        balance: Number(row.balance || 0),
+        profits: Number(row.profits || 0),
+        dailyRevenue: Number(row.daily_revenue || 0),
+        monthlyRevenue: Number(row.monthly_revenue || 0),
+        totalWithdraws: Number(row.total_withdraws || 0),
+        ordersDone: Number(row.orders_done || 0),
+        transactions: Array.isArray(row.transactions) ? row.transactions : [],
+      };
     }
 
     function loadState() {
@@ -2369,18 +2490,18 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) st = JSON.parse(raw);
       } catch (e) {}
-      if (!st) {
+      if (!st || typeof st !== 'object') {
         st = {
-          users: {},
-          validCodes: [...DEFAULT_INVITE_CODES],
-          currentPhone: null,
+          currentUser: null,
           selectedTier: 'tmp',
           selectedChannel: 'S-X',
           historyFilter: 'all',
         };
       }
       if (!st.selectedChannel) st.selectedChannel = 'S-X';
-      return ensureDemoUser(st);
+      if (!st.selectedTier) st.selectedTier = 'tmp';
+      if (!st.historyFilter) st.historyFilter = 'all';
+      return st;
     }
 
     let state = loadState();
@@ -2391,23 +2512,39 @@
       } catch (e) {}
     }
 
-    function loginAsDemo() {
-      ensureDemoUser(state);
-      state.currentPhone = DEMO_PHONE;
-      saveState();
-      showToast('Connecté au compte démo !');
-      navigate('home');
+    function getCurrentUser() {
+      return state.currentUser && state.currentUser.id ? state.currentUser : null;
     }
 
-    function getCurrentUser() {
-      return state.currentPhone ? state.users[state.currentPhone] : null;
+    async function syncClientToSupabase() {
+      const user = getCurrentUser();
+      const sb = getSupabaseClient();
+      if (!user || !sb) return;
+      try {
+        await sb
+          .from('clients')
+          .update({
+            tier_id: user.tierId,
+            position: user.position,
+            team_a: user.teamA,
+            team_total: user.teamTotal,
+            balance: user.balance,
+            profits: user.profits,
+            daily_revenue: user.dailyRevenue,
+            monthly_revenue: user.monthlyRevenue,
+            total_withdraws: user.totalWithdraws,
+            orders_done: user.ordersDone,
+            transactions: user.transactions,
+          })
+          .eq('id', user.id);
+      } catch (e) {}
     }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2200);
+      setTimeout(() => el.classList.remove('show'), 2400);
     }
 
     function openModal(title, body, extraHtml = '') {
@@ -2425,8 +2562,8 @@
       const user = getCurrentUser();
       if (!user) return;
       openModal(
-        'Mon code d\'invitation',
-        'Partagez ce code pour permettre à de nouveaux membres de s\'inscrire sur SGD.',
+        'Mon code d\'activation',
+        'Voici votre code enregistré sur votre compte SGD.',
         `<div style="background:var(--bg);padding:12px;border-radius:12px;font-size:20px;font-weight:800;letter-spacing:2px;color:var(--navy);margin-bottom:14px;">${user.inviteCode}</div>
          <button class="btn btn-accent" style="margin-bottom:10px;" onclick="copyCode('${user.inviteCode}')">Copier le code</button>`
       );
@@ -2473,6 +2610,31 @@
       document.getElementById('modal').classList.remove('open');
     }
 
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+      btn.innerHTML = show
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+
+    function setAuthError(elId, message) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!message) {
+        el.innerHTML = '';
+        el.classList.remove('show');
+        return;
+      }
+      el.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex:none;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>${message}</span>`;
+      el.classList.add('show');
+    }
+
     function switchAuthTab(tab) {
       document.querySelectorAll('.auth-tab').forEach(b => b.classList.toggle('active', b.dataset.authTab === tab));
       document.getElementById('form-signup').style.display = tab === 'signup' ? 'block' : 'none';
@@ -2480,86 +2642,196 @@
       document.getElementById('auth-title').textContent = tab === 'signup' ? 'Créer un compte' : 'Connexion';
       document.getElementById('auth-subtitle').textContent =
         tab === 'signup'
-          ? "Un code d'invitation valide est obligatoire pour s'inscrire sur SGD."
-          : 'Connectez-vous à votre espace membre SGD.';
-      document.getElementById('signup-error').textContent = '';
-      document.getElementById('login-error').textContent = '';
+          ? "Remplissez vos informations et votre code d'activation pour démarrer."
+          : 'Entrez votre numéro de téléphone et votre mot de passe.';
+      setAuthError('signup-error', '');
+      setAuthError('login-error', '');
     }
 
-    function handleSignup(e) {
+    async function handleSignup(e) {
       e.preventDefault();
+      setAuthError('signup-error', '');
+
+      const fullName = document.getElementById('signup-name').value.trim();
       const prefix = document.getElementById('signup-prefix').value;
-      const phone = document.getElementById('signup-phone').value.replace(/\s+/g, '');
+      const digits = document.getElementById('signup-phone').value.replace(/\D+/g, '');
       const pass = document.getElementById('signup-pass').value;
-      const pass2 = document.getElementById('signup-pass2').value;
       const invite = document.getElementById('signup-invite').value.trim().toUpperCase();
-      const err = document.getElementById('signup-error');
 
+      if (!fullName) {
+        setAuthError('signup-error', 'Veuillez entrer votre nom complet.');
+        return;
+      }
+      if (!digits || digits.length < 6) {
+        setAuthError('signup-error', 'Veuillez entrer un numéro de téléphone valide.');
+        return;
+      }
+      if (!pass) {
+        setAuthError('signup-error', 'Veuillez choisir un mot de passe.');
+        return;
+      }
       if (!invite) {
-        err.textContent = "Inscription bloquée : le code d'invitation est obligatoire.";
-        return;
-      }
-      if (!state.validCodes.includes(invite)) {
-        err.textContent = "Code d'invitation invalide. Essayez SGD2026, VIP100 ou DEMO01.";
-        return;
-      }
-      if (pass !== pass2) {
-        err.textContent = 'Les mots de passe ne correspondent pas.';
-        return;
-      }
-      const fullPhone = prefix + phone;
-      if (state.users[fullPhone]) {
-        err.textContent = 'Ce numéro est déjà inscrit. Utilisez l\'onglet Connexion.';
+        setAuthError('signup-error', "Code d'activation invalide ou déjà utilisé");
         return;
       }
 
-      const personalCode = 'SGD' + Math.floor(1000 + Math.random() * 9000);
-      state.validCodes.push(personalCode);
-      state.users[fullPhone] = {
-        phone: fullPhone,
-        pass,
-        ref: 'M' + Date.now().toString().slice(-8),
-        inviteCode: personalCode,
-        invitedBy: invite,
-        tierId: 'tmp',
-        position: '',
-        teamA: 0,
-        teamTotal: 0,
-        balance: 0,
-        profits: 0,
-        dailyRevenue: 0,
-        monthlyRevenue: 0,
-        totalWithdraws: 0,
-        ordersDone: 0,
-        transactions: [],
-      };
-      state.currentPhone = fullPhone;
-      saveState();
-      showToast('Inscription réussie ! Bienvenue sur SGD.');
-      navigate('home');
+      const sb = getSupabaseClient();
+      if (!sb) {
+        setAuthError('signup-error', 'Base de données non configurée : renseignez SUPABASE_URL et SUPABASE_ANON_KEY dans index.html.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-signup');
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Vérification en cours...</span>';
+
+      try {
+        // 1. Vérifier que le code d'activation existe et n'est pas utilisé (is_used = false)
+        const { data: codeRow, error: codeErr } = await sb
+          .from('activation_codes')
+          .select('id, code, is_used')
+          .eq('code', invite)
+          .maybeSingle();
+
+        if (codeErr) {
+          setAuthError('signup-error', 'Impossible de vérifier le code. Vérifiez votre connexion internet.');
+          return;
+        }
+        if (!codeRow || codeRow.is_used === true) {
+          setAuthError('signup-error', "Code d'activation invalide ou déjà utilisé");
+          return;
+        }
+
+        const fullPhone = prefix + digits;
+
+        // 2. Vérifier si le numéro existe déjà
+        const { data: existingClient, error: existErr } = await sb
+          .from('clients')
+          .select('id')
+          .eq('telephone', fullPhone)
+          .maybeSingle();
+
+        if (existErr) {
+          setAuthError('signup-error', 'Erreur lors de la vérification du numéro. Réessayez.');
+          return;
+        }
+        if (existingClient) {
+          setAuthError('signup-error', 'Ce numéro est déjà inscrit. Appuyez sur Connexion.');
+          return;
+        }
+
+        // 3. Enregistrer le client avec le mot de passe EXACTEMENT EN TEXTE CLAIR
+        const ref = 'M' + Date.now().toString().slice(-8);
+        const personalInviteCode = 'SGD' + Math.floor(1000 + Math.random() * 9000);
+        const { data: createdClient, error: insertErr } = await sb
+          .from('clients')
+          .insert([
+            {
+              nom_complet: fullName,
+              telephone: fullPhone,
+              mot_de_passe: pass,
+              activation_code: invite,
+              is_active: true,
+              ref,
+              invite_code: personalInviteCode,
+              tier_id: 'tmp',
+              position: '',
+              team_a: 0,
+              team_total: 0,
+              balance: 0,
+              profits: 0,
+              daily_revenue: 0,
+              monthly_revenue: 0,
+              total_withdraws: 0,
+              orders_done: 0,
+              transactions: [],
+            },
+          ])
+          .select()
+          .single();
+
+        if (insertErr || !createdClient) {
+          setAuthError('signup-error', "Impossible de créer le compte : " + (insertErr?.message || 'erreur inconnue'));
+          return;
+        }
+
+        // 4. Marquer le code d'activation comme utilisé (is_used = true) avec used_by_phone
+        await sb
+          .from('activation_codes')
+          .update({ is_used: true, used_by_phone: fullPhone })
+          .eq('id', codeRow.id);
+
+        state.currentUser = mapClientRow(createdClient);
+        saveState();
+        showToast('Compte créé ! Bienvenue sur SGD.');
+        navigate('home');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+      }
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
-      const prefix = document.getElementById('login-prefix').value;
-      const phone = document.getElementById('login-phone').value.replace(/\s+/g, '');
-      const pass = document.getElementById('login-pass').value;
-      const fullPhone = prefix + phone;
-      const err = document.getElementById('login-error');
+      setAuthError('login-error', '');
 
-      const user = state.users[fullPhone];
-      if (!user || user.pass !== pass) {
-        err.textContent = 'Numéro ou mot de passe incorrect.';
+      const prefix = document.getElementById('login-prefix').value;
+      const digits = document.getElementById('login-phone').value.replace(/\D+/g, '');
+      const pass = document.getElementById('login-pass').value;
+
+      if (!digits || digits.length < 6) {
+        setAuthError('login-error', 'Veuillez entrer votre numéro de téléphone.');
         return;
       }
-      state.currentPhone = fullPhone;
-      saveState();
-      showToast('Connexion réussie !');
-      navigate('home');
+      if (!pass) {
+        setAuthError('login-error', 'Veuillez entrer votre mot de passe.');
+        return;
+      }
+
+      const sb = getSupabaseClient();
+      if (!sb) {
+        setAuthError('login-error', 'Base de données non configurée : renseignez SUPABASE_URL et SUPABASE_ANON_KEY dans index.html.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-login');
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Connexion en cours...</span>';
+
+      try {
+        const fullPhone = prefix + digits;
+        // Comparaison directe de texte (telephone = saisie ET mot_de_passe = saisie ET is_active = true)
+        const { data: client, error: loginErr } = await sb
+          .from('clients')
+          .select('*')
+          .eq('telephone', fullPhone)
+          .eq('mot_de_passe', pass)
+          .eq('is_active', true)
+          .maybeSingle();
+
+        if (loginErr) {
+          setAuthError('login-error', 'Connexion impossible. Vérifiez votre connexion internet.');
+          return;
+        }
+        if (!client) {
+          setAuthError('login-error', 'Numéro de téléphone ou mot de passe incorrect.');
+          return;
+        }
+
+        state.currentUser = mapClientRow(client);
+        saveState();
+        showToast('Connexion réussie !');
+        navigate('home');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+      }
     }
 
     function handleLogout() {
-      state.currentPhone = null;
+      state.currentUser = null;
       saveState();
       navigate('auth');
     }
@@ -2619,6 +2891,7 @@
         date: formatNow(),
       });
       saveState();
+      syncClientToSupabase();
       renderAll();
       showToast(`+${tier.reward} XOF ajoutés à votre solde !`);
     }
@@ -2688,6 +2961,7 @@
         date: formatNow(),
       });
       saveState();
+      syncClientToSupabase();
       document.getElementById('deposit-input').value = '';
       openModal('Dépôt confirmé', `${amount} XOF ont été crédités via Canal ${state.selectedChannel}.`);
       navigate('profile');
@@ -2725,6 +2999,7 @@
         date: formatNow(),
       });
       saveState();
+      syncClientToSupabase();
       document.getElementById('withdraw-input').value = '';
       openModal('Confirmation', `Votre demande de retrait de ${amount} XOF vers ${method} a été enregistrée (en cours de traitement).`);
       renderAll();
@@ -2823,6 +3098,7 @@
       }
       user.position = pos.title;
       saveState();
+      syncClientToSupabase();
       renderAll();
       openInfoModal('Candidature enregistrée', `Votre candidature au poste de ${pos.title} a été soumise.`);
     }
@@ -2872,13 +3148,21 @@
       }).join('');
     }
 
+    function getInitials(name, fallbackPhone) {
+      if (name && name.trim()) {
+        const parts = name.trim().split(/\s+/);
+        return parts.slice(0, 2).map(p => p[0].toUpperCase()).join('');
+      }
+      return (fallbackPhone || 'SG').slice(-2);
+    }
+
     function renderAll() {
       const user = getCurrentUser();
       if (!user) return;
       const tier = getUserTier(user);
 
       // Home
-      document.getElementById('home-tier-name').textContent = tier.name;
+      document.getElementById('home-tier-name').textContent = user.nomComplet || tier.name;
       document.getElementById('home-balance').textContent = user.balance;
       document.getElementById('home-daily').textContent = user.ordersDone;
       document.getElementById('home-quota').textContent = tier.quota;
@@ -2924,9 +3208,9 @@
       document.getElementById('orders-list').innerHTML = ordersHtml;
 
       // Profile
-      document.getElementById('profile-phone').textContent = user.ref || user.phone;
-      document.getElementById('profile-avatar').textContent = (user.phone || 'SG').slice(-2);
-      document.getElementById('profile-tier').textContent = tier.name;
+      document.getElementById('profile-phone').textContent = user.nomComplet || user.phone;
+      document.getElementById('profile-avatar').textContent = getInitials(user.nomComplet, user.phone);
+      document.getElementById('profile-tier').textContent = `${tier.name} · ${user.phone}`;
       document.getElementById('profile-position').textContent = user.position || 'Aucun poste actuel';
       document.getElementById('profile-balance').textContent = user.balance;
       document.getElementById('stat-profits').textContent = user.profits;
@@ -2941,12 +3225,34 @@
       renderHistory();
     }
 
-    // Boot
-    if (getCurrentUser()) {
+    async function bootApp() {
+      const savedUser = getCurrentUser();
+      if (!savedUser) {
+        navigate('auth');
+        return;
+      }
+
+      const sb = getSupabaseClient();
+      if (sb) {
+        try {
+          const { data: fresh } = await sb
+            .from('clients')
+            .select('*')
+            .eq('id', savedUser.id)
+            .eq('is_active', true)
+            .maybeSingle();
+          if (!fresh) {
+            handleLogout();
+            return;
+          }
+          state.currentUser = mapClientRow(fresh);
+          saveState();
+        } catch (e) {}
+      }
       navigate('home');
-    } else {
-      navigate('auth');
     }
+
+    bootApp();
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

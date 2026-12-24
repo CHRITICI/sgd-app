@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sgd-cache-v3';
+const CACHE_NAME = 'sgd-cache-v4';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -17,6 +17,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = event.request.url || '';
+  if (url.includes('supabase.co') || url.includes('jsdelivr.net')) return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {
