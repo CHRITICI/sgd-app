@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SGD — Application Web</title>
+  <style>
+    :root {
+      --navy: #0B192C;
+      --navy-2: #122640;
+      --navy-light: #1E3A5F;
+      --accent: #3B82F6;
+      --accent-soft: #EFF6FF;
+      --gold: #D4AF37;
+      --gold-soft: #FEF9E7;
+      --white: #FFFFFF;
+      --bg: #F4F6F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --success: #10B981;
+      --danger: #EF4444;
+      --warning: #F59E0B;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(11, 25, 44, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #060E1A;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+    .view.active {
+      display: flex;
+    }
+    .view.auth-view {
+      padding-bottom: 24px;
+      background: var(--navy);
+    }
+
+    /* Header bars */
+    .top-bar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .top-bar.light {
+      background: var(--white);
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-bar h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: inherit;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .top-bar.light .icon-btn {
+      background: var(--bg);
+      color: var(--navy);
+    }
+
+    /* Auth */
+    .auth-hero {
+      padding: 36px 22px 24px;
+      color: var(--white);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB, #0F294A);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      color: var(--white);
+    }
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .auth-hero h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .auth-hero p {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .auth-sheet {
+      flex: 1;
+      background: var(--white);
+      border-radius: 28px 28px 0 0;
+      padding: 26px 22px 32px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 22px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .input-row:focus-within {
+      border-color: var(--navy-light);
+      background: var(--white);
+    }
+    .input-row select,
+    .input-row input {
+      border: none;
+      background: transparent;
+      padding: 13px 12px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+    }
+    .input-row select {
+      border-right: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .input-row input {
+      flex: 1;
+      width: 100%;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-accent {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+    .btn-blue {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+      width: auto;
+    }
+    .hint-box {
+      margin-top: 14px;
+      background: var(--accent-soft);
+      border: 1px solid #BFDBFE;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .hint-box code {
+      background: var(--white);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--navy-light);
+    }
+    .error-text {
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* Home */
+    .home-hero {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 16px 18px 28px;
+      border-radius: 0 0 28px 28px;
+    }
+    .ticker {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .ticker span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .home-hero h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .home-hero .subtitle {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 18px;
+    }
+    .promo-card {
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      position: relative;
+    }
+    .promo-card .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .promo-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .promo-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .section-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 14px 16px 0;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px 10px;
+    }
+    .quick-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .quick-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      border: 1px solid #DBEAFE;
+    }
+
+    /* Balance strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-box .val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .stat-box .lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Tasks / Orders */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .order-item:last-child {
+      border-bottom: none;
+    }
+    .order-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .order-info p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .reward-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    /* Messages */
+    .msg-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 12px 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .msg-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .msg-body h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .msg-body p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Member */
+    .member-hero {
+      background: linear-gradient(160deg, var(--navy) 0%, #1B3B6F 100%);
+      color: var(--white);
+      padding: 24px 18px 26px;
+      text-align: center;
+    }
+    .member-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .tier-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px 4px;
+    }
+    .tier-chip {
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tier-chip.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    table.tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    table.tier-table th,
+    table.tier-table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    table.tier-table th {
+      color: var(--muted);
+      font-weight: 600;
+      background: var(--bg);
+    }
+
+    /* Profile */
+    .profile-header {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 22px 18px 56px;
+    }
+    .profile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .profile-user {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .pill-light {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+    .credit-card {
+      background: var(--white);
+      border-radius: 18px;
+      margin: -38px 16px 0;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 2;
+    }
+    .credit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .score-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: conic-gradient(var(--navy) 0% 80%, var(--border) 80% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-inner {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-inner strong {
+      font-size: 20px;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .score-inner span {
+      font-size: 9.5px;
+      color: var(--success);
+      font-weight: 700;
+    }
+    .btn-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Fund history */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 16px 6px;
+      overflow-x: auto;
+    }
+    .filter-tab {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-tab.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .tx-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 10px 16px 0;
+      box-shadow: var(--shadow);
+    }
+    .tx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .tx-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .status-badge.done {
+      background: #ECFDF5;
+      color: var(--success);
+    }
+    .status-badge.pending {
+      background: #FFFBEB;
+      color: var(--warning);
+    }
+
+    /* Preset amounts */
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .amount-btn {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .amount-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      display: none;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px 10px;
+      z-index: 30;
+    }
+    .bottom-nav.show {
+      display: grid;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-item .nav-ic {
+      font-size: 20px;
+    }
+    .nav-item.active {
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .nav-dot {
+      position: absolute;
+      top: -1px;
+      right: 22%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 14, 26, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-box h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .modal-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- AUTH VIEW -->
+    <section id="view-auth" class="view auth-view active">
+      <div class="auth-hero">
+        <div class="brand-badge">
+          <div class="brand-logo">SGD</div>
+          <div class="brand-name">SGD</div>
+        </div>
+        <h2 id="auth-title">Créer un compte</h2>
+        <p id="auth-subtitle">Un code d'invitation valide est obligatoire pour s'inscrire sur SGD.</p>
+      </div>
+      <div class="auth-sheet">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="signup" onclick="switchAuthTab('signup')">S'inscrire</button>
+          <button class="auth-tab" data-auth-tab="login" onclick="switchAuthTab('login')">Connexion</button>
+        </div>
+
+        <!-- Signup Form -->
+        <form id="form-signup" onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label>Numéro de téléphone</label>
+            <div class="input-row">
+              <select id="signup-prefix">
+                <option value="+228">+228</option>
+                <option value="+221">+221</option>
+                <option value="+225">+225</option>
+                <option value="+229">+229</option>
+                <option value="+33">+33</option>
+              </select>
+              <input type="tel" id="signup-phone" placeholder="90 00 00 00" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Mot de passe</label>
+            <div class="input-row">
+              <input type="password" id="signup-pass" placeholder="Au moins 6 caractères" required minlength="6" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirmer le mot de passe</label>
+            <div class="input-row">
+              <input type="password" id="signup-pass2" placeholder="Répéter le mot de passe" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Code d'invitation (obligatoire)</label>
+            <div class="input-row">
+              <input type="text" id="signup-invite" placeholder="Ex: SGD2026" autocomplete="off" />
+            </div>
+          </div>
+          <div id="signup-error" class="error-text"></div>
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;">S'inscrire</button>
+          <div class="hint-box">
+            <strong>Codes d'invitation de démonstration :</strong><br />
+            <code>SGD2026</code> · <code>VIP100</code> · <code>DEMO01</code><br />
+            Sans un code valide, l'inscription est strictement bloquée.
+          </div>
+        </form>
+
+        <!-- Login Form -->
+        <form id="form-login" style="display:none;" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Numéro de téléphone</label>
+            <div class="input-row">
+              <select id="login-prefix">
+                <option value="+228">+228</option>
+                <option value="+221">+221</option>
+                <option value="+225">+225</option>
+                <option value="+229">+229</option>
+                <option value="+33">+33</option>
+              </select>
+              <input type="tel" id="login-phone" placeholder="90 00 00 00" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Mot de passe</label>
+            <div class="input-row">
+              <input type="password" id="login-pass" placeholder="Votre mot de passe" required />
+            </div>
+          </div>
+          <div id="login-error" class="error-text"></div>
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;">Se connecter</button>
+          <button type="button" class="btn btn-accent" style="margin-top:10px;" onclick="loginAsDemo()">Accès démo rapide</button>
+          <div class="hint-box">
+            <strong>Compte démo :</strong> <code>+228 90000000</code> · Mot de passe : <code>123456</code><br />
+            Ou passe sur <strong>S'inscrire</strong> avec un code d'invitation valide (<code>SGD2026</code>).
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view">
+      <div class="home-hero">
+        <div class="ticker">
+          <span>📢</span>
+          <span>Bienvenue sur SGD — Plateforme officielle. Invitez votre équipe avec votre code unique.</span>
+        </div>
+        <h2>Bonjour, <span id="home-tier-name">Membre Temporaire</span></h2>
+        <div class="subtitle">Bienvenue sur SGD, gérez vos commandes et suivez vos revenus en temps réel.</div>
+        <div class="promo-card">
+          <div class="tag">NOUVEAU</div>
+          <h3>Promotion &amp; plus de revenus !</h3>
+          <p>Effectuez vos commandes quotidiennes pour augmenter votre solde XOF.</p>
+          <button class="btn btn-primary" onclick="navigate('orders')">Aller aux commandes →</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">Aperçu rapide</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="val"><span id="home-balance">0</span> XOF</div>
+            <div class="lbl">Solde disponible</div>
+          </div>
+          <div class="stat-box">
+            <div class="val"><span id="home-daily">0</span> / <span id="home-quota">5</span></div>
+            <div class="lbl">Commandes du jour</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">Services</div>
+        <div class="quick-grid">
+          <button class="quick-item" onclick="openInfoModal('À propos de SGD', 'SGD est une plateforme web mobile dédiée à la gestion des commandes, des niveaux membres et du suivi financier.')">
+            <div class="quick-icon">🏢</div>
+            <span>À propos</span>
+          </button>
+          <button class="quick-item" onclick="navigate('member')">
+            <div class="quick-icon">🎁</div>
+            <span>Avantages membres</span>
+          </button>
+          <button class="quick-item" onclick="openInfoModal('Produits Financiers', 'Des offres de rendement et bonus de niveau seront disponibles prochainement pour les membres V1 à V6.')">
+            <div class="quick-icon">📈</div>
+            <span>Produits financiers</span>
+          </button>
+          <button class="quick-item" onclick="navigate('orders')">
+            <div class="quick-icon">💼</div>
+            <span>Gestion des postes</span>
+          </button>
+          <button class="quick-item" onclick="openInviteModal()">
+            <div class="quick-icon">👥</div>
+            <span>Développer l'équipe</span>
+          </button>
+          <button class="quick-item" onclick="navigate('deposit')">
+            <div class="quick-icon">💳</div>
+            <span>Dépôt</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="font-weight:700;font-size:14px;color:var(--navy);">Installer l'application</div>
+          <div style="font-size:12px;color:var(--muted);">Ajoutez SGD sur votre écran d'accueil.</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="navigate('install')">Guide</button>
+      </div>
+    </section>
+
+    <!-- ORDERS VIEW -->
+    <section id="view-orders" class="view">
+      <div class="top-bar">
+        <span></span>
+        <h1>Commandes quotidiennes</h1>
+        <span></span>
+      </div>
+      <div class="section-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:13px;color:var(--muted);">Progression du jour</div>
+            <div style="font-size:20px;font-weight:800;color:var(--navy);"><span id="orders-done">0</span> / <span id="orders-quota">5</span></div>
+          </div>
+          <div class="reward-pill">+<span id="orders-reward">80</span> XOF / commande</div>
+        </div>
+        <div class="progress-bar"><div id="orders-progress" class="progress-fill" style="width:0%;"></div></div>
+        <div style="font-size:12px;color:var(--muted);">Gain potentiel restant aujourd'hui : <strong id="orders-remaining">400</strong> XOF</div>
+      </div>
+
+      <div class="section-card" id="orders-list"></div>
+    </section>
+
+    <!-- MESSAGES VIEW -->
+    <section id="view-messages" class="view">
+      <div class="top-bar">
+        <span></span>
+        <h1>Messages</h1>
+        <span></span>
+      </div>
+      <div class="msg-card" onclick="openInfoModal('Système', 'Votre compte SGD est actif. Pensez à vérifier votre solde et vos commandes chaque jour.')">
+        <div class="msg-icon">🔔</div>
+        <div class="msg-body">
+          <h4>Système</h4>
+          <p>Bienvenue sur votre espace SGD</p>
+        </div>
+      </div>
+      <div class="msg-card" onclick="openInfoModal('Corporate', 'La nouvelle interface bleu nuit & blanc est désormais active sur tous les appareils.')">
+        <div class="msg-icon">🏛️</div>
+        <div class="msg-body">
+          <h4>Corporate</h4>
+          <p>Mise à jour de la plateforme SGD</p>
+        </div>
+      </div>
+      <div class="msg-card" onclick="openInviteModal()">
+        <div class="msg-icon">💼</div>
+        <div class="msg-body">
+          <h4>Responsable marketing</h4>
+          <p>Partagez votre code d'invitation pour inviter des membres</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBER VIEW -->
+    <section id="view-member" class="view">
+      <div class="member-hero">
+        <div class="member-badge">👑</div>
+        <h2 style="font-size:20px;font-weight:800;">Niveau <span id="member-current">Membre Temporaire</span></h2>
+        <div class="pill-light">Niveau actuel</div>
+      </div>
+      <div class="tier-chips" id="tier-chips"></div>
+      <div class="section-card" id="tier-detail"></div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" class="view">
+      <div class="profile-header">
+        <div class="profile-top">
+          <div class="profile-user">
+            <div class="avatar" id="profile-avatar">S</div>
+            <div>
+              <div style="font-size:18px;font-weight:800;" id="profile-phone">--</div>
+              <div class="pill-light" id="profile-tier">Membre Temporaire</div>
+            </div>
+          </div>
+          <button class="icon-btn" title="Déconnexion" onclick="handleLogout()">⎋</button>
+        </div>
+      </div>
+
+      <div class="credit-card">
+        <div class="credit-row">
+          <div>
+            <div style="font-size:12px;color:var(--muted);font-weight:600;">Solde du compte</div>
+            <div style="font-size:26px;font-weight:800;color:var(--navy);"><span id="profile-balance">0</span> <span style="font-size:14px;">XOF</span></div>
+          </div>
+          <div class="score-ring">
+            <div class="score-inner">
+              <strong>80</strong>
+              <span>Excellent</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="val"><span id="stat-profits">0</span></div>
+            <div class="lbl">Profits totaux</div>
+          </div>
+          <div class="stat-box">
+            <div class="val"><span id="stat-daily">0</span></div>
+            <div class="lbl">Revenus quotidiens</div>
+          </div>
+          <div class="stat-box">
+            <div class="val"><span id="stat-monthly">0</span></div>
+            <div class="lbl">Revenus mensuels</div>
+          </div>
+          <div class="stat-box">
+            <div class="val"><span id="stat-withdraws">0</span></div>
+            <div class="lbl">Retraits totaux</div>
+          </div>
+        </div>
+        <div class="btn-pair">
+          <button class="btn btn-accent" onclick="navigate('deposit')">Dépôt</button>
+          <button class="btn btn-primary" onclick="navigate('withdraw')">Retrait</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="list-row" onclick="navigate('history')">
+          <span>📊 Historique des fonds</span><span>›</span>
+        </div>
+        <div class="list-row" onclick="openInviteModal()">
+          <span>👥 Mon code d'invitation</span><span>›</span>
+        </div>
+        <div class="list-row" onclick="openInfoModal('Certificat d\'enregistrement', 'SGD — Compte vérifié. Référence membre : ' + (state.currentUser ? state.currentUser.ref : ''))">
+          <span>📜 Certificat d'enregistrement</span><span>›</span>
+        </div>
+        <div class="list-row" onclick="navigate('install')">
+          <span>📲 Guide d'installation</span><span>›</span>
+        </div>
+        <div class="list-row" style="color:var(--danger);" onclick="handleLogout()">
+          <span>🚪 Se déconnecter</span><span>›</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOSIT VIEW -->
+    <section id="view-deposit" class="view">
+      <div class="top-bar">
+        <button class="icon-btn" onclick="navigate('profile')">‹</button>
+        <h1>Dépôt</h1>
+        <span></span>
+      </div>
+      <div class="section-card">
+        <div class="section-title">Choisir un montant (XOF)</div>
+        <div class="amount-grid">
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 2000, this)">2 000</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 5000, this)">5 000</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 10000, this)">10 000</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 20000, this)">20 000</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 50000, this)">50 000</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 100000, this)">100 000</button>
+        </div>
+        <div class="form-group">
+          <label>Montant personnalisé</label>
+          <div class="input-row">
+            <input type="number" id="deposit-input" placeholder="Ex: 5000" min="500" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Moyen de paiement</label>
+          <div class="input-row">
+            <select id="deposit-method" style="width:100%;border-right:none;">
+              <option>Flooz (Moov Money)</option>
+              <option>TMoney (Mixx by Yas)</option>
+              <option>Orange Money</option>
+              <option>Wave</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="handleDeposit()">Confirmer le dépôt (Démo)</button>
+      </div>
+    </section>
+
+    <!-- WITHDRAW VIEW -->
+    <section id="view-withdraw" class="view">
+      <div class="top-bar">
+        <button class="icon-btn" onclick="navigate('profile')">‹</button>
+        <h1>Retrait</h1>
+        <span></span>
+      </div>
+      <div class="section-card" style="background:var(--accent-soft);border:1px solid #BFDBFE;">
+        <div style="font-size:12.5px;color:var(--navy);line-height:1.5;">
+          <strong>Ratio de retrait :</strong> 1 ≈ 0.90 XOF<br />
+          Frais de service administratifs : 10% (0% pour les membres temporaires).
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-title">Montant du retrait</div>
+        <div class="amount-grid" style="grid-template-columns:1fr 1fr;">
+          <button class="amount-btn" onclick="selectAmount('withdraw-input', 700, this)">700</button>
+          <button class="amount-btn" onclick="selectAmount('withdraw-input', 1400, this)">1 400</button>
+        </div>
+        <div class="form-group">
+          <div class="input-row">
+            <input type="number" id="withdraw-input" placeholder="Montant en XOF" min="100" />
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
+          Solde disponible : <strong style="color:var(--navy);"><span id="withdraw-balance">0</span> XOF</strong>
+        </div>
+        <div class="form-group">
+          <label>Retirer vers le compte</label>
+          <div class="input-row">
+            <select id="withdraw-method" style="width:100%;border-right:none;">
+              <option value="">Veuillez sélectionner</option>
+              <option value="Flooz">Flooz (Moov Money)</option>
+              <option value="TMoney">TMoney (Mixx by Yas)</option>
+              <option value="Wave">Wave</option>
+            </select>
+          </div>
+        </div>
+        <div id="withdraw-error" class="error-text"></div>
+        <button class="btn btn-primary" style="margin-top:8px;" onclick="handleWithdraw()">Soumettre</button>
+      </div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="view-history" class="view">
+      <div class="top-bar">
+        <button class="icon-btn" onclick="navigate('profile')">‹</button>
+        <h1>Historique des fonds</h1>
+        <span></span>
+      </div>
+      <div class="filter-tabs" id="history-tabs">
+        <button class="filter-tab active" data-filter="all" onclick="setHistoryFilter('all')">Tous</button>
+        <button class="filter-tab" data-filter="revenue" onclick="setHistoryFilter('revenue')">Revenus</button>
+        <button class="filter-tab" data-filter="deposit" onclick="setHistoryFilter('deposit')">Dépôt</button>
+        <button class="filter-tab" data-filter="withdraw" onclick="setHistoryFilter('withdraw')">Retrait</button>
+      </div>
+      <div id="history-list"></div>
+    </section>
+
+    <!-- INSTALL GUIDE VIEW -->
+    <section id="view-install" class="view">
+      <div class="top-bar">
+        <button class="icon-btn" onclick="navigate('home')">‹</button>
+        <h1>Installer SGD</h1>
+        <span></span>
+      </div>
+      <div class="section-card">
+        <div class="section-title">01 · Ouvrir dans le navigateur</div>
+        <p style="font-size:13.5px;color:var(--muted);">Ouvrez l'URL de votre application SGD dans Safari (iPhone) ou Chrome (Android).</p>
+      </div>
+      <div class="section-card">
+        <div class="section-title">02 · Menu de partage / options</div>
+        <p style="font-size:13.5px;color:var(--muted);">Sur iOS, appuyez sur l'icône <strong>Partager</strong>. Sur Android, appuyez sur les <strong>3 points ⋮</strong> en haut à droite.</p>
+      </div>
+      <div class="section-card">
+        <div class="section-title">03 · Ajouter à l'écran d'accueil</div>
+        <p style="font-size:13.5px;color:var(--muted);">Sélectionnez <strong>« Sur l'écran d'accueil »</strong> puis confirmez en appuyant sur <strong>Installer / Ajouter</strong>.</p>
+      </div>
+    </section>
+
+    <!-- BOTTOM NAV -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <button class="nav-item active" data-nav="home" onclick="navigate('home')">
+        <span class="nav-ic">🏠</span><span>Accueil</span>
+      </button>
+      <button class="nav-item" data-nav="orders" onclick="navigate('orders')">
+        <span class="nav-ic">📋</span><span>Commande</span>
+      </button>
+      <button class="nav-item" data-nav="messages" onclick="navigate('messages')">
+        <span class="nav-ic">💬</span><span>Message</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-item" data-nav="member" onclick="navigate('member')">
+        <span class="nav-ic">👑</span><span>Membre</span>
+      </button>
+      <button class="nav-item" data-nav="profile" onclick="navigate('profile')">
+        <span class="nav-ic">👤</span><span>Le mien</span>
+      </button>
+    </nav>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box">
+        <h3 id="modal-title">Confirmation</h3>
+        <p id="modal-body"></p>
+        <div id="modal-extra"></div>
+        <button class="btn btn-primary" onclick="closeModal()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ssdm_app_state_v1';
+    const DEFAULT_INVITE_CODES = ['SGD2026', 'VIP100', 'DEMO01'];
+
+    const TIERS = [
+      { id: 'tmp', name: 'Membre Temporaire', quota: 5, reward: 80, desc: 'La période de stage est de 4 jours. 5 commandes doivent être effectuées chaque jour.' },
+      { id: 'v1', name: 'Membre V1', quota: 10, reward: 120, desc: 'Accès aux retraits prioritaires et bonus de parrainage.' },
+      { id: 'v2', name: 'Membre V2', quota: 15, reward: 180, desc: 'Plafonds de retrait augmentés et support dédié.' },
+      { id: 'v3', name: 'Membre V3', quota: 20, reward: 260, desc: 'Accès aux produits financiers SGD exclusifs.' },
+    ];
+
+    const DEMO_PHONE = '+22890000000';
+    function ensureDemoUser(st) {
+      if (!st.users[DEMO_PHONE]) {
+        st.users[DEMO_PHONE] = {
+          phone: DEMO_PHONE,
+          pass: '123456',
+          ref: 'M00000001',
+          inviteCode: 'SGD2026',
+          invitedBy: 'SYSTEM',
+          tierId: 'tmp',
+          balance: 2000,
+          profits: 400,
+          dailyRevenue: 160,
+          monthlyRevenue: 400,
+          totalWithdraws: 0,
+          ordersDone: 2,
+          transactions: [
+            { id: 'D100001', type: 'deposit', label: 'Dépôt initial démo', amount: 2000, status: 'done', date: '2026-12-24 10:00:00' },
+          ],
+        };
+      }
+      return st;
+    }
+
+    function loadState() {
+      let st = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) st = JSON.parse(raw);
+      } catch (e) {}
+      if (!st) {
+        st = {
+          users: {},
+          validCodes: [...DEFAULT_INVITE_CODES],
+          currentPhone: null,
+          selectedTier: 'tmp',
+          historyFilter: 'all',
+        };
+      }
+      return ensureDemoUser(st);
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loginAsDemo() {
+      ensureDemoUser(state);
+      state.currentPhone = DEMO_PHONE;
+      saveState();
+      showToast('Connecté au compte démo !');
+      navigate('home');
+    }
+
+    function getCurrentUser() {
+      return state.currentPhone ? state.users[state.currentPhone] : null;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function openModal(title, body, extraHtml = '') {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      document.getElementById('modal-extra').innerHTML = extraHtml;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function openInfoModal(title, body) {
+      openModal(title, body);
+    }
+
+    function openInviteModal() {
+      const user = getCurrentUser();
+      if (!user) return;
+      openModal(
+        'Mon code d\'invitation',
+        'Partagez ce code pour permettre à de nouveaux membres de s\'inscrire sur SGD.',
+        `<div style="background:var(--bg);padding:12px;border-radius:12px;font-size:20px;font-weight:800;letter-spacing:2px;color:var(--navy);margin-bottom:14px;">${user.inviteCode}</div>
+         <button class="btn btn-accent" style="margin-bottom:10px;" onclick="copyCode('${user.inviteCode}')">Copier le code</button>`
+      );
+    }
+
+    function copyCode(code) {
+      navigator.clipboard?.writeText(code).catch(() => {});
+      showToast('Code copié : ' + code);
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+
+    function switchAuthTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach(b => b.classList.toggle('active', b.dataset.authTab === tab));
+      document.getElementById('form-signup').style.display = tab === 'signup' ? 'block' : 'none';
+      document.getElementById('form-login').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('auth-title').textContent = tab === 'signup' ? 'Créer un compte' : 'Connexion';
+      document.getElementById('auth-subtitle').textContent =
+        tab === 'signup'
+          ? "Un code d'invitation valide est obligatoire pour s'inscrire sur SGD."
+          : 'Connectez-vous à votre espace membre SGD.';
+      document.getElementById('signup-error').textContent = '';
+      document.getElementById('login-error').textContent = '';
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const prefix = document.getElementById('signup-prefix').value;
+      const phone = document.getElementById('signup-phone').value.replace(/\s+/g, '');
+      const pass = document.getElementById('signup-pass').value;
+      const pass2 = document.getElementById('signup-pass2').value;
+      const invite = document.getElementById('signup-invite').value.trim().toUpperCase();
+      const err = document.getElementById('signup-error');
+
+      if (!invite) {
+        err.textContent = "Inscription bloquée : le code d'invitation est obligatoire.";
+        return;
+      }
+      if (!state.validCodes.includes(invite)) {
+        err.textContent = "Code d'invitation invalide. Essayez SGD2026, VIP100 ou DEMO01.";
+        return;
+      }
+      if (pass !== pass2) {
+        err.textContent = 'Les mots de passe ne correspondent pas.';
+        return;
+      }
+      const fullPhone = prefix + phone;
+      if (state.users[fullPhone]) {
+        err.textContent = 'Ce numéro est déjà inscrit. Utilisez l\'onglet Connexion.';
+        return;
+      }
+
+      const personalCode = 'SGD' + Math.floor(1000 + Math.random() * 9000);
+      state.validCodes.push(personalCode);
+      state.users[fullPhone] = {
+        phone: fullPhone,
+        pass,
+        ref: 'M' + Date.now().toString().slice(-8),
+        inviteCode: personalCode,
+        invitedBy: invite,
+        tierId: 'tmp',
+        balance: 0,
+        profits: 0,
+        dailyRevenue: 0,
+        monthlyRevenue: 0,
+        totalWithdraws: 0,
+        ordersDone: 0,
+        transactions: [],
+      };
+      state.currentPhone = fullPhone;
+      saveState();
+      showToast('Inscription réussie ! Bienvenue sur SGD.');
+      navigate('home');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const prefix = document.getElementById('login-prefix').value;
+      const phone = document.getElementById('login-phone').value.replace(/\s+/g, '');
+      const pass = document.getElementById('login-pass').value;
+      const fullPhone = prefix + phone;
+      const err = document.getElementById('login-error');
+
+      const user = state.users[fullPhone];
+      if (!user || user.pass !== pass) {
+        err.textContent = 'Numéro ou mot de passe incorrect.';
+        return;
+      }
+      state.currentPhone = fullPhone;
+      saveState();
+      showToast('Connexion réussie !');
+      navigate('home');
+    }
+
+    function handleLogout() {
+      state.currentPhone = null;
+      saveState();
+      navigate('auth');
+    }
+
+    function navigate(viewName) {
+      const user = getCurrentUser();
+      if (!user && viewName !== 'auth') {
+        viewName = 'auth';
+      }
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      const showNav = ['home', 'orders', 'messages', 'member', 'profile'].includes(viewName);
+      document.getElementById('bottom-nav').classList.toggle('show', showNav);
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.nav === viewName));
+
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function getUserTier(user) {
+      return TIERS.find(t => t.id === user.tierId) || TIERS[0];
+    }
+
+    function formatNow() {
+      const d = new Date();
+      return d.toISOString().slice(0, 19).replace('T', ' ');
+    }
+
+    function completeOrder() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const tier = getUserTier(user);
+      if (user.ordersDone >= tier.quota) {
+        showToast('Quota quotidien déjà atteint !');
+        return;
+      }
+      user.ordersDone += 1;
+      user.balance += tier.reward;
+      user.profits += tier.reward;
+      user.dailyRevenue += tier.reward;
+      user.monthlyRevenue += tier.reward;
+      user.transactions.unshift({
+        id: 'T' + Date.now(),
+        type: 'revenue',
+        label: `Commande #${user.ordersDone} finalisée`,
+        amount: tier.reward,
+        status: 'done',
+        date: formatNow(),
+      });
+      saveState();
+      renderAll();
+      showToast(`+${tier.reward} XOF ajoutés à votre solde !`);
+    }
+
+    function selectAmount(inputId, val, btn) {
+      document.getElementById(inputId).value = val;
+      btn.parentElement.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function handleDeposit() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const amount = parseInt(document.getElementById('deposit-input').value, 10);
+      const method = document.getElementById('deposit-method').value;
+      if (!amount || amount < 500) {
+        showToast('Montant minimum : 500 XOF');
+        return;
+      }
+      user.balance += amount;
+      user.transactions.unshift({
+        id: 'D' + Date.now(),
+        type: 'deposit',
+        label: `Dépôt via ${method}`,
+        amount,
+        status: 'done',
+        date: formatNow(),
+      });
+      saveState();
+      document.getElementById('deposit-input').value = '';
+      openModal('Dépôt confirmé', `${amount} XOF ont été crédités sur votre compte SGD.`);
+      navigate('profile');
+    }
+
+    function handleWithdraw() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const amount = parseInt(document.getElementById('withdraw-input').value, 10);
+      const method = document.getElementById('withdraw-method').value;
+      const err = document.getElementById('withdraw-error');
+      err.textContent = '';
+
+      if (!amount || amount < 100) {
+        err.textContent = 'Veuillez entrer un montant valide.';
+        return;
+      }
+      if (amount > user.balance) {
+        err.textContent = 'Solde insuffisant pour ce retrait.';
+        return;
+      }
+      if (!method) {
+        err.textContent = 'Veuillez sélectionner un compte de retrait.';
+        return;
+      }
+
+      user.balance -= amount;
+      user.totalWithdraws += amount;
+      user.transactions.unshift({
+        id: 'W' + Date.now(),
+        type: 'withdraw',
+        label: `Retrait vers ${method}`,
+        amount,
+        status: 'pending',
+        date: formatNow(),
+      });
+      saveState();
+      document.getElementById('withdraw-input').value = '';
+      openModal('Confirmation', `Votre demande de retrait de ${amount} XOF vers ${method} a été enregistrée (en cours de traitement).`);
+      renderAll();
+    }
+
+    function setHistoryFilter(filter) {
+      state.historyFilter = filter;
+      document.querySelectorAll('#history-tabs .filter-tab').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const list = document.getElementById('history-list');
+      const items = user.transactions.filter(tx => state.historyFilter === 'all' || tx.type === state.historyFilter);
+      if (!items.length) {
+        list.innerHTML = `<div class="section-card" style="text-align:center;color:var(--muted);font-size:13.5px;">Aucune transaction pour le moment.</div>`;
+        return;
+      }
+      list.innerHTML = items
+        .map(tx => {
+          const sign = tx.type === 'withdraw' ? '-' : '+';
+          const statusLabel = tx.status === 'done' ? 'TERMINÉ' : 'EN COURS';
+          const color = tx.type === 'withdraw' ? 'var(--danger)' : 'var(--success)';
+          return `
+            <div class="tx-card">
+              <div class="tx-top">
+                <span style="color:${color};">${sign}${tx.amount} XOF</span>
+                <span class="status-badge ${tx.status}">${statusLabel}</span>
+              </div>
+              <div style="font-size:13px;color:var(--navy);margin-top:4px;font-weight:600;">${tx.label}</div>
+              <div class="tx-bottom">
+                <span>${tx.id}</span>
+                <span>${tx.date}</span>
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    function renderMember() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const current = getUserTier(user);
+      document.getElementById('member-current').textContent = current.name;
+
+      document.getElementById('tier-chips').innerHTML = TIERS.map(
+        t => `<button class="tier-chip ${state.selectedTier === t.id ? 'active' : ''}" onclick="state.selectedTier='${t.id}';renderMember();">${t.name}</button>`
+      ).join('');
+
+      const t = TIERS.find(x => x.id === state.selectedTier) || TIERS[0];
+      document.getElementById('tier-detail').innerHTML = `
+        <div class="section-title">1. Droits et bénéfices — ${t.name}</div>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.5;">${t.desc}</p>
+        <p style="font-size:13.5px;color:var(--navy);margin-top:8px;">Récompense : <strong>${t.reward} XOF</strong> par commande finalisée, soit <strong>${t.quota * t.reward} XOF / jour</strong>.</p>
+        <table class="tier-table">
+          <thead>
+            <tr><th>Unité</th><th>Quota</th><th>Revenu total</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Daily</td><td>${t.quota}</td><td><strong>${t.quota * t.reward} XOF</strong></td></tr>
+          </tbody>
+        </table>`;
+    }
+
+    function renderAll() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const tier = getUserTier(user);
+
+      // Home
+      document.getElementById('home-tier-name').textContent = tier.name;
+      document.getElementById('home-balance').textContent = user.balance;
+      document.getElementById('home-daily').textContent = user.ordersDone;
+      document.getElementById('home-quota').textContent = tier.quota;
+
+      // Orders
+      document.getElementById('orders-done').textContent = user.ordersDone;
+      document.getElementById('orders-quota').textContent = tier.quota;
+      document.getElementById('orders-reward').textContent = tier.reward;
+      const pct = Math.min(100, (user.ordersDone / tier.quota) * 100);
+      document.getElementById('orders-progress').style.width = pct + '%';
+      document.getElementById('orders-remaining').textContent = Math.max(0, (tier.quota - user.ordersDone) * tier.reward);
+
+      let ordersHtml = `<div class="section-title">Tâches disponibles</div>`;
+      for (let i = 1; i <= tier.quota; i++) {
+        const isDone = i <= user.ordersDone;
+        const isNext = i === user.ordersDone + 1;
+        ordersHtml += `
+          <div class="order-item">
+            <div class="order-info">
+              <h4>Commande marketing #${i}</h4>
+              <p>Validation de mission quotidienne</p>
+              <span class="reward-pill">+${tier.reward} XOF</span>
+            </div>
+            ${
+              isDone
+                ? `<span class="status-badge done">Terminée</span>`
+                : `<button class="btn ${isNext ? 'btn-primary' : 'btn-accent'} btn-sm" ${isNext ? '' : 'disabled style="opacity:0.45;cursor:not-allowed;"'} onclick="completeOrder()">Valider</button>`
+            }
+          </div>`;
+      }
+      document.getElementById('orders-list').innerHTML = ordersHtml;
+
+      // Profile
+      document.getElementById('profile-phone').textContent = user.phone;
+      document.getElementById('profile-avatar').textContent = user.phone.slice(-2);
+      document.getElementById('profile-tier').textContent = tier.name;
+      document.getElementById('profile-balance').textContent = user.balance;
+      document.getElementById('stat-profits').textContent = user.profits;
+      document.getElementById('stat-daily').textContent = user.dailyRevenue;
+      document.getElementById('stat-monthly').textContent = user.monthlyRevenue;
+      document.getElementById('stat-withdraws').textContent = user.totalWithdraws;
+      document.getElementById('withdraw-balance').textContent = user.balance;
+
+      renderMember();
+      renderHistory();
+    }
+
+    // Boot
+    if (getCurrentUser()) {
+      navigate('home');
+    } else {
+      navigate('auth');
+    }
+  </script>
+</body>
+</html>
