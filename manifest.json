@@ -1,0 +1,20 @@
+{
+  "name": "SGD — Application Web",
+  "short_name": "SGD",
+  "description": "Plateforme web mobile SGD — commandes, niveaux membres et suivi financier.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B192C",
+  "theme_color": "#0B192C",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
