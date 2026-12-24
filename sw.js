@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sgd-cache-v1';
+const CACHE_NAME = 'sgd-cache-v3';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
