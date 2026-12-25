@@ -424,48 +424,78 @@
       margin-bottom: 18px;
       line-height: 1.4;
     }
+    @keyframes orbitPulse {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes kenBurns {
+      0%, 100% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.07) translate(-1%, -1%); }
+    }
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view.active {
+      animation: viewFadeIn 0.24s ease-out;
+    }
+
     .promo-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%);
       color: var(--navy);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
       position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
     }
     .promo-wallet-art {
       position: absolute;
-      top: -14px;
-      right: 12px;
-      width: 68px;
-      height: 68px;
+      top: -18px;
+      right: 10px;
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
       animation: floatGentle 3.4s ease-in-out infinite;
-      filter: drop-shadow(0 8px 14px rgba(11, 25, 44, 0.22));
+      filter: drop-shadow(0 10px 16px rgba(11, 25, 44, 0.28));
       pointer-events: none;
     }
     .promo-card .tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      gap: 6px;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
       font-size: 10.5px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 7px;
+    }
+    .promo-card .tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      animation: liveBlink 1.8s ease-in-out infinite;
     }
     .promo-card h3 {
       font-size: 17px;
       font-weight: 800;
       margin-bottom: 4px;
-      padding-right: 64px;
+      padding-right: 76px;
     }
     .promo-card p {
       font-size: 12.5px;
       color: var(--muted);
       margin-bottom: 14px;
-      padding-right: 52px;
+      padding-right: 64px;
       line-height: 1.4;
     }
     .btn-sheen {
@@ -479,7 +509,7 @@
       left: -60%;
       width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
       transform: skewX(-22deg);
       animation: sheenMove 4.2s ease-in-out infinite;
       pointer-events: none;
@@ -519,44 +549,59 @@
       transition: transform 0.16s ease;
     }
     .quick-item:active {
-      transform: scale(0.93);
+      transform: scale(0.92);
     }
     .quick-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
+      width: 52px;
+      height: 52px;
+      border-radius: 17px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .quick-icon::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 48% 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .quick-icon svg {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.16));
     }
     .quick-item:hover .quick-icon {
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.04);
     }
-    .qi-blue { background: #EFF6FF; box-shadow: 0 6px 14px rgba(59, 130, 246, 0.18); }
-    .qi-emerald { background: #ECFDF5; box-shadow: 0 6px 14px rgba(16, 185, 129, 0.18); }
-    .qi-amber { background: #FFFBEB; box-shadow: 0 6px 14px rgba(245, 158, 11, 0.18); }
-    .qi-cyan { background: #ECFEFF; box-shadow: 0 6px 14px rgba(6, 182, 212, 0.18); }
-    .qi-gold { background: #FEF9E7; box-shadow: 0 6px 14px rgba(212, 175, 55, 0.22); }
-    .qi-indigo { background: #EEF2FF; box-shadow: 0 6px 14px rgba(99, 102, 241, 0.18); }
+    .qi-blue { background: linear-gradient(145deg, #EFF6FF 0%, #BFDBFE 100%); box-shadow: 0 8px 18px rgba(59, 130, 246, 0.24); }
+    .qi-emerald { background: linear-gradient(145deg, #ECFDF5 0%, #A7F3D0 100%); box-shadow: 0 8px 18px rgba(16, 185, 129, 0.24); }
+    .qi-amber { background: linear-gradient(145deg, #FFFBEB 0%, #FDE68A 100%); box-shadow: 0 8px 18px rgba(245, 158, 11, 0.26); }
+    .qi-cyan { background: linear-gradient(145deg, #ECFEFF 0%, #A5F3FC 100%); box-shadow: 0 8px 18px rgba(6, 182, 212, 0.24); }
+    .qi-gold { background: linear-gradient(145deg, #FEF9E7 0%, #FDE047 100%); box-shadow: 0 8px 18px rgba(212, 175, 55, 0.28); }
+    .qi-indigo { background: linear-gradient(145deg, #EEF2FF 0%, #C7D2FE 100%); box-shadow: 0 8px 18px rgba(99, 102, 241, 0.24); }
 
     /* Activity center & presentation video */
     .activity-banner {
       margin: 14px 16px 0;
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      background: linear-gradient(125deg, #0B192C 0%, #1E3A5F 52%, #2563EB 100%);
+      border-radius: 18px;
+      padding: 18px 18px;
+      min-height: 98px;
+      background: #0B192C;
       color: var(--white);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 10px 24px rgba(11, 25, 44, 0.22);
+      box-shadow: 0 12px 28px rgba(11, 25, 44, 0.26);
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       width: calc(100% - 32px);
       text-align: left;
       transition: transform 0.16s ease;
@@ -564,10 +609,34 @@
     .activity-banner:active {
       transform: scale(0.985);
     }
+    .activity-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      transition: transform 0.5s ease;
+    }
+    .activity-banner:hover .activity-bg-img {
+      transform: scale(1.04);
+    }
+    .activity-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(8, 22, 54, 0.92) 0%, rgba(11, 25, 44, 0.55) 50%, rgba(11, 25, 44, 0.05) 100%);
+      pointer-events: none;
+    }
+    .activity-content {
+      position: relative;
+      z-index: 2;
+    }
     .activity-banner h3 {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
     .activity-cta {
       display: inline-flex;
@@ -576,58 +645,76 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--white);
-      background: rgba(255, 255, 255, 0.16);
-      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 13px;
       border-radius: 999px;
-    }
-    .activity-art {
-      width: 68px;
-      height: 58px;
-      flex: none;
-      animation: floatGentle 3.8s ease-in-out infinite;
     }
 
     .video-card {
       margin: 14px 16px 0;
-      border-radius: var(--radius);
-      background: radial-gradient(circle at 50% 35%, #122640 0%, #060E1A 100%);
+      border-radius: 18px;
+      background: #060E1A;
       color: var(--white);
-      padding: 20px 18px 18px;
+      padding: 24px 18px 20px;
       text-align: center;
       position: relative;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: 0 14px 30px rgba(6, 14, 26, 0.28);
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .video-poster-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      animation: kenBurns 16s ease-in-out infinite;
+    }
+    .video-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(6, 14, 26, 0.35) 0%, rgba(6, 14, 26, 0.78) 100%);
+      pointer-events: none;
+    }
+    .video-card-inner {
+      position: relative;
+      z-index: 2;
     }
     .video-brand {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 900;
       letter-spacing: 3px;
       color: var(--white);
       margin-bottom: 4px;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
     }
     .video-brand span {
-      color: var(--accent);
+      color: #FBBF24;
     }
     .video-url {
       font-size: 13px;
       font-weight: 700;
-      color: #60A5FA;
+      color: #93C5FD;
       margin-bottom: 4px;
     }
     .video-tagline {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.86);
       line-height: 1.4;
     }
     .video-play {
       margin: 14px auto 0;
-      width: 46px;
-      height: 46px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: rgba(59, 130, 246, 0.3);
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -702,11 +789,13 @@
     }
     .orders-cal-art {
       position: absolute;
-      top: -12px;
-      right: 14px;
-      width: 64px;
-      height: 64px;
+      top: -16px;
+      right: 10px;
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
       animation: floatGentle 3.5s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(6, 14, 26, 0.25));
       pointer-events: none;
     }
     .orders-earned {
@@ -755,18 +844,34 @@
       gap: 12px;
       align-items: stretch;
       box-shadow: var(--shadow);
-      transition: transform 0.15s ease;
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .order-product-card:active {
+      transform: scale(0.99);
     }
     .order-thumb {
       width: 96px;
       height: 96px;
-      border-radius: 12px;
+      border-radius: 13px;
       flex: none;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
+      background: #F1F5F9;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+    }
+    .order-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .order-product-card:hover .order-thumb img {
+      transform: scale(1.06);
     }
     .order-body {
       flex: 1;
@@ -875,9 +980,9 @@
     /* Member (Espace Membre V1-V6) */
     .member-hero {
       background:
-        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 15% 80%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
-        linear-gradient(165deg, #0B192C 0%, #132A4A 100%);
+        conic-gradient(from 155deg at 50% -10%, rgba(251, 191, 36, 0.22) 0deg, transparent 36deg, transparent 324deg, rgba(251, 191, 36, 0.22) 360deg),
+        radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.26) 0%, transparent 56%),
+        linear-gradient(165deg, #0B192C 0%, #153156 100%);
       color: var(--white);
       padding: 16px 16px 22px;
       text-align: center;
@@ -888,13 +993,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 2;
     }
     .member-topbar-btn {
       width: 36px;
       height: 36px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
       color: var(--white);
       font-size: 18px;
@@ -903,6 +1010,79 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+    }
+    .member-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 4px;
+      position: relative;
+      z-index: 2;
+    }
+    .stage-arrow {
+      width: 34px;
+      height: 52px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-center {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+    .member-emblem-img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+      animation: floatGentle 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+    }
+    .member-orbit-ring {
+      width: 188px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.2);
+      margin-top: -22px;
+      animation: orbitPulse 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .member-arc {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 4px auto 0;
+      max-width: 320px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.7);
+      position: relative;
+      z-index: 2;
+    }
+    .member-arc button {
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .member-arc .arc-center {
+      color: #FDE68A;
+      font-weight: 800;
+      font-size: 13.5px;
     }
     .member-status-pill {
       display: inline-flex;
@@ -916,12 +1096,16 @@
       font-weight: 700;
       color: var(--white);
       margin-top: 10px;
+      position: relative;
+      z-index: 2;
     }
     .member-next-hint {
-      margin-top: 8px;
+      margin-top: 7px;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.8);
       font-weight: 500;
+      position: relative;
+      z-index: 2;
     }
     .benefits-banner {
       margin: 14px 16px 6px;
@@ -1794,14 +1978,7 @@
         <h2>Bonjour, <span id="home-tier-name">Membre Temporaire</span></h2>
         <div class="subtitle">Bienvenue sur SGD, gérez vos commandes et suivez vos revenus en temps réel.</div>
         <div class="promo-card home-anim home-anim-1">
-          <svg class="promo-wallet-art" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect x="18" y="8" width="26" height="18" rx="4" transform="rotate(-8 18 8)" fill="#10B981"/>
-            <rect x="26" y="10" width="24" height="18" rx="4" transform="rotate(6 26 10)" fill="#34D399"/>
-            <rect x="8" y="20" width="44" height="32" rx="9" fill="#F59E0B"/>
-            <rect x="8" y="20" width="44" height="12" rx="6" fill="#FBBF24"/>
-            <rect x="34" y="30" width="20" height="12" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
-            <circle cx="40" cy="36" r="2.8" fill="#10B981"/>
-          </svg>
+          <img src="/assets/promo-wallet.png" alt="Portefeuille SGD" class="promo-wallet-art" />
           <div class="tag">NOUVEAU</div>
           <h3>Promotion &amp; plus de revenus !</h3>
           <p>Effectuez vos commandes quotidiennes pour augmenter votre solde XOF.</p>
@@ -1837,8 +2014,8 @@
           <button class="quick-item" onclick="openInfoModal('À propos de SGD', 'SGD est une plateforme web mobile dédiée à la gestion des commandes, des niveaux membres et du suivi financier.')">
             <div class="quick-icon qi-blue">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="4" y="3" width="11" height="18" rx="2" fill="#3B82F6"/>
-                <rect x="13" y="8" width="7" height="13" rx="1.5" fill="#93C5FD"/>
+                <rect x="4" y="3" width="11" height="18" rx="2" fill="#2563EB"/>
+                <rect x="13" y="8" width="7" height="13" rx="1.5" fill="#60A5FA"/>
                 <rect x="6.5" y="6" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
                 <rect x="10.5" y="6" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
                 <rect x="6.5" y="10.5" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
@@ -1851,7 +2028,7 @@
             <div class="quick-icon qi-emerald">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M8 4h8l-1.4 3.5H9.4L8 4z" fill="#34D399"/>
-                <path d="M4.5 14.5c0-4 3-7 7.5-7s7.5 3 7.5 7c0 4.2-2.8 6.5-7.5 6.5s-7.5-2.3-7.5-6.5z" fill="#10B981"/>
+                <path d="M4.5 14.5c0-4 3-7 7.5-7s7.5 3 7.5 7c0 4.2-2.8 6.5-7.5 6.5s-7.5-2.3-7.5-6.5z" fill="#059669"/>
                 <circle cx="12" cy="14.2" r="3.6" fill="#ECFDF5"/>
                 <path d="M12 11.8v4.8M10.4 13.1c0-.6.7-1 1.6-1s1.6.4 1.6 1-.7.9-1.6 1c-.9.1-1.6.4-1.6 1s.7 1 1.6 1 1.6-.4 1.6-1" stroke="#059669" stroke-width="1.3" stroke-linecap="round"/>
               </svg>
@@ -1861,8 +2038,8 @@
           <button class="quick-item" onclick="openInfoModal('Produits Financiers', 'Des offres de rendement et bonus de niveau seront disponibles prochainement pour les membres V1 à V6.')">
             <div class="quick-icon qi-amber">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="4" y="4" width="14" height="17" rx="3" fill="#F59E0B"/>
-                <rect x="12" y="10" width="8" height="11" rx="2" fill="#FCD34D"/>
+                <rect x="4" y="4" width="14" height="17" rx="3" fill="#D97706"/>
+                <rect x="12" y="10" width="8" height="11" rx="2" fill="#FBBF24"/>
                 <path d="M7 13l3-3 2.5 2L16 8.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
@@ -1871,7 +2048,7 @@
           <button class="quick-item" onclick="navigate('positions')">
             <div class="quick-icon qi-cyan">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3" y="7" width="18" height="13" rx="3" fill="#06B6D4"/>
+                <rect x="3" y="7" width="18" height="13" rx="3" fill="#0891B2"/>
                 <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" stroke="#0E7490" stroke-width="2"/>
                 <circle cx="12" cy="12" r="2" fill="#ECFEFF"/>
                 <path d="M8.5 17c.6-1.5 2-2.2 3.5-2.2s2.9.7 3.5 2.2" stroke="#ECFEFF" stroke-width="1.6" stroke-linecap="round"/>
@@ -1882,11 +2059,11 @@
           <button class="quick-item" onclick="openInviteModal()">
             <div class="quick-icon qi-gold">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="9" r="3" fill="#D97706"/>
-                <circle cx="6.5" cy="11" r="2.2" fill="#FBBF24"/>
-                <circle cx="17.5" cy="11" r="2.2" fill="#FBBF24"/>
-                <path d="M7.5 19c0-2.4 2-4 4.5-4s4.5 1.6 4.5 4" fill="#D97706"/>
-                <path d="M3.5 19c0-1.8 1.3-3 3-3M20.5 19c0-1.8-1.3-3-3-3" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="9" r="3" fill="#B45309"/>
+                <circle cx="6.5" cy="11" r="2.2" fill="#D97706"/>
+                <circle cx="17.5" cy="11" r="2.2" fill="#D97706"/>
+                <path d="M7.5 19c0-2.4 2-4 4.5-4s4.5 1.6 4.5 4" fill="#B45309"/>
+                <path d="M3.5 19c0-1.8 1.3-3 3-3M20.5 19c0-1.8-1.3-3-3-3" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
             <span>Développer l'équipe</span>
@@ -1894,7 +2071,7 @@
           <button class="quick-item" onclick="navigate('deposit')">
             <div class="quick-icon qi-indigo">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3" y="6" width="18" height="13" rx="3" fill="#4F46E5"/>
+                <rect x="3" y="6" width="18" height="13" rx="3" fill="#4338CA"/>
                 <rect x="3" y="9" width="18" height="3.5" fill="#818CF8"/>
                 <rect x="14" y="13.5" width="5" height="3" rx="1" fill="#E0E7FF"/>
               </svg>
@@ -1905,26 +2082,22 @@
       </div>
 
       <button class="activity-banner home-anim home-anim-4" onclick="openActivityModal()">
-        <div>
+        <img src="/assets/activity-banner.jpg" alt="Centre d'activités SGD" class="activity-bg-img" />
+        <div class="activity-content">
           <h3>Centre d'activités</h3>
           <span class="activity-cta">Allez-y →</span>
         </div>
-        <svg class="activity-art" viewBox="0 0 76 64" fill="none" aria-hidden="true">
-          <circle cx="56" cy="14" r="5" fill="#FBBF24"/>
-          <circle cx="16" cy="18" r="3" fill="#60A5FA"/>
-          <path d="M18 30h40v22a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V30z" fill="#60A5FA"/>
-          <path d="M14 28c0-6 5-10 12-10h24c7 0 12 4 12 10H14z" fill="#93C5FD"/>
-          <rect x="33" y="25" width="10" height="10" rx="3" fill="#FBBF24"/>
-          <circle cx="38" cy="30" r="2" fill="#0B192C"/>
-        </svg>
       </button>
 
       <div class="video-card home-anim home-anim-5" onclick="openPromoVideoModal()">
-        <div class="video-brand">S<span>G</span>D</div>
-        <div class="video-url">sgd-app.deployxa.online</div>
-        <div class="video-tagline">Connecter les marques au monde, et vous au succès !</div>
-        <div class="video-play" aria-label="Lire la présentation">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+        <img src="/assets/video-poster.jpg" alt="Présentation SGD" class="video-poster-img" />
+        <div class="video-card-inner">
+          <div class="video-brand">S<span>G</span>D</div>
+          <div class="video-url">sgd-app.deployxa.online</div>
+          <div class="video-tagline">Connecter les marques au monde, et vous au succès !</div>
+          <div class="video-play" aria-label="Lire la présentation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+          </div>
         </div>
       </div>
 
@@ -1946,13 +2119,7 @@
       </div>
       <div class="orders-hero">
         <div class="orders-summary-card">
-          <svg class="orders-cal-art" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect x="8" y="14" width="48" height="42" rx="12" fill="#3B82F6"/>
-            <rect x="8" y="14" width="48" height="14" rx="8" fill="#1D4ED8"/>
-            <rect x="18" y="7" width="6" height="12" rx="3" fill="#FFFFFF" stroke="#0B192C" stroke-width="1.5"/>
-            <rect x="40" y="7" width="6" height="12" rx="3" fill="#FFFFFF" stroke="#0B192C" stroke-width="1.5"/>
-            <path d="M23 39l6 6 12-13" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <img src="/assets/orders-cal.png" alt="Commandes du jour" class="orders-cal-art" />
           <div class="orders-earned"><span id="orders-today-earned">0</span> XOF</div>
           <div class="orders-earned-lbl">Gains de la commande d'aujourd'hui</div>
           <div class="orders-inner-box">
@@ -2025,6 +2192,16 @@
           </div>
           <button class="member-topbar-btn" aria-label="Aide" onclick="openInfoModal('Aide Espace Membre', 'Chaque niveau V1 à V6 augmente votre quota quotidien de commandes, votre gain par commande et vos avantages de retrait.')">?</button>
         </div>
+
+        <div class="member-stage">
+          <button class="stage-arrow" aria-label="Niveau précédent" onclick="stepSelectedTier(-1)">‹</button>
+          <div class="stage-center">
+            <img src="/assets/vip-emblem.png" alt="Emblème Membre SGD" class="member-emblem-img" />
+            <div class="member-orbit-ring"></div>
+          </div>
+          <button class="stage-arrow" aria-label="Niveau suivant" onclick="stepSelectedTier(1)">›</button>
+        </div>
+        <div class="member-arc" id="member-arc"></div>
 
         <div class="member-status-pill" id="member-stage-badge">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="#F59E0B"/><path d="M9 14l-2 7 5-2.5L17 21l-2-7" fill="#D97706"/></svg>
@@ -2325,7 +2502,7 @@
               </select>
             </div>
           </div>
-          <button class="btn btn-primary" onclick="handleDeposit()">Recharger maintenant (Démo)</button>
+          <button class="btn btn-primary" onclick="handleDeposit()">Recharger maintenant</button>
         </div>
         <div class="section-card" onclick="openInfoModal('Comment recharger', '1. Choisissez votre canal (S-X, S-Q, S-F ou S-T).\n2. Saisissez un montant multiple de 100 entre 2 000 et 1 000 000 XOF.\n3. Validez le paiement Mobile Money pour créditer votre compte.')" style="cursor:pointer;">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
@@ -2554,32 +2731,32 @@
       {
         title: 'Vase en Céramique, Moderne Bohème Beige Décoratif',
         bg: '#FEF3C7',
-        svg: '<svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M24 18h16l-2 10c4 5 5 14 2 24H24c-3-10-2-19 2-24l-2-10z" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><path d="M32 18c-3-6-8-10-12-12M32 18c2-7 6-11 11-13" stroke="#D97706" stroke-width="2" stroke-linecap="round"/></svg>',
+        img: '/assets/prod-vase.jpg',
       },
       {
         title: 'ECHTPower Manette PC, 1000Hz, Joystick Hall, RGB',
         bg: '#E2E8F0',
-        svg: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><path d="M18 24h28c6 0 10 8 9 18-1 6-5 8-9 4l-5-5H23l-5 5c-4 4-8 2-9-4-1-10 3-18 9-18z" fill="#0F172A"/><circle cx="22" cy="33" r="4" stroke="#3B82F6" stroke-width="2"/><circle cx="42" cy="31" r="2" fill="#10B981"/><circle cx="46" cy="34" r="2" fill="#F59E0B"/><circle cx="38" cy="34" r="2" fill="#3B82F6"/></svg>',
+        img: '/assets/prod-gamepad.jpg',
       },
       {
         title: 'NOVA ENGEL Melu Shampooing Soin Réparateur 250 ml',
         bg: '#ECFDF5',
-        svg: '<svg width="56" height="56" viewBox="0 0 64 64" fill="none"><rect x="24" y="10" width="16" height="8" rx="2" fill="#94A3B8"/><rect x="19" y="18" width="26" height="36" rx="7" fill="#A7F3D0" stroke="#059669" stroke-width="2"/><rect x="23" y="28" width="18" height="14" rx="2" fill="#FFFFFF"/></svg>',
+        img: '/assets/prod-shampoo.jpg',
       },
       {
         title: 'Montre Connectée Sport Étanche Écran AMOLED HD',
         bg: '#EFF6FF',
-        svg: '<svg width="56" height="56" viewBox="0 0 64 64" fill="none"><rect x="24" y="8" width="16" height="48" rx="4" fill="#1E3A5F"/><rect x="18" y="18" width="28" height="28" rx="7" fill="#0B192C" stroke="#3B82F6" stroke-width="2"/><path d="M26 32l4 4 8-9" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        img: '/assets/prod-watch.jpg',
       },
       {
         title: 'Écouteurs Sans Fil Bluetooth 5.3 Réduction de Bruit',
         bg: '#EEF2FF',
-        svg: '<svg width="56" height="56" viewBox="0 0 64 64" fill="none"><rect x="16" y="18" width="32" height="28" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><line x1="16" y1="29" x2="48" y2="29" stroke="#C7D2FE" stroke-width="2"/><circle cx="32" cy="36" r="3" fill="#4F46E5"/></svg>',
+        img: '/assets/prod-earbuds.jpg',
       },
       {
         title: 'Lampe de Bureau LED Tactile Rechargeable USB-C',
         bg: '#FFFBEB',
-        svg: '<svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M22 50h20M32 50V24l12-8" stroke="#0B192C" stroke-width="3" stroke-linecap="round"/><ellipse cx="44" cy="17" rx="8" ry="4" fill="#FBBF24"/></svg>',
+        img: '/assets/prod-lamp.jpg',
       },
     ];
 
@@ -2696,7 +2873,8 @@
       openModal(
         'Activité d\'incitation la plus récente',
         'Récompenses de recrutement, subventions à l\'emploi et primes de mise à niveau V1 à V6.',
-        `<div style="text-align:left;display:grid;gap:8px;margin-bottom:14px;font-size:12.5px;">
+        `<img src="/assets/activity-banner.jpg" alt="Activité d'incitation SGD" style="width:100%;height:112px;object-fit:cover;border-radius:12px;margin-bottom:12px;border:1px solid var(--border);" />
+        <div style="text-align:left;display:grid;gap:8px;margin-bottom:14px;font-size:12.5px;">
           <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
             <strong style="color:var(--navy);">1. Recrutement récompense</strong><br/>
             <span style="color:var(--muted);">V1 : 1 200 XOF · V2 : 3 600 XOF · V3 : 12 600 XOF</span>
@@ -2717,9 +2895,12 @@
       openModal(
         'Présentation SGD',
         'Connecter les marques au monde, et vous au succès !',
-        `<div style="background:var(--navy);color:var(--white);border-radius:14px;padding:18px;margin-bottom:14px;text-align:center;">
-          <div style="font-size:22px;font-weight:900;letter-spacing:2px;margin-bottom:6px;">S<span style="color:var(--accent);">G</span>D</div>
-          <div style="font-size:12.5px;color:rgba(255,255,255,0.8);line-height:1.45;">Complétez vos commandes quotidiennes, développez votre équipe et débloquez les niveaux V1 à V6.</div>
+        `<div style="position:relative;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#060E1A;color:#FFFFFF;text-align:center;">
+          <img src="/assets/video-poster.jpg" alt="SGD Corporate" style="width:100%;height:126px;object-fit:cover;display:block;opacity:0.62;" />
+          <div style="padding:14px 16px;">
+            <div style="font-size:22px;font-weight:900;letter-spacing:2px;margin-bottom:6px;">S<span style="color:#FBBF24;">G</span>D</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,0.86);line-height:1.45;">Complétez vos commandes quotidiennes, développez votre équipe et débloquez les niveaux V1 à V6.</div>
+          </div>
         </div>`
       );
     }
@@ -3263,7 +3444,19 @@
       }
 
       const idx = Math.max(0, TIERS.findIndex(t => t.id === state.selectedTier));
+      const prev = TIERS[(idx - 1 + TIERS.length) % TIERS.length];
       const sel = TIERS[idx];
+      const next = TIERS[(idx + 1) % TIERS.length];
+
+      const arcEl = document.getElementById('member-arc');
+      if (arcEl) {
+        arcEl.innerHTML = `
+          <button onclick="state.selectedTier='${prev.id}';renderMember();">${prev.name}</button>
+          <button class="arc-center" onclick="state.selectedTier='${sel.id}';renderMember();">${sel.name}</button>
+          <button onclick="state.selectedTier='${next.id}';renderMember();">${next.name}</button>
+        `;
+      }
+
       document.getElementById('tier-detail').innerHTML = `
         <div class="section-title">1. Droits et bénéfices de base — ${sel.name}</div>
         <p style="font-size:13.5px;color:var(--muted);line-height:1.5;">${sel.desc}</p>
@@ -3384,7 +3577,7 @@
         const prod = ORDER_PRODUCTS[(i - 1) % ORDER_PRODUCTS.length];
         ordersHtml += `
           <div class="order-product-card">
-            <div class="order-thumb" style="background:${prod.bg};">${prod.svg}</div>
+            <div class="order-thumb" style="background:${prod.bg};"><img src="${prod.img}" alt="${prod.title}" loading="lazy" /></div>
             <div class="order-body">
               <div>
                 <div class="order-title">${prod.title}</div>

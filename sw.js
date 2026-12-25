@@ -1,5 +1,21 @@
-const CACHE_NAME = 'sgd-cache-v5';
-const ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
+const CACHE_NAME = 'sgd-cache-v6';
+const ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/icon.svg',
+  '/assets/promo-wallet.png',
+  '/assets/activity-banner.jpg',
+  '/assets/video-poster.jpg',
+  '/assets/orders-cal.png',
+  '/assets/vip-emblem.png',
+  '/assets/prod-vase.jpg',
+  '/assets/prod-gamepad.jpg',
+  '/assets/prod-shampoo.jpg',
+  '/assets/prod-watch.jpg',
+  '/assets/prod-earbuds.jpg',
+  '/assets/prod-lamp.jpg'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
