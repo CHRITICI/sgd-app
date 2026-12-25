@@ -872,86 +872,188 @@
       margin-top: 2px;
     }
 
-    /* Member */
+    /* Member (Espace Membre V1-V6) */
     .member-hero {
-      background: radial-gradient(circle at 50% 28%, rgba(212, 175, 55, 0.25) 0%, transparent 58%),
-                  linear-gradient(165deg, var(--navy) 0%, #1B3B6F 100%);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
+        linear-gradient(165deg, #0B192C 0%, #132A4A 100%);
       color: var(--white);
-      padding: 16px 14px 24px;
+      padding: 16px 16px 22px;
       text-align: center;
       position: relative;
       overflow: hidden;
     }
-    .member-stage {
+    .member-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 10px 0 6px;
+      margin-bottom: 10px;
     }
-    .stage-arrow {
-      width: 34px;
-      height: 54px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.12);
+    .member-topbar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--white);
-      font-size: 20px;
-      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-    .member-emblem {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto;
-      animation: floatGentle 3.6s ease-in-out infinite;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
-    }
-    .member-arc {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 8px 10px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      margin-top: 8px;
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.72);
-    }
-    .member-arc button {
-      background: transparent;
-      border: none;
-      color: inherit;
       cursor: pointer;
-      font-size: 11.5px;
-      font-weight: 600;
     }
-    .member-arc .arc-center {
-      color: var(--white);
-      font-weight: 800;
-      font-size: 13.5px;
-    }
-    .tier-chips {
-      display: flex;
+    .member-status-pill {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      overflow-x: auto;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-top: 10px;
+    }
+    .member-next-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 500;
+    }
+    .benefits-banner {
+      margin: 14px 16px 6px;
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FEF9E7 0%, #FEF3C7 100%);
+      border: 1px solid #FDE68A;
+      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.08);
+      cursor: pointer;
+      text-align: left;
+      width: calc(100% - 32px);
+    }
+    .benefits-banner-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    .benefits-banner-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #78350F;
+      line-height: 1.25;
+    }
+    .benefits-banner-sub {
+      font-size: 12.5px;
+      color: #92400E;
+      margin-top: 2px;
+    }
+    .benefits-banner-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 10px;
+      padding-left: 36px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #78350F;
+    }
+    .member-list-head {
       padding: 12px 16px 4px;
     }
-    .tier-chip {
-      border: 1.5px solid var(--border);
-      background: var(--white);
+    .member-list-head h2 {
+      font-size: 16px;
+      font-weight: 800;
       color: var(--navy);
-      padding: 7px 13px;
-      border-radius: 999px;
+    }
+    .member-list-head p {
       font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .member-tiers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 16px 6px;
+    }
+    .tier-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(11, 25, 44, 0.04);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       cursor: pointer;
     }
-    .tier-chip.active {
-      background: var(--navy);
-      color: var(--white);
+    .tier-card.selected {
       border-color: var(--navy);
+      box-shadow: 0 6px 18px rgba(11, 25, 44, 0.1);
+    }
+    .tier-card.is-current {
+      border-color: #10B981;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+    }
+    .tier-medal {
+      width: 48px;
+      height: 54px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tier-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .tier-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .tier-card-stats {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 3px;
+    }
+    .tier-card-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tier-action-btn {
+      flex: none;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tier-action-btn.active {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+    .tier-action-btn.unlock {
+      background: #0B192C;
+      color: #FFFFFF;
+    }
+    .tier-action-btn.passed {
+      background: #E2E8F0;
+      color: #334155;
     }
     table.tier-table {
       width: 100%;
@@ -1915,25 +2017,46 @@
     <!-- MEMBER VIEW -->
     <section id="view-member" class="view">
       <div class="member-hero">
-        <div style="font-size:17px;font-weight:800;margin-bottom:4px;">Membre</div>
-        <div class="member-stage">
-          <button class="stage-arrow" aria-label="Niveau précédent" onclick="stepSelectedTier(-1)">‹</button>
-          <svg class="member-emblem" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-            <path d="M12 40h20l-4 12H16L12 40zM84 40H64l4 12h12l4-12z" fill="#FBBF24"/>
-            <circle cx="48" cy="48" r="30" fill="#D4AF37"/>
-            <circle cx="48" cy="48" r="24" fill="#0B192C"/>
-            <circle cx="48" cy="48" r="20" fill="#FEF9E7"/>
-            <polygon points="48,32 62,48 48,64 34,48" fill="#D4AF37"/>
-            <polygon points="48,37 56,48 48,59 40,48" fill="#FDE68A"/>
-          </svg>
-          <button class="stage-arrow" aria-label="Niveau suivant" onclick="stepSelectedTier(1)">›</button>
+        <div class="member-topbar">
+          <button class="member-topbar-btn" aria-label="Retour" onclick="navigate('home')">‹</button>
+          <div>
+            <div style="font-size:18px;font-weight:800;letter-spacing:-0.2px;">Espace Membre</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:2px;">Niveaux &amp; Avantages Membres</div>
+          </div>
+          <button class="member-topbar-btn" aria-label="Aide" onclick="openInfoModal('Aide Espace Membre', 'Chaque niveau V1 à V6 augmente votre quota quotidien de commandes, votre gain par commande et vos avantages de retrait.')">?</button>
         </div>
-        <div class="member-arc" id="member-arc"></div>
-        <div style="margin-top:8px;">
-          <span class="pill-light" id="member-stage-badge" style="background:rgba(212,175,55,0.22);border:1px solid rgba(212,175,55,0.45);">Niveau actuel : <span id="member-current">Membre Temporaire</span></span>
+
+        <div class="member-status-pill" id="member-stage-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="#F59E0B"/><path d="M9 14l-2 7 5-2.5L17 21l-2-7" fill="#D97706"/></svg>
+          <span>Statut actuel : <strong id="member-current">Membre Temporaire</strong></span>
         </div>
+        <div class="member-next-hint" id="member-next-hint">Prochain niveau : Membre V1</div>
       </div>
-      <div class="tier-chips" id="tier-chips"></div>
+
+      <button class="benefits-banner" type="button" onclick="navigate('benefits')">
+        <div class="benefits-banner-head">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:1px;" aria-hidden="true">
+            <path d="M7 4h10v5a5 5 0 01-10 0V4z" fill="#F59E0B"/>
+            <path d="M7 6H4a2 2 0 000 4h3M17 6h3a2 2 0 010 4h-3M12 14v4M8 20h8" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="benefits-banner-title">Avantages exclusifs</div>
+            <div class="benefits-banner-sub">Gagnez plus à chaque niveau • Retraits rapides &amp; Bonus</div>
+          </div>
+        </div>
+        <div class="benefits-banner-pills">
+          <span>💰 80–1 100 XOF / cmd</span>
+          <span>⚡ Retraits prioritaires</span>
+          <span>👥 Bonus parrainage</span>
+        </div>
+      </button>
+
+      <div class="member-list-head">
+        <h2>Niveaux de Membres</h2>
+        <p>Débloquez plus d'avantages</p>
+      </div>
+
+      <div class="member-tiers-list" id="member-tiers-list"></div>
       <div class="section-card" id="tier-detail"></div>
     </section>
 
@@ -3048,26 +3171,99 @@
       renderMember();
     }
 
+    const TIER_MEDAL_PALETTES = {
+      tmp: { label: 'TMP', c1: '#94A3B8', c2: '#475569', rib: '#64748B' },
+      v1:  { label: 'V1',  c1: '#F59E0B', c2: '#B45309', rib: '#D97706' },
+      v2:  { label: 'V2',  c1: '#CBD5E1', c2: '#64748B', rib: '#94A3B8' },
+      v3:  { label: 'V3',  c1: '#FDE047', c2: '#CA8A04', rib: '#EAB308' },
+      v4:  { label: 'V4',  c1: '#E2E8F0', c2: '#475569', rib: '#64748B' },
+      v5:  { label: 'V5',  c1: '#34D399', c2: '#047857', rib: '#059669' },
+      v6:  { label: 'V6',  c1: '#60A5FA', c2: '#1D4ED8', rib: '#2563EB' },
+    };
+
+    function renderTierMedalSvg(tierId) {
+      const p = TIER_MEDAL_PALETTES[tierId] || TIER_MEDAL_PALETTES.v1;
+      const gid = 'medal_' + tierId;
+      return `
+        <svg width="46" height="54" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="8" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="${p.c1}"/>
+              <stop offset="100%" stop-color="${p.c2}"/>
+            </linearGradient>
+          </defs>
+          <path d="M15 32l-4 20 13-6 13 6-4-20" fill="${p.rib}" opacity="0.92"/>
+          <circle cx="24" cy="22" r="17" fill="url(#${gid})" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="24" cy="22" r="13" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+          <text x="24" y="26" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="900" font-family="system-ui,sans-serif">${p.label}</text>
+        </svg>`;
+    }
+
+    function selectAndInspectTier(tierId) {
+      state.selectedTier = tierId;
+      renderMember();
+      const detail = document.getElementById('tier-detail');
+      if (detail) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function openTierUnlockModal(tierId) {
+      const t = TIERS.find(x => x.id === tierId);
+      if (!t) return;
+      state.selectedTier = tierId;
+      renderMember();
+      openInfoModal(
+        `Débloquer ${t.name}`,
+        `Avec le niveau ${t.name}, vous obtenez ${t.quota} commandes/jour à ${t.reward} XOF/commande (jusqu'à ${t.quota * t.reward} XOF/jour). Effectuez un dépôt ou contactez le service client SGD pour activer ce niveau.`
+      );
+    }
+
     function renderMember() {
       const user = getCurrentUser();
       if (!user) return;
       const current = getUserTier(user);
+      const currentIdx = Math.max(0, TIERS.findIndex(t => t.id === current.id));
+      const nextTier = TIERS[currentIdx + 1] || null;
+
       document.getElementById('member-current').textContent = current.name;
+      const hintEl = document.getElementById('member-next-hint');
+      if (hintEl) {
+        if (nextTier) {
+          const remaining = Math.max(0, current.quota - (user.ordersDone || 0));
+          hintEl.textContent = remaining > 0
+            ? `Prochain niveau : ${nextTier.name} (Encore ${remaining} commande${remaining > 1 ? 's' : ''} aujourd'hui)`
+            : `Prochain niveau : ${nextTier.name} disponible`;
+        } else {
+          hintEl.textContent = 'Niveau maximum Executive atteint';
+        }
+      }
+
+      const listEl = document.getElementById('member-tiers-list');
+      if (listEl) {
+        listEl.innerHTML = TIERS.map((t, i) => {
+          const isCurrent = t.id === current.id;
+          const isSelected = t.id === state.selectedTier;
+          const isPassed = i < currentIdx;
+          const btnClass = isCurrent ? 'active' : (isPassed ? 'passed' : 'unlock');
+          const btnLabel = isCurrent ? 'Actif' : (isPassed ? 'Acquis' : 'Débloquer');
+          const btnAction = isCurrent
+            ? `event.stopPropagation();selectAndInspectTier('${t.id}')`
+            : `event.stopPropagation();openTierUnlockModal('${t.id}')`;
+
+          return `
+            <div class="tier-card ${isCurrent ? 'is-current' : ''} ${isSelected ? 'selected' : ''}" onclick="selectAndInspectTier('${t.id}')">
+              <div class="tier-medal">${renderTierMedalSvg(t.id)}</div>
+              <div class="tier-card-body">
+                <div class="tier-card-title">${t.name}</div>
+                <div class="tier-card-stats">${t.quota} commandes / jour • ${t.reward} XOF / commande</div>
+                <div class="tier-card-desc">${t.desc}</div>
+              </div>
+              <button class="tier-action-btn ${btnClass}" type="button" onclick="${btnAction}">${btnLabel}</button>
+            </div>`;
+        }).join('');
+      }
 
       const idx = Math.max(0, TIERS.findIndex(t => t.id === state.selectedTier));
-      const prev = TIERS[(idx - 1 + TIERS.length) % TIERS.length];
       const sel = TIERS[idx];
-      const next = TIERS[(idx + 1) % TIERS.length];
-      document.getElementById('member-arc').innerHTML = `
-        <button onclick="state.selectedTier='${prev.id}';renderMember();">${prev.name}</button>
-        <button class="arc-center" onclick="state.selectedTier='${sel.id}';renderMember();">${sel.name}</button>
-        <button onclick="state.selectedTier='${next.id}';renderMember();">${next.name}</button>
-      `;
-
-      document.getElementById('tier-chips').innerHTML = TIERS.map(
-        t => `<button class="tier-chip ${state.selectedTier === t.id ? 'active' : ''}" onclick="state.selectedTier='${t.id}';renderMember();">${t.short}</button>`
-      ).join('');
-
       document.getElementById('tier-detail').innerHTML = `
         <div class="section-title">1. Droits et bénéfices de base — ${sel.name}</div>
         <p style="font-size:13.5px;color:var(--muted);line-height:1.5;">${sel.desc}</p>
@@ -3077,7 +3273,7 @@
             <tr><th>Unité de temps</th><th>Quota de commandes</th><th>Revenu total des commandes</th></tr>
           </thead>
           <tbody>
-            <tr><td>Daily</td><td>${sel.quota}</td><td><strong>${sel.quota * sel.reward} XOF</strong></td></tr>
+            <tr><td>Quotidien</td><td>${sel.quota}</td><td><strong>${sel.quota * sel.reward} XOF</strong></td></tr>
           </tbody>
         </table>`;
     }
