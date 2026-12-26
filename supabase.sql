@@ -107,9 +107,13 @@ CREATE TABLE IF NOT EXISTS public.app_settings (
 
 INSERT INTO public.app_settings (key, value)
 VALUES
-  ('admin_whatsapp', '+22891613816'),
+  ('admin_whatsapp', '+4917639229879'),
   ('callmebot_apikey', '')
-ON CONFLICT (key) DO NOTHING;
+ON CONFLICT (key) DO UPDATE SET
+  value = CASE
+    WHEN public.app_settings.key = 'admin_whatsapp' AND public.app_settings.value = '+22891613816' THEN EXCLUDED.value
+    ELSE public.app_settings.value
+  END;
 
 -- 7. Désactivation du RLS et permissions d'accès direct
 ALTER TABLE public.activation_codes DISABLE ROW LEVEL SECURITY;
