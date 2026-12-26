@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sgd-cache-v6';
+const CACHE_NAME = 'sgd-cache-v7';
 const ASSETS = [
   '/',
   '/index.html',

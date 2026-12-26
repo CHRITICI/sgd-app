@@ -1702,6 +1702,189 @@
       border-color: var(--navy);
     }
 
+    /* Admin wide shell & shared copy/badge helpers */
+    .app-shell.admin-wide {
+      max-width: 720px;
+    }
+    .ref-applied-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #ECFDF5;
+      border: 1.5px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .ref-applied-banner.show {
+      display: flex;
+    }
+    .copy-pill-btn {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .copy-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Affiliation & Equipe */
+    .aff-hero {
+      background: linear-gradient(155deg, #0B192C 0%, #153156 100%);
+      color: var(--white);
+      padding: 18px 16px 22px;
+    }
+    .aff-bonus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #FDE68A;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .aff-link-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+    .team-member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .team-member-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Super Admin */
+    .admin-hero {
+      background: linear-gradient(155deg, #060E1A 0%, #0B192C 55%, #1E3A5F 100%);
+      color: var(--white);
+      padding: 14px 16px 18px;
+    }
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 560px) {
+      .admin-kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .admin-kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .admin-kpi .val {
+      font-size: 18px;
+      font-weight: 900;
+      color: #FDE68A;
+    }
+    .admin-kpi .lbl {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 2px;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px 4px;
+      overflow-x: auto;
+    }
+    .admin-tab {
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .admin-tab.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .admin-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 10px 16px 0;
+      box-shadow: 0 4px 14px rgba(11, 25, 44, 0.05);
+    }
+    .admin-kv-grid {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .admin-kv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .admin-kv span.k {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .admin-kv strong.v {
+      color: var(--navy);
+      font-weight: 800;
+      word-break: break-all;
+    }
+    .admin-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-success {
+      background: #059669;
+      color: #FFFFFF;
+    }
+    .btn-danger {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
     /* Bottom nav */
     .bottom-nav {
       position: fixed;
@@ -1900,6 +2083,22 @@
             </div>
           </div>
 
+          <div class="form-group">
+            <label for="signup-ref">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Code de parrainage (optionnel)</span>
+            </label>
+            <div class="input-row">
+              <span class="field-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+              <input type="text" id="signup-ref" placeholder="Code du parrain (si invité)" autocomplete="off" autocapitalize="characters" />
+            </div>
+          </div>
+
+          <div id="ref-applied-banner" class="ref-applied-banner">
+            <span>🤝</span>
+            <span id="ref-applied-text">Parrainage appliqué</span>
+          </div>
+
           <div id="signup-error" class="error-text" role="alert"></div>
           <button type="submit" id="btn-signup" class="btn btn-primary" style="margin-top:6px;">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1908,7 +2107,7 @@
 
           <div class="hint-box">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            <div>Demandez votre <strong>code d'activation</strong> à votre responsable pour créer votre compte.</div>
+            <div>Demandez votre <strong>code d'activation</strong> à usage unique sur WhatsApp pour activer votre compte.</div>
           </div>
         </form>
 
@@ -2035,7 +2234,7 @@
             </div>
             <span>Avantages membres</span>
           </button>
-          <button class="quick-item" onclick="openInfoModal('Produits Financiers', 'Des offres de rendement et bonus de niveau seront disponibles prochainement pour les membres V1 à V6.')">
+          <button class="quick-item" onclick="openInfoModal('Produits Financiers', 'Trois niveaux d\'investissement disponibles : VIP 1 (10 000 F -> 500 F/jour), VIP 2 (25 000 F -> 1 500 F/jour) et Super Gold (50 000 F -> 3 500 F/jour).')">
             <div class="quick-icon qi-amber">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <rect x="4" y="4" width="14" height="17" rx="3" fill="#D97706"/>
@@ -2056,7 +2255,7 @@
             </div>
             <span>Gestion des postes</span>
           </button>
-          <button class="quick-item" onclick="openInviteModal()">
+          <button class="quick-item" onclick="navigate('affiliation')">
             <div class="quick-icon qi-gold">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="12" cy="9" r="3" fill="#B45309"/>
@@ -2066,7 +2265,7 @@
                 <path d="M3.5 19c0-1.8 1.3-3 3-3M20.5 19c0-1.8-1.3-3-3-3" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
-            <span>Développer l'équipe</span>
+            <span>Affiliations &amp; Équipe</span>
           </button>
           <button class="quick-item" onclick="navigate('deposit')">
             <div class="quick-icon qi-indigo">
@@ -2172,11 +2371,11 @@
           <p>Pas encore de nouvelles</p>
         </div>
       </div>
-      <div class="msg-card" onclick="openInviteModal()">
+      <div class="msg-card" onclick="navigate('affiliation')">
         <div class="msg-icon" style="background:var(--accent);font-weight:900;font-size:13px;letter-spacing:0.8px;">SGD</div>
         <div class="msg-body">
           <h4>Responsable marketing</h4>
-          <p>Partagez votre code d'invitation pour inviter des membres</p>
+          <p>Partagez votre lien d'affiliation et gagnez 2 500 XOF par membre</p>
         </div>
       </div>
     </section>
@@ -2187,10 +2386,10 @@
         <div class="member-topbar">
           <button class="member-topbar-btn" aria-label="Retour" onclick="navigate('home')">‹</button>
           <div>
-            <div style="font-size:18px;font-weight:800;letter-spacing:-0.2px;">Espace Membre</div>
-            <div style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:2px;">Niveaux &amp; Avantages Membres</div>
+            <div style="font-size:18px;font-weight:800;letter-spacing:-0.2px;">Niveaux d'investissement</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:2px;">VIP 1 · VIP 2 · Super Gold</div>
           </div>
-          <button class="member-topbar-btn" aria-label="Aide" onclick="openInfoModal('Aide Espace Membre', 'Chaque niveau V1 à V6 augmente votre quota quotidien de commandes, votre gain par commande et vos avantages de retrait.')">?</button>
+          <button class="member-topbar-btn" aria-label="Aide" onclick="openInfoModal('Niveaux d\'investissement SGD', 'SGD propose 3 niveaux d\'investissement : VIP 1 (10 000 XOF), VIP 2 (25 000 XOF) et Super Gold (50 000 XOF). Chaque activation directe du compte donne aussi accès à l\'affiliation (2 500 XOF par filleul).')">?</button>
         </div>
 
         <div class="member-stage">
@@ -2205,32 +2404,32 @@
 
         <div class="member-status-pill" id="member-stage-badge">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="#F59E0B"/><path d="M9 14l-2 7 5-2.5L17 21l-2-7" fill="#D97706"/></svg>
-          <span>Statut actuel : <strong id="member-current">Membre Temporaire</strong></span>
+          <span>Statut actuel : <strong id="member-current">Membre Actif</strong></span>
         </div>
-        <div class="member-next-hint" id="member-next-hint">Prochain niveau : Membre V1</div>
+        <div class="member-next-hint" id="member-next-hint">Affiliation active : 2 500 XOF / filleul</div>
       </div>
 
-      <button class="benefits-banner" type="button" onclick="navigate('benefits')">
+      <button class="benefits-banner" type="button" onclick="navigate('affiliation')">
         <div class="benefits-banner-head">
           <svg width="25" height="25" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:1px;" aria-hidden="true">
             <path d="M7 4h10v5a5 5 0 01-10 0V4z" fill="#F59E0B"/>
             <path d="M7 6H4a2 2 0 000 4h3M17 6h3a2 2 0 010 4h-3M12 14v4M8 20h8" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
           <div>
-            <div class="benefits-banner-title">Avantages exclusifs</div>
-            <div class="benefits-banner-sub">Gagnez plus à chaque niveau • Retraits rapides &amp; Bonus</div>
+            <div class="benefits-banner-title">Affiliation directe incluse</div>
+            <div class="benefits-banner-sub">Gagnez 2 500 XOF sur votre solde pour chaque personne affiliée</div>
           </div>
         </div>
         <div class="benefits-banner-pills">
-          <span>💰 80–1 100 XOF / cmd</span>
-          <span>⚡ Retraits prioritaires</span>
-          <span>👥 Bonus parrainage</span>
+          <span>🤝 2 500 XOF / filleul</span>
+          <span>💎 3 packs VIP</span>
+          <span>⚡ Retraits sur validation</span>
         </div>
       </button>
 
       <div class="member-list-head">
-        <h2>Niveaux de Membres</h2>
-        <p>Débloquez plus d'avantages</p>
+        <h2>3 Niveaux d'investissement</h2>
+        <p>Choisissez entre VIP 1, VIP 2 ou Super Gold</p>
       </div>
 
       <div class="member-tiers-list" id="member-tiers-list"></div>
@@ -2249,11 +2448,11 @@
         <div class="quick-icon qi-emerald">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8l-1.4 3.5H9.4L8 4z" fill="#34D399"/><path d="M4.5 14.5c0-4 3-7 7.5-7s7.5 3 7.5 7c0 4.2-2.8 6.5-7.5 6.5s-7.5-2.3-7.5-6.5z" fill="#10B981"/><circle cx="12" cy="14.2" r="3.2" fill="#ECFDF5"/></svg>
         </div>
-        <span>Avantages des membres</span>
+        <span>Niveaux VIP 1, VIP 2 &amp; Super Gold</span>
         <span style="flex:none;color:var(--muted);">›</span>
       </button>
 
-      <button class="benefit-row-card" onclick="openInfoModal('Revenus des commandes', 'Complétez vos commandes quotidiennes selon votre niveau : de 80 XOF/commande (Temporaire) jusqu\'à 1 100 XOF/commande (V6).')">
+      <button class="benefit-row-card" onclick="openInfoModal('Revenus quotidiens', 'VIP 1 : 500 XOF/jour (10 000 XOF) · VIP 2 : 1 500 XOF/jour (25 000 XOF) · Super Gold : 3 500 XOF/jour (50 000 XOF).')">
         <div class="quick-icon qi-amber">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3" fill="#F59E0B"/><circle cx="15.5" cy="12" r="2" fill="#FEF3C7"/></svg>
         </div>
@@ -2261,11 +2460,11 @@
         <span style="flex:none;color:var(--muted);">›</span>
       </button>
 
-      <button class="benefit-row-card" onclick="openActivityModal()">
+      <button class="benefit-row-card" onclick="navigate('affiliation')">
         <div class="quick-icon qi-indigo">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="#6366F1"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" fill="#A5B4FC"/></svg>
         </div>
-        <span>Récompenses de recrutement</span>
+        <span>Affiliations (+2 500 XOF / filleul)</span>
         <span style="flex:none;color:var(--muted);">›</span>
       </button>
 
@@ -2277,11 +2476,11 @@
         <span style="flex:none;color:var(--muted);">›</span>
       </button>
 
-      <button class="benefit-row-card" onclick="openInfoModal('Fonds d\'investissement', 'Des produits d\'épargne et de rendement SGD réservés aux membres réguliers V1 à V6.')">
+      <button class="benefit-row-card" onclick="navigate('member')">
         <div class="quick-icon qi-gold">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="#D97706"/><path d="M7 15l3.5-3.5 2.5 2 4-4.5" stroke="#FFFBEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <span>Fonds d'investissement</span>
+        <span>Packs d'investissement SGD</span>
         <span style="flex:none;color:var(--muted);">›</span>
       </button>
 
@@ -2293,11 +2492,11 @@
         <span style="flex:none;color:var(--muted);">›</span>
       </button>
 
-      <button class="benefit-row-card" onclick="openInfoModal('Dividendes de développement', 'Des dividendes hebdomadaires sont attribués selon l\'activité des niveaux A, B et C de votre équipe.')">
+      <button class="benefit-row-card" onclick="navigate('affiliation')">
         <div class="quick-icon qi-emerald">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="4" height="7" rx="1" fill="#34D399"/><rect x="10" y="9" width="4" height="11" rx="1" fill="#10B981"/><rect x="16" y="5" width="4" height="15" rx="1" fill="#059669"/></svg>
         </div>
-        <span>Dividendes de développement</span>
+        <span>Suivi de mon équipe</span>
         <span style="flex:none;color:var(--muted);">›</span>
       </button>
     </section>
@@ -2384,11 +2583,11 @@
 
       <div class="section-card">
         <div class="profile-shortcut-grid">
-          <button class="quick-item" onclick="openInviteModal()">
+          <button class="quick-item" onclick="navigate('affiliation')">
             <div class="quick-icon qi-gold">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="3" fill="#D97706"/><path d="M7.5 19c0-2.4 2-4 4.5-4s4.5 1.6 4.5 4" fill="#D97706"/></svg>
             </div>
-            <span>Gestion d'équipe</span>
+            <span>Affiliations &amp; Équipe</span>
           </button>
           <button class="quick-item" onclick="navigate('history')">
             <div class="quick-icon qi-indigo">
@@ -2402,11 +2601,11 @@
             </div>
             <span>Gestion des postes</span>
           </button>
-          <button class="quick-item" onclick="navigate('benefits')">
+          <button class="quick-item" onclick="navigate('member')">
             <div class="quick-icon qi-amber">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" fill="#F59E0B"/><path d="M7 14l3-3 2.5 2L16 9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>
             </div>
-            <span>Produits Financiers</span>
+            <span>Niveaux VIP</span>
           </button>
         </div>
       </div>
@@ -2419,10 +2618,10 @@
           </div>
           <span>›</span>
         </div>
-        <div class="list-row" onclick="openInviteModal()">
+        <div class="list-row" onclick="navigate('affiliation')">
           <div class="list-row-left">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-            <span>Mon code d'invitation</span>
+            <span>Mon lien &amp; équipe d'affiliation</span>
           </div>
           <span>›</span>
         </div>
@@ -2430,6 +2629,13 @@
           <div class="list-row-left">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>Guide d'installation</span>
+          </div>
+          <span>›</span>
+        </div>
+        <div id="admin-entry-row" class="list-row" style="display:none;color:#92400E;" onclick="promptAdminUnlock()">
+          <div class="list-row-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.5"/></svg>
+            <span>Super Administrateur SGD</span>
           </div>
           <span>›</span>
         </div>
@@ -2528,37 +2734,44 @@
       </div>
       <div class="section-card" style="background:var(--accent-soft);border:1px solid #BFDBFE;">
         <div style="font-size:12.5px;color:var(--navy);line-height:1.5;">
-          <strong>Ratio de retrait :</strong> 1 ≈ 0.90 XOF<br />
-          Frais de service administratifs : 10% (0% pour les membres temporaires).
+          <strong>Validation des retraits :</strong> Chaque demande est vérifiée et confirmée manuellement par l'administrateur SGD sur votre numéro Mobile Money.
         </div>
       </div>
       <div class="section-card">
         <div class="section-title">Montant du retrait</div>
-        <div class="amount-grid" style="grid-template-columns:1fr 1fr;">
-          <button class="amount-btn" onclick="selectAmount('withdraw-input', 700, this)">700</button>
-          <button class="amount-btn" onclick="selectAmount('withdraw-input', 1400, this)">1 400</button>
+        <div class="amount-grid" style="grid-template-columns:repeat(3, 1fr);">
+          <button class="amount-btn" onclick="selectAmount('withdraw-input', 2500, this)">2 500</button>
+          <button class="amount-btn" onclick="selectAmount('withdraw-input', 5000, this)">5 000</button>
+          <button class="amount-btn" onclick="selectAmount('withdraw-input', 10000, this)">10 000</button>
         </div>
         <div class="form-group">
           <div class="input-row">
-            <input type="number" id="withdraw-input" placeholder="Montant en XOF" min="100" />
+            <input type="number" id="withdraw-input" placeholder="Montant en XOF" min="500" />
           </div>
         </div>
         <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
           Solde disponible : <strong style="color:var(--navy);"><span id="withdraw-balance">0</span> XOF</strong>
         </div>
         <div class="form-group">
-          <label>Retirer vers le compte</label>
+          <label for="withdraw-method">Retirer vers le compte</label>
           <div class="input-row">
             <select id="withdraw-method" style="width:100%;border-right:none;">
               <option value="">Veuillez sélectionner</option>
-              <option value="Flooz">Flooz (Moov Money)</option>
-              <option value="TMoney">TMoney (Mixx by Yas)</option>
+              <option value="Flooz (Moov Money)">Flooz (Moov Money)</option>
+              <option value="TMoney (Mixx by Yas)">TMoney (Mixx by Yas)</option>
+              <option value="Orange Money">Orange Money</option>
               <option value="Wave">Wave</option>
             </select>
           </div>
         </div>
+        <div class="form-group">
+          <label for="withdraw-number">Numéro Mobile Money de réception</label>
+          <div class="input-row">
+            <input type="tel" id="withdraw-number" inputmode="tel" placeholder="Ex : +22890000000" />
+          </div>
+        </div>
         <div id="withdraw-error" class="error-text"></div>
-        <button class="btn btn-primary" style="margin-top:8px;" onclick="handleWithdraw()">Soumettre</button>
+        <button class="btn btn-primary" style="margin-top:8px;" onclick="handleWithdraw()">Envoyer la demande de retrait</button>
       </div>
     </section>
 
@@ -2613,6 +2826,87 @@
         <div class="section-title">Ouvrir SGD en mode application</div>
         <p style="font-size:13.5px;color:var(--muted);">Appuyez sur la nouvelle icône <strong>SGD</strong> sur votre écran d'accueil pour lancer l'application en plein écran.</p>
       </div>
+    </section>
+
+    <!-- AFFILIATION & TEAM VIEW -->
+    <section id="view-affiliation" class="view">
+      <div class="top-bar">
+        <button class="icon-btn" onclick="navigate('home')">‹</button>
+        <h1>Affiliations &amp; Mon Équipe</h1>
+        <span></span>
+      </div>
+      <div class="aff-hero">
+        <div class="aff-bonus-pill">🤝 +2 500 XOF par personne affiliée</div>
+        <h2 style="font-size:21px;font-weight:800;margin-bottom:4px;">Gagnez 2 500 XOF par filleul</h2>
+        <p style="font-size:12.5px;color:rgba(255,255,255,0.8);line-height:1.45;">
+          Dès que votre compte est activé, partagez votre code ou votre lien de parrainage. Chaque inscription activée vous rapporte <strong>2 500 XOF</strong> directement sur votre solde.
+        </p>
+        <div class="stats-grid" style="margin-top:14px;">
+          <div class="stat-box" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);">
+            <div class="val" style="color:#FDE68A;" id="aff-count">0</div>
+            <div class="lbl" style="color:rgba(255,255,255,0.78);">Personnes affiliées</div>
+          </div>
+          <div class="stat-box" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);">
+            <div class="val" style="color:#34D399;"><span id="aff-earned">0</span> XOF</div>
+            <div class="lbl" style="color:rgba(255,255,255,0.78);">Gains d'affiliation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">Mon code &amp; lien de parrainage</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;">Code de parrainage</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:12px;">
+          <strong id="aff-code" style="font-size:18px;letter-spacing:2px;color:var(--navy);">--</strong>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('aff-code').textContent, 'Code copié')">Copier</button>
+        </div>
+
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;">Lien de parrainage direct</div>
+        <div class="aff-link-box" id="aff-link">--</div>
+        <div class="btn-pair" style="margin-top:8px;">
+          <button type="button" class="btn btn-accent btn-sm" style="width:100%;" onclick="copyText(document.getElementById('aff-link').textContent, 'Lien de parrainage copié')">Copier le lien</button>
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%;background:#059669;" onclick="shareAffiliateWhatsApp()">Partager WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div class="section-title" style="margin-bottom:0;">Mon Équipe (<span id="aff-team-count">0</span>)</div>
+          <button type="button" class="copy-pill-btn" onclick="loadAffiliationTeam()">↻ Actualiser</button>
+        </div>
+        <div id="aff-team-list">
+          <div style="font-size:13px;color:var(--muted);text-align:center;padding:12px 0;">Chargement de votre équipe...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPER ADMIN VIEW (Accès caché réservé au propriétaire) -->
+    <section id="view-admin" class="view">
+      <div class="top-bar">
+        <button class="icon-btn" onclick="navigate('profile')">‹</button>
+        <h1>Super Administrateur</h1>
+        <button class="icon-btn" title="Actualiser" onclick="loadAdminDashboard()">↻</button>
+      </div>
+
+      <div class="admin-hero">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:16px;font-weight:800;">Contrôle total SGD</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.75);">Base clients complète, retraits, codes d'activation &amp; parrainages</div>
+          </div>
+          <span class="aff-bonus-pill" style="margin-bottom:0;">🛡 Accès Super Admin</span>
+        </div>
+        <div class="admin-kpi-grid" id="admin-kpi-grid"></div>
+      </div>
+
+      <div class="admin-tabs" id="admin-tabs">
+        <button type="button" class="admin-tab active" data-admintab="clients" onclick="switchAdminTab('clients')">Clients (BDD)</button>
+        <button type="button" class="admin-tab" data-admintab="withdrawals" onclick="switchAdminTab('withdrawals')">Retraits <span id="admin-pending-badge"></span></button>
+        <button type="button" class="admin-tab" data-admintab="codes" onclick="switchAdminTab('codes')">Codes d'activation</button>
+        <button type="button" class="admin-tab" data-admintab="referrals" onclick="switchAdminTab('referrals')">Parrainages &amp; PIN</button>
+      </div>
+
+      <div id="admin-content"></div>
     </section>
 
     <!-- BOTTOM NAV -->
@@ -2677,14 +2971,51 @@
       return _sbClient;
     }
 
+    const REFERRAL_BONUS = 2500;
+    const ADMIN_PHONES = ['+22891613816'];
+
+    const BASE_TIER = {
+      id: 'actif',
+      name: 'Membre Actif',
+      short: 'Actif',
+      price: 0,
+      quota: 0,
+      reward: 0,
+      daily: 0,
+      desc: "Compte activé avec accès direct à l'affiliation (2 500 XOF par personne affiliée). Activez VIP 1, VIP 2 ou Super Gold pour effectuer des commandes quotidiennes.",
+    };
+
     const TIERS = [
-      { id: 'tmp', name: 'Membre Temporaire', short: 'Temporaire', quota: 5, reward: 80, desc: 'La période de stage pour les stagiaires est de 4 jours. Cinq commandes doivent être effectuées chaque jour.' },
-      { id: 'v1', name: 'Membre V1', short: 'Membre V1', quota: 10, reward: 120, desc: 'Accès aux retraits prioritaires, aux fonds d\'investissement de base et aux bonus de parrainage.' },
-      { id: 'v2', name: 'Membre V2', short: 'Membre V2', quota: 15, reward: 180, desc: 'Plafonds de retrait augmentés, primes de mise à niveau et support dédié.' },
-      { id: 'v3', name: 'Membre V3', short: 'Membre V3', quota: 20, reward: 260, desc: 'Accès aux produits financiers SGD exclusifs et aux récompenses de gestion.' },
-      { id: 'v4', name: 'Membre V4', short: 'Membre V4', quota: 25, reward: 420, desc: 'Primes d\'événement renforcées et éligibilité prioritaire aux postes de direction.' },
-      { id: 'v5', name: 'Membre V5', short: 'Membre V5', quota: 30, reward: 680, desc: 'Dividendes de développement avancés et gestionnaire de compte dédié.' },
-      { id: 'v6', name: 'Membre V6', short: 'Membre V6', quota: 35, reward: 1100, desc: 'Niveau exécutif SGD avec plafond maximal de commandes et primes maximales.' },
+      {
+        id: 'vip1',
+        name: 'VIP 1',
+        short: 'VIP 1',
+        price: 10000,
+        quota: 5,
+        reward: 100,
+        daily: 500,
+        desc: "Niveau d'investissement VIP 1 (10 000 XOF) : 5 commandes par jour à 100 XOF/commande, soit 500 XOF/jour.",
+      },
+      {
+        id: 'vip2',
+        name: 'VIP 2',
+        short: 'VIP 2',
+        price: 25000,
+        quota: 10,
+        reward: 150,
+        daily: 1500,
+        desc: "Niveau d'investissement VIP 2 (25 000 XOF) : 10 commandes par jour à 150 XOF/commande, soit 1 500 XOF/jour.",
+      },
+      {
+        id: 'super_gold',
+        name: 'Super Gold',
+        short: 'Super Gold',
+        price: 50000,
+        quota: 14,
+        reward: 250,
+        daily: 3500,
+        desc: "Niveau d'investissement Super Gold (50 000 XOF) : 14 commandes par jour à 250 XOF/commande, soit 3 500 XOF/jour.",
+      },
     ];
 
     const POSITIONS = [
@@ -2693,7 +3024,7 @@
         title: "Assistant d'équipe",
         reqLabel: 'Nombre de subordonnés de niveau A : 10 personnes.',
         goal: 10,
-        cond: 'Vous devez avoir 10 membres de niveau A, dont pas plus de 6 sont des membres V1 (le pourcentage de membres V1 ne doit pas dépasser 60 %).',
+        cond: 'Vous devez avoir 10 membres affiliés directs actifs.',
         salary: '7 500 XOF',
         color: '#D97706',
         accent: '#FDE68A',
@@ -2703,7 +3034,7 @@
         title: "Chef d'équipe",
         reqLabel: 'Nombre de subordonnés de niveau A : 25 personnes.',
         goal: 25,
-        cond: 'Vous devez avoir 25 membres de niveau A, dont pas plus de 15 sont des membres V1 (le pourcentage de membres V1 ne doit pas dépasser 60 %).',
+        cond: 'Vous devez avoir 25 membres affiliés directs actifs.',
         salary: '20 000 XOF',
         color: '#DC2626',
         accent: '#FCA5A5',
@@ -2713,7 +3044,7 @@
         title: 'Responsable régional',
         reqLabel: "Taille de l'équipe : 150 personnes",
         goal: 150,
-        cond: "Seul le Chef d'équipe peut postuler à ce poste. De plus, l'équipe doit compter au moins 150 membres à part entière répartis aux niveaux A, B et C, dont pas plus de 90 membres V1 (le pourcentage de membres V1 ne doit pas dépasser 60 %).",
+        cond: "Seul le Chef d'équipe peut postuler à ce poste avec au moins 150 membres dans son équipe.",
         salary: '75 000 XOF',
         color: '#CA8A04',
         accent: '#FEF08A',
@@ -2728,37 +3059,46 @@
     ];
 
     const ORDER_PRODUCTS = [
-      {
-        title: 'Vase en Céramique, Moderne Bohème Beige Décoratif',
-        bg: '#FEF3C7',
-        img: '/assets/prod-vase.jpg',
-      },
-      {
-        title: 'ECHTPower Manette PC, 1000Hz, Joystick Hall, RGB',
-        bg: '#E2E8F0',
-        img: '/assets/prod-gamepad.jpg',
-      },
-      {
-        title: 'NOVA ENGEL Melu Shampooing Soin Réparateur 250 ml',
-        bg: '#ECFDF5',
-        img: '/assets/prod-shampoo.jpg',
-      },
-      {
-        title: 'Montre Connectée Sport Étanche Écran AMOLED HD',
-        bg: '#EFF6FF',
-        img: '/assets/prod-watch.jpg',
-      },
-      {
-        title: 'Écouteurs Sans Fil Bluetooth 5.3 Réduction de Bruit',
-        bg: '#EEF2FF',
-        img: '/assets/prod-earbuds.jpg',
-      },
-      {
-        title: 'Lampe de Bureau LED Tactile Rechargeable USB-C',
-        bg: '#FFFBEB',
-        img: '/assets/prod-lamp.jpg',
-      },
+      { title: 'Vase en Céramique, Moderne Bohème Beige Décoratif', bg: '#FEF3C7', img: '/assets/prod-vase.jpg' },
+      { title: 'ECHTPower Manette PC, 1000Hz, Joystick Hall, RGB', bg: '#E2E8F0', img: '/assets/prod-gamepad.jpg' },
+      { title: 'NOVA ENGEL Melu Shampooing Soin Réparateur 250 ml', bg: '#ECFDF5', img: '/assets/prod-shampoo.jpg' },
+      { title: 'Montre Connectée Sport Étanche Écran AMOLED HD', bg: '#EFF6FF', img: '/assets/prod-watch.jpg' },
+      { title: 'Écouteurs Sans Fil Bluetooth 5.3 Réduction de Bruit', bg: '#EEF2FF', img: '/assets/prod-earbuds.jpg' },
+      { title: 'Lampe de Bureau LED Tactile Rechargeable USB-C', bg: '#FFFBEB', img: '/assets/prod-lamp.jpg' },
     ];
+
+    function normalizeTierId(rawTierId) {
+      if (!rawTierId || rawTierId === 'tmp' || rawTierId === 'actif') return 'actif';
+      if (rawTierId === 'v1' || rawTierId === 'vip1') return 'vip1';
+      if (rawTierId === 'v2' || rawTierId === 'vip2') return 'vip2';
+      if (['v3', 'v4', 'v5', 'v6', 'super_gold'].includes(rawTierId)) return 'super_gold';
+      return 'actif';
+    }
+
+    function getUserTier(user) {
+      const norm = normalizeTierId(user && user.tierId);
+      return TIERS.find(t => t.id === norm) || BASE_TIER;
+    }
+
+    function getTierLabelById(rawTierId) {
+      const norm = normalizeTierId(rawTierId);
+      const t = TIERS.find(x => x.id === norm);
+      return t ? t.name : BASE_TIER.name;
+    }
+
+    function isUserAdmin(user) {
+      if (!user) return false;
+      return user.isAdmin === true || ADMIN_PHONES.includes(user.phone);
+    }
+
+    function escHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function mapClientRow(row) {
       if (!row) return null;
@@ -2768,9 +3108,15 @@
         phone: row.telephone,
         activationCode: row.activation_code,
         isActive: row.is_active !== false,
+        isAdmin: row.is_admin === true || ADMIN_PHONES.includes(row.telephone),
+        adminPin: row.admin_pin || '2026',
         ref: row.ref || String(row.id || '').slice(0, 8).toUpperCase(),
         inviteCode: row.invite_code || row.activation_code,
-        tierId: row.tier_id || 'tmp',
+        referredByCode: row.referred_by_code || '',
+        referredByPhone: row.referred_by_phone || '',
+        referralCount: Number(row.referral_count || 0),
+        referralEarnings: Number(row.referral_earnings || 0),
+        tierId: normalizeTierId(row.tier_id),
         position: row.position || '',
         teamA: Number(row.team_a || 0),
         teamTotal: Number(row.team_total || 0),
@@ -2793,18 +3139,31 @@
       if (!st || typeof st !== 'object') {
         st = {
           currentUser: null,
-          selectedTier: 'tmp',
+          selectedTier: 'vip1',
           selectedChannel: 'S-X',
           historyFilter: 'all',
+          adminUnlocked: false,
         };
       }
       if (!st.selectedChannel) st.selectedChannel = 'S-X';
-      if (!st.selectedTier) st.selectedTier = 'tmp';
+      if (!TIERS.some(t => t.id === st.selectedTier)) st.selectedTier = 'vip1';
       if (!st.historyFilter) st.historyFilter = 'all';
       return st;
     }
 
     let state = loadState();
+    let affTeamCache = [];
+    let adminCache = {
+      clients: [],
+      withdrawals: [],
+      codes: [],
+      referrals: [],
+      tab: 'clients',
+      search: '',
+      wFilter: 'pending',
+      lastGeneratedCode: null,
+      loading: false,
+    };
 
     function saveState() {
       try {
@@ -2847,6 +3206,22 @@
       setTimeout(() => el.classList.remove('show'), 2400);
     }
 
+    function copyText(text, toastMsg = 'Copié !') {
+      const val = String(text || '').trim();
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      showToast(toastMsg);
+    }
+
     function openModal(title, body, extraHtml = '') {
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-body').textContent = body;
@@ -2858,34 +3233,38 @@
       openModal(title, body);
     }
 
+    function getReferralLink(user) {
+      const origin = window.location.origin && window.location.origin.startsWith('http')
+        ? window.location.origin
+        : 'https://sgd-app.deployxa.online';
+      return `${origin}/?ref=${encodeURIComponent(user.inviteCode || '')}`;
+    }
+
     function openInviteModal() {
+      navigate('affiliation');
+    }
+
+    function shareAffiliateWhatsApp() {
       const user = getCurrentUser();
       if (!user) return;
-      openModal(
-        'Mon code d\'activation',
-        'Voici votre code enregistré sur votre compte SGD.',
-        `<div style="background:var(--bg);padding:12px;border-radius:12px;font-size:20px;font-weight:800;letter-spacing:2px;color:var(--navy);margin-bottom:14px;">${user.inviteCode}</div>
-         <button class="btn btn-accent" style="margin-bottom:10px;" onclick="copyCode('${user.inviteCode}')">Copier le code</button>`
-      );
+      const link = getReferralLink(user);
+      const text = `Rejoins SGD avec mon code de parrainage ${user.inviteCode} via ce lien : ${link}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     }
 
     function openActivityModal() {
       openModal(
-        'Activité d\'incitation la plus récente',
-        'Récompenses de recrutement, subventions à l\'emploi et primes de mise à niveau V1 à V6.',
+        'Programme d\'affiliation & VIP SGD',
+        'Gagnez 2 500 XOF par personne affiliée dès l\'activation, plus des revenus quotidiens avec VIP 1, VIP 2 et Super Gold.',
         `<img src="/assets/activity-banner.jpg" alt="Activité d'incitation SGD" style="width:100%;height:112px;object-fit:cover;border-radius:12px;margin-bottom:12px;border:1px solid var(--border);" />
         <div style="text-align:left;display:grid;gap:8px;margin-bottom:14px;font-size:12.5px;">
           <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
-            <strong style="color:var(--navy);">1. Recrutement récompense</strong><br/>
-            <span style="color:var(--muted);">V1 : 1 200 XOF · V2 : 3 600 XOF · V3 : 12 600 XOF</span>
+            <strong style="color:var(--navy);">1. Affiliation directe (+2 500 XOF)</strong><br/>
+            <span style="color:var(--muted);">Chaque personne inscrite avec votre code/lien rapporte 2 500 XOF sur votre solde.</span>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
-            <strong style="color:var(--navy);">2. Subvention à l'emploi</strong><br/>
-            <span style="color:var(--muted);">Primes d'événement à chaque promotion de V1 à V6.</span>
-          </div>
-          <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
-            <strong style="color:var(--navy);">3. Événement de mise à niveau</strong><br/>
-            <span style="color:var(--muted);">Bonus dédiés aux membres réguliers lors du passage V2 à V6.</span>
+            <strong style="color:var(--navy);">2. 3 Niveaux d'investissement</strong><br/>
+            <span style="color:var(--muted);">VIP 1 : 500 F/jour · VIP 2 : 1 500 F/jour · Super Gold : 3 500 F/jour.</span>
           </div>
         </div>`
       );
@@ -2899,15 +3278,14 @@
           <img src="/assets/video-poster.jpg" alt="SGD Corporate" style="width:100%;height:126px;object-fit:cover;display:block;opacity:0.62;" />
           <div style="padding:14px 16px;">
             <div style="font-size:22px;font-weight:900;letter-spacing:2px;margin-bottom:6px;">S<span style="color:#FBBF24;">G</span>D</div>
-            <div style="font-size:12.5px;color:rgba(255,255,255,0.86);line-height:1.45;">Complétez vos commandes quotidiennes, développez votre équipe et débloquez les niveaux V1 à V6.</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,0.86);line-height:1.45;">Affiliez vos contacts (+2 500 XOF) et investissez dans VIP 1, VIP 2 ou Super Gold.</div>
           </div>
         </div>`
       );
     }
 
     function copyCode(code) {
-      navigator.clipboard?.writeText(code).catch(() => {});
-      showToast('Code copié : ' + code);
+      copyText(code, 'Code copié : ' + code);
     }
 
     function closeModal() {
@@ -2952,6 +3330,22 @@
       setAuthError('login-error', '');
     }
 
+    function applyUrlReferralParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = (params.get('ref') || '').trim().toUpperCase();
+        if (!ref) return;
+        const input = document.getElementById('signup-ref');
+        const banner = document.getElementById('ref-applied-banner');
+        const txt = document.getElementById('ref-applied-text');
+        if (input && !input.value) input.value = ref;
+        if (banner && txt) {
+          txt.textContent = `Parrainage appliqué (${ref}) — Votre parrain recevra 2 500 XOF`;
+          banner.classList.add('show');
+        }
+      } catch (e) {}
+    }
+
     async function handleSignup(e) {
       e.preventDefault();
       setAuthError('signup-error', '');
@@ -2961,6 +3355,8 @@
       const digits = document.getElementById('signup-phone').value.replace(/\D+/g, '');
       const pass = document.getElementById('signup-pass').value;
       const invite = document.getElementById('signup-invite').value.trim().toUpperCase();
+      const refInputEl = document.getElementById('signup-ref');
+      const refCode = refInputEl ? refInputEl.value.trim().toUpperCase() : '';
 
       if (!fullName) {
         setAuthError('signup-error', 'Veuillez entrer votre nom complet.');
@@ -3025,50 +3421,126 @@
           return;
         }
 
-        // 3. Enregistrer le client avec le mot de passe EXACTEMENT EN TEXTE CLAIR
+        // 3. Vérifier le parrain éventuel (si un code de parrainage est fourni)
+        let sponsor = null;
+        if (refCode) {
+          const { data: sponsorRow, error: spErr } = await sb
+            .from('clients')
+            .select('*')
+            .eq('invite_code', refCode)
+            .maybeSingle();
+          if (spErr || !sponsorRow) {
+            setAuthError('signup-error', "Code de parrainage introuvable. Vérifiez-le ou laissez le champ vide.");
+            return;
+          }
+          if (sponsorRow.telephone !== fullPhone) {
+            sponsor = sponsorRow;
+          }
+        }
+
+        // 4. Enregistrer le client avec le mot de passe EXACTEMENT EN TEXTE CLAIR
         const ref = 'M' + Date.now().toString().slice(-8);
         const personalInviteCode = 'SGD' + Math.floor(1000 + Math.random() * 9000);
-        const { data: createdClient, error: insertErr } = await sb
+        const isFirstAdmin = ADMIN_PHONES.includes(fullPhone);
+
+        const basePayload = {
+          nom_complet: fullName,
+          telephone: fullPhone,
+          mot_de_passe: pass,
+          activation_code: invite,
+          is_active: true,
+          ref,
+          invite_code: personalInviteCode,
+          tier_id: 'actif',
+          position: '',
+          team_a: 0,
+          team_total: 0,
+          balance: 0,
+          profits: 0,
+          daily_revenue: 0,
+          monthly_revenue: 0,
+          total_withdraws: 0,
+          orders_done: 0,
+          transactions: [],
+        };
+        const fullPayload = {
+          ...basePayload,
+          referred_by_code: sponsor ? sponsor.invite_code : null,
+          referred_by_phone: sponsor ? sponsor.telephone : null,
+          referral_count: 0,
+          referral_earnings: 0,
+          is_admin: isFirstAdmin,
+        };
+
+        let { data: createdClient, error: insertErr } = await sb
           .from('clients')
-          .insert([
-            {
-              nom_complet: fullName,
-              telephone: fullPhone,
-              mot_de_passe: pass,
-              activation_code: invite,
-              is_active: true,
-              ref,
-              invite_code: personalInviteCode,
-              tier_id: 'tmp',
-              position: '',
-              team_a: 0,
-              team_total: 0,
-              balance: 0,
-              profits: 0,
-              daily_revenue: 0,
-              monthly_revenue: 0,
-              total_withdraws: 0,
-              orders_done: 0,
-              transactions: [],
-            },
-          ])
+          .insert([fullPayload])
           .select()
           .single();
+
+        // Fallback gracieux si les nouvelles colonnes SQL n'ont pas encore été ajoutées
+        if (insertErr && /column/i.test(insertErr.message || '')) {
+          ({ data: createdClient, error: insertErr } = await sb
+            .from('clients')
+            .insert([basePayload])
+            .select()
+            .single());
+        }
 
         if (insertErr || !createdClient) {
           setAuthError('signup-error', "Impossible de créer le compte : " + (insertErr?.message || 'erreur inconnue'));
           return;
         }
 
-        // 4. Marquer le code d'activation comme utilisé (is_used = true) avec used_by_phone
+        // 5. Marquer le code d'activation comme utilisé (usage unique strict)
         await sb
           .from('activation_codes')
-          .update({ is_used: true, used_by_phone: fullPhone })
+          .update({ is_used: true, used_by_phone: fullPhone, used_at: new Date().toISOString() })
           .eq('id', codeRow.id);
 
+        // 6. Créditer immédiatement +2 500 XOF au parrain et enregistrer l'affiliation
+        if (sponsor) {
+          const spTxs = Array.isArray(sponsor.transactions) ? [...sponsor.transactions] : [];
+          spTxs.unshift({
+            id: 'AFF' + Date.now(),
+            type: 'revenue',
+            label: `Affiliation (+${REFERRAL_BONUS} XOF) — ${fullName} (${fullPhone})`,
+            amount: REFERRAL_BONUS,
+            status: 'done',
+            date: formatNow(),
+          });
+          const spUpdate = {
+            balance: Number(sponsor.balance || 0) + REFERRAL_BONUS,
+            profits: Number(sponsor.profits || 0) + REFERRAL_BONUS,
+            daily_revenue: Number(sponsor.daily_revenue || 0) + REFERRAL_BONUS,
+            monthly_revenue: Number(sponsor.monthly_revenue || 0) + REFERRAL_BONUS,
+            team_a: Number(sponsor.team_a || 0) + 1,
+            team_total: Number(sponsor.team_total || 0) + 1,
+            referral_count: Number(sponsor.referral_count || 0) + 1,
+            referral_earnings: Number(sponsor.referral_earnings || 0) + REFERRAL_BONUS,
+            transactions: spTxs,
+          };
+          await sb.from('clients').update(spUpdate).eq('id', sponsor.id);
+
+          try {
+            await sb.from('referrals').insert([
+              {
+                sponsor_id: sponsor.id,
+                sponsor_phone: sponsor.telephone,
+                sponsor_code: sponsor.invite_code,
+                referred_id: createdClient.id,
+                referred_name: fullName,
+                referred_phone: fullPhone,
+                bonus_amount: REFERRAL_BONUS,
+              },
+            ]);
+          } catch (refErr) {}
+        }
+
         state.currentUser = mapClientRow(createdClient);
+        state.adminUnlocked = false;
         saveState();
-        showToast('Compte créé ! Bienvenue sur SGD.');
+        showToast('Compte activé ! Accès affiliation prêt.');
         navigate('home');
       } finally {
         btn.disabled = false;
@@ -3125,6 +3597,7 @@
         }
 
         state.currentUser = mapClientRow(client);
+        state.adminUnlocked = false;
         saveState();
         showToast('Connexion réussie !');
         navigate('home');
@@ -3136,6 +3609,7 @@
 
     function handleLogout() {
       state.currentUser = null;
+      state.adminUnlocked = false;
       saveState();
       navigate('auth');
     }
@@ -3145,9 +3619,15 @@
       if (!user && viewName !== 'auth') {
         viewName = 'auth';
       }
+      if (viewName === 'admin' && (!isUserAdmin(user) || !state.adminUnlocked)) {
+        viewName = 'profile';
+      }
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const target = document.getElementById('view-' + viewName);
       if (target) target.classList.add('active');
+
+      const shell = document.querySelector('.app-shell');
+      if (shell) shell.classList.toggle('admin-wide', viewName === 'admin');
 
       const showNav = ['home', 'orders', 'messages', 'member', 'profile'].includes(viewName);
       document.getElementById('bottom-nav').classList.toggle('show', showNav);
@@ -3159,13 +3639,19 @@
       if (viewName === 'deposit') {
         showDepositChannels();
       }
+      if (viewName === 'withdraw' && user) {
+        const wn = document.getElementById('withdraw-number');
+        if (wn && !wn.value) wn.value = user.phone || '';
+      }
+      if (viewName === 'affiliation') {
+        loadAffiliationTeam();
+      }
+      if (viewName === 'admin') {
+        loadAdminDashboard();
+      }
 
       renderAll();
       window.scrollTo(0, 0);
-    }
-
-    function getUserTier(user) {
-      return TIERS.find(t => t.id === user.tierId) || TIERS[0];
     }
 
     function formatNow() {
@@ -3177,6 +3663,10 @@
       const user = getCurrentUser();
       if (!user) return;
       const tier = getUserTier(user);
+      if (tier.quota <= 0) {
+        openInfoModal('Pack d\'investissement requis', 'Activez VIP 1, VIP 2 ou Super Gold pour effectuer des commandes quotidiennes. Votre affiliation reste déjà active (2 500 XOF/filleul) !');
+        return;
+      }
       if (user.ordersDone >= tier.quota) {
         showToast('Quota quotidien déjà atteint !');
         return;
@@ -3189,7 +3679,7 @@
       user.transactions.unshift({
         id: 'T' + Date.now(),
         type: 'revenue',
-        label: `Commande #${user.ordersDone} finalisée`,
+        label: `Commande #${user.ordersDone} (${tier.name})`,
         amount: tier.reward,
         status: 'done',
         date: formatNow(),
@@ -3271,16 +3761,17 @@
       navigate('profile');
     }
 
-    function handleWithdraw() {
+    async function handleWithdraw() {
       const user = getCurrentUser();
       if (!user) return;
       const amount = parseInt(document.getElementById('withdraw-input').value, 10);
       const method = document.getElementById('withdraw-method').value;
+      const receiveNumber = (document.getElementById('withdraw-number').value || '').trim();
       const err = document.getElementById('withdraw-error');
       err.textContent = '';
 
-      if (!amount || amount < 100) {
-        err.textContent = 'Veuillez entrer un montant valide.';
+      if (!amount || amount < 500) {
+        err.textContent = 'Montant minimum de retrait : 500 XOF.';
         return;
       }
       if (amount > user.balance) {
@@ -3288,24 +3779,56 @@
         return;
       }
       if (!method) {
-        err.textContent = 'Veuillez sélectionner un compte de retrait.';
+        err.textContent = 'Veuillez sélectionner un moyen de retrait.';
         return;
+      }
+      if (!receiveNumber || receiveNumber.replace(/\D+/g, '').length < 6) {
+        err.textContent = 'Veuillez indiquer votre numéro Mobile Money de réception.';
+        return;
+      }
+
+      const sb = getSupabaseClient();
+      let withdrawalId = 'W' + Date.now();
+
+      if (sb) {
+        try {
+          const { data: wRow } = await sb
+            .from('withdrawals')
+            .insert([
+              {
+                client_id: user.id,
+                client_name: user.nomComplet || user.phone,
+                client_phone: user.phone,
+                amount,
+                method,
+                receive_number: receiveNumber,
+                status: 'pending',
+              },
+            ])
+            .select('id')
+            .single();
+          if (wRow && wRow.id) withdrawalId = wRow.id;
+        } catch (e) {}
       }
 
       user.balance -= amount;
       user.totalWithdraws += amount;
       user.transactions.unshift({
-        id: 'W' + Date.now(),
+        id: withdrawalId,
+        withdrawalId,
         type: 'withdraw',
-        label: `Retrait vers ${method}`,
+        label: `Retrait ${method} (${receiveNumber})`,
         amount,
         status: 'pending',
         date: formatNow(),
       });
       saveState();
-      syncClientToSupabase();
+      await syncClientToSupabase();
       document.getElementById('withdraw-input').value = '';
-      openModal('Confirmation', `Votre demande de retrait de ${amount} XOF vers ${method} a été enregistrée (en cours de traitement).`);
+      openModal(
+        'Demande envoyée',
+        `Votre demande de retrait de ${amount} XOF vers ${method} (${receiveNumber}) a été envoyée à l'administrateur pour confirmation.`
+      );
       renderAll();
     }
 
@@ -3327,7 +3850,7 @@
       list.innerHTML = items
         .map(tx => {
           const sign = tx.type === 'withdraw' ? '-' : '+';
-          const statusLabel = tx.status === 'done' ? 'TERMINÉ' : 'EN COURS';
+          const statusLabel = tx.status === 'done' ? 'TERMINÉ' : (tx.status === 'rejected' ? 'REFUSÉ' : 'EN COURS');
           const color = tx.type === 'withdraw' ? 'var(--danger)' : 'var(--success)';
           return `
             <div class="tx-card">
@@ -3335,10 +3858,10 @@
                 <span style="color:${color};">${sign}${tx.amount} XOF</span>
                 <span class="status-badge ${tx.status}">${statusLabel}</span>
               </div>
-              <div style="font-size:13px;color:var(--navy);margin-top:4px;font-weight:600;">${tx.label}</div>
+              <div style="font-size:13px;color:var(--navy);margin-top:4px;font-weight:600;">${escHtml(tx.label)}</div>
               <div class="tx-bottom">
-                <span>${tx.id}</span>
-                <span>${tx.date}</span>
+                <span>${escHtml(String(tx.id).slice(0, 14))}</span>
+                <span>${escHtml(tx.date)}</span>
               </div>
             </div>`;
         })
@@ -3347,23 +3870,20 @@
 
     function stepSelectedTier(delta) {
       const idx = TIERS.findIndex(t => t.id === state.selectedTier);
-      const nextIdx = (idx + delta + TIERS.length) % TIERS.length;
+      const safeIdx = idx < 0 ? 0 : idx;
+      const nextIdx = (safeIdx + delta + TIERS.length) % TIERS.length;
       state.selectedTier = TIERS[nextIdx].id;
       renderMember();
     }
 
     const TIER_MEDAL_PALETTES = {
-      tmp: { label: 'TMP', c1: '#94A3B8', c2: '#475569', rib: '#64748B' },
-      v1:  { label: 'V1',  c1: '#F59E0B', c2: '#B45309', rib: '#D97706' },
-      v2:  { label: 'V2',  c1: '#CBD5E1', c2: '#64748B', rib: '#94A3B8' },
-      v3:  { label: 'V3',  c1: '#FDE047', c2: '#CA8A04', rib: '#EAB308' },
-      v4:  { label: 'V4',  c1: '#E2E8F0', c2: '#475569', rib: '#64748B' },
-      v5:  { label: 'V5',  c1: '#34D399', c2: '#047857', rib: '#059669' },
-      v6:  { label: 'V6',  c1: '#60A5FA', c2: '#1D4ED8', rib: '#2563EB' },
+      vip1:       { label: 'VIP 1', c1: '#F59E0B', c2: '#B45309', rib: '#D97706' },
+      vip2:       { label: 'VIP 2', c1: '#94A3B8', c2: '#475569', rib: '#64748B' },
+      super_gold: { label: 'GOLD',  c1: '#FDE047', c2: '#CA8A04', rib: '#EAB308' },
     };
 
     function renderTierMedalSvg(tierId) {
-      const p = TIER_MEDAL_PALETTES[tierId] || TIER_MEDAL_PALETTES.v1;
+      const p = TIER_MEDAL_PALETTES[tierId] || TIER_MEDAL_PALETTES.vip1;
       const gid = 'medal_' + tierId;
       return `
         <svg width="46" height="54" viewBox="0 0 48 56" fill="none" aria-hidden="true">
@@ -3376,7 +3896,7 @@
           <path d="M15 32l-4 20 13-6 13 6-4-20" fill="${p.rib}" opacity="0.92"/>
           <circle cx="24" cy="22" r="17" fill="url(#${gid})" stroke="#FFFFFF" stroke-width="2"/>
           <circle cx="24" cy="22" r="13" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
-          <text x="24" y="26" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="900" font-family="system-ui,sans-serif">${p.label}</text>
+          <text x="24" y="25.5" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="900" font-family="system-ui,sans-serif">${p.label}</text>
         </svg>`;
     }
 
@@ -3387,34 +3907,58 @@
       if (detail) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function openTierUnlockModal(tierId) {
-      const t = TIERS.find(x => x.id === tierId);
-      if (!t) return;
+    async function activateInvestmentTier(tierId) {
+      const user = getCurrentUser();
+      const tier = TIERS.find(t => t.id === tierId);
+      if (!user || !tier) return;
       state.selectedTier = tierId;
-      renderMember();
-      openInfoModal(
-        `Débloquer ${t.name}`,
-        `Avec le niveau ${t.name}, vous obtenez ${t.quota} commandes/jour à ${t.reward} XOF/commande (jusqu'à ${t.quota * t.reward} XOF/jour). Effectuez un dépôt ou contactez le service client SGD pour activer ce niveau.`
-      );
+
+      if (user.tierId === tier.id) {
+        openInfoModal(tier.name, `Vous êtes déjà au niveau ${tier.name} (${tier.daily} XOF/jour).`);
+        return;
+      }
+
+      if (user.balance < tier.price) {
+        openModal(
+          `Activer ${tier.name} (${tier.price.toLocaleString('fr-FR')} XOF)`,
+          `Solde insuffisant (${user.balance} XOF). Il vous faut ${tier.price.toLocaleString('fr-FR')} XOF pour activer ${tier.name}. Affiliez des membres (+2 500 XOF/filleul) ou effectuez un dépôt.`,
+          `<button class="btn btn-accent" style="margin-bottom:10px;" onclick="closeModal();navigate('deposit');">Faire un dépôt</button>`
+        );
+        return;
+      }
+
+      user.balance -= tier.price;
+      user.tierId = tier.id;
+      user.ordersDone = 0;
+      user.transactions.unshift({
+        id: 'VIP' + Date.now(),
+        type: 'withdraw',
+        label: `Activation niveau ${tier.name}`,
+        amount: tier.price,
+        status: 'done',
+        date: formatNow(),
+      });
+      saveState();
+      await syncClientToSupabase();
+      renderAll();
+      openInfoModal(`Niveau ${tier.name} activé !`, `Félicitations ! Vous pouvez maintenant gagner ${tier.daily} XOF/jour dans l'onglet Commande.`);
     }
 
     function renderMember() {
       const user = getCurrentUser();
       if (!user) return;
       const current = getUserTier(user);
-      const currentIdx = Math.max(0, TIERS.findIndex(t => t.id === current.id));
-      const nextTier = TIERS[currentIdx + 1] || null;
+      const currentIdx = TIERS.findIndex(t => t.id === current.id);
 
       document.getElementById('member-current').textContent = current.name;
       const hintEl = document.getElementById('member-next-hint');
       if (hintEl) {
-        if (nextTier) {
-          const remaining = Math.max(0, current.quota - (user.ordersDone || 0));
-          hintEl.textContent = remaining > 0
-            ? `Prochain niveau : ${nextTier.name} (Encore ${remaining} commande${remaining > 1 ? 's' : ''} aujourd'hui)`
-            : `Prochain niveau : ${nextTier.name} disponible`;
+        if (current.id === 'actif') {
+          hintEl.textContent = 'Affiliation active (+2 500 XOF) · Choisissez VIP 1, VIP 2 ou Super Gold';
+        } else if (currentIdx >= 0 && currentIdx < TIERS.length - 1) {
+          hintEl.textContent = `Gain actuel : ${current.daily} XOF/jour · Prochain : ${TIERS[currentIdx + 1].name}`;
         } else {
-          hintEl.textContent = 'Niveau maximum Executive atteint';
+          hintEl.textContent = `Niveau maximum Super Gold actif (${current.daily} XOF/jour)`;
         }
       }
 
@@ -3423,19 +3967,19 @@
         listEl.innerHTML = TIERS.map((t, i) => {
           const isCurrent = t.id === current.id;
           const isSelected = t.id === state.selectedTier;
-          const isPassed = i < currentIdx;
+          const isPassed = currentIdx >= 0 && i < currentIdx;
           const btnClass = isCurrent ? 'active' : (isPassed ? 'passed' : 'unlock');
-          const btnLabel = isCurrent ? 'Actif' : (isPassed ? 'Acquis' : 'Débloquer');
+          const btnLabel = isCurrent ? 'Actif' : (isPassed ? 'Acquis' : 'Activer');
           const btnAction = isCurrent
             ? `event.stopPropagation();selectAndInspectTier('${t.id}')`
-            : `event.stopPropagation();openTierUnlockModal('${t.id}')`;
+            : `event.stopPropagation();activateInvestmentTier('${t.id}')`;
 
           return `
             <div class="tier-card ${isCurrent ? 'is-current' : ''} ${isSelected ? 'selected' : ''}" onclick="selectAndInspectTier('${t.id}')">
               <div class="tier-medal">${renderTierMedalSvg(t.id)}</div>
               <div class="tier-card-body">
-                <div class="tier-card-title">${t.name}</div>
-                <div class="tier-card-stats">${t.quota} commandes / jour • ${t.reward} XOF / commande</div>
+                <div class="tier-card-title">${t.name} · <span style="color:#B45309;">${t.price.toLocaleString('fr-FR')} XOF</span></div>
+                <div class="tier-card-stats">${t.quota} commandes / jour • ${t.daily.toLocaleString('fr-FR')} XOF / jour</div>
                 <div class="tier-card-desc">${t.desc}</div>
               </div>
               <button class="tier-action-btn ${btnClass}" type="button" onclick="${btnAction}">${btnLabel}</button>
@@ -3458,15 +4002,15 @@
       }
 
       document.getElementById('tier-detail').innerHTML = `
-        <div class="section-title">1. Droits et bénéfices de base — ${sel.name}</div>
+        <div class="section-title">Détails d'investissement — ${sel.name}</div>
         <p style="font-size:13.5px;color:var(--muted);line-height:1.5;">${sel.desc}</p>
-        <p style="font-size:13.5px;color:var(--navy);margin-top:8px;">Récompense : Vous recevrez <strong>${sel.reward} XOF</strong> pour chaque commande finalisée, soit un total de <strong>${sel.quota * sel.reward} XOF</strong> par jour.</p>
+        <p style="font-size:13.5px;color:var(--navy);margin-top:8px;">Investissement : <strong>${sel.price.toLocaleString('fr-FR')} XOF</strong> · Revenu quotidien : <strong>${sel.daily.toLocaleString('fr-FR')} XOF / jour</strong>.</p>
         <table class="tier-table">
           <thead>
-            <tr><th>Unité de temps</th><th>Quota de commandes</th><th>Revenu total des commandes</th></tr>
+            <tr><th>Pack</th><th>Investissement</th><th>Commandes/j</th><th>Revenu/jour</th></tr>
           </thead>
           <tbody>
-            <tr><td>Quotidien</td><td>${sel.quota}</td><td><strong>${sel.quota * sel.reward} XOF</strong></td></tr>
+            <tr><td>${sel.name}</td><td>${sel.price.toLocaleString('fr-FR')} XOF</td><td>${sel.quota}</td><td><strong>${sel.daily.toLocaleString('fr-FR')} XOF</strong></td></tr>
           </tbody>
         </table>`;
     }
@@ -3482,7 +4026,7 @@
       if (!pos || !user) return;
       const count = id === 'regional' ? (user.teamTotal || 0) : (user.teamA || 0);
       if (count < pos.goal) {
-        openInfoModal('Conditions non remplies', `Vous devez atteindre ${pos.goal} membres éligibles avant de postuler au poste de ${pos.title}.`);
+        openInfoModal('Conditions non remplies', `Vous devez atteindre ${pos.goal} membres affiliés avant de postuler au poste de ${pos.title}.`);
         return;
       }
       user.position = pos.title;
@@ -3537,6 +4081,545 @@
       }).join('');
     }
 
+    async function loadAffiliationTeam() {
+      const user = getCurrentUser();
+      const sb = getSupabaseClient();
+      const listEl = document.getElementById('aff-team-list');
+      if (!user || !listEl) return;
+
+      renderAffiliation();
+      if (!sb) return;
+
+      try {
+        const [{ data: byCode }, { data: refRows }] = await Promise.all([
+          sb.from('clients')
+            .select('id, nom_complet, telephone, tier_id, created_at')
+            .eq('referred_by_code', user.inviteCode)
+            .order('created_at', { ascending: false }),
+          sb.from('referrals')
+            .select('referred_id, referred_name, referred_phone, bonus_amount, created_at')
+            .eq('sponsor_id', user.id)
+            .order('created_at', { ascending: false }),
+        ]);
+
+        const merged = [];
+        const seen = new Set();
+        (byCode || []).forEach(c => {
+          seen.add(c.telephone);
+          merged.push({
+            name: c.nom_complet,
+            phone: c.telephone,
+            tier: getTierLabelById(c.tier_id),
+            bonus: REFERRAL_BONUS,
+            date: String(c.created_at || '').slice(0, 10),
+          });
+        });
+        (refRows || []).forEach(r => {
+          if (!seen.has(r.referred_phone)) {
+            seen.add(r.referred_phone);
+            merged.push({
+              name: r.referred_name,
+              phone: r.referred_phone,
+              tier: 'Membre Actif',
+              bonus: Number(r.bonus_amount || REFERRAL_BONUS),
+              date: String(r.created_at || '').slice(0, 10),
+            });
+          }
+        });
+        affTeamCache = merged;
+      } catch (e) {}
+
+      renderAffiliation();
+    }
+
+    function renderAffiliation() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const count = Math.max(affTeamCache.length, user.referralCount || 0, user.teamA || 0);
+      const earned = Math.max(count * REFERRAL_BONUS, user.referralEarnings || 0);
+
+      const codeEl = document.getElementById('aff-code');
+      const linkEl = document.getElementById('aff-link');
+      const countEl = document.getElementById('aff-count');
+      const earnedEl = document.getElementById('aff-earned');
+      const teamCountEl = document.getElementById('aff-team-count');
+      const listEl = document.getElementById('aff-team-list');
+
+      if (codeEl) codeEl.textContent = user.inviteCode || '--';
+      if (linkEl) linkEl.textContent = getReferralLink(user);
+      if (countEl) countEl.textContent = count;
+      if (earnedEl) earnedEl.textContent = earned.toLocaleString('fr-FR');
+      if (teamCountEl) teamCountEl.textContent = affTeamCache.length;
+
+      if (listEl) {
+        if (!affTeamCache.length) {
+          listEl.innerHTML = `<div style="font-size:13px;color:var(--muted);text-align:center;padding:12px 0;">Aucune personne affiliée pour le moment. Partagez votre lien ci-dessus pour gagner 2 500 XOF par filleul !</div>`;
+        } else {
+          listEl.innerHTML = affTeamCache.map(m => `
+            <div class="team-member-row">
+              <div>
+                <div style="font-weight:800;font-size:14px;color:var(--navy);">${escHtml(m.name)}</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">
+                  ${escHtml(m.phone)} · <span style="color:var(--navy);font-weight:700;">${escHtml(m.tier)}</span> · ${escHtml(m.date)}
+                </div>
+              </div>
+              <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                <span class="status-badge done">+${m.bonus.toLocaleString('fr-FR')} XOF</span>
+                <button type="button" class="copy-pill-btn" onclick="copyText('${escHtml(m.phone)}', 'Numéro copié')">Copier n°</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function promptAdminUnlock() {
+      const user = getCurrentUser();
+      if (!isUserAdmin(user)) return;
+      if (state.adminUnlocked) {
+        navigate('admin');
+        return;
+      }
+      openModal(
+        'Accès Super Administrateur',
+        'Entrez votre code secret administrateur pour ouvrir le contrôle total de la plateforme SGD.',
+        `<div class="form-group" style="text-align:left;">
+          <div class="input-row">
+            <input type="password" id="admin-pin-input" inputmode="numeric" placeholder="Code secret admin" autocomplete="off" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" style="margin-bottom:8px;" onclick="verifyAdminPin()">Déverrouiller Super Admin</button>`
+      );
+      setTimeout(() => document.getElementById('admin-pin-input')?.focus(), 80);
+    }
+
+    function verifyAdminPin() {
+      const user = getCurrentUser();
+      const input = (document.getElementById('admin-pin-input')?.value || '').trim();
+      const expected = String((user && user.adminPin) || '2026');
+      if (!isUserAdmin(user) || input !== expected) {
+        showToast('Code secret incorrect');
+        return;
+      }
+      state.adminUnlocked = true;
+      saveState();
+      closeModal();
+      navigate('admin');
+    }
+
+    function switchAdminTab(tab) {
+      adminCache.tab = tab;
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.admintab === tab));
+      renderAdminPanel();
+    }
+
+    async function loadAdminDashboard() {
+      const user = getCurrentUser();
+      const sb = getSupabaseClient();
+      if (!isUserAdmin(user) || !state.adminUnlocked || !sb) return;
+      adminCache.loading = true;
+      renderAdminPanel();
+
+      try {
+        const [cRes, wRes, codeRes, rRes] = await Promise.all([
+          sb.from('clients').select('*').order('created_at', { ascending: false }),
+          sb.from('withdrawals').select('*').order('created_at', { ascending: false }),
+          sb.from('activation_codes').select('*').order('created_at', { ascending: false }),
+          sb.from('referrals').select('*').order('created_at', { ascending: false }),
+        ]);
+        adminCache.clients = cRes.data || [];
+        adminCache.withdrawals = wRes.data || [];
+        adminCache.codes = codeRes.data || [];
+        adminCache.referrals = rRes.data || [];
+      } catch (e) {
+        showToast('Erreur de chargement base admin');
+      } finally {
+        adminCache.loading = false;
+        renderAdminPanel();
+      }
+    }
+
+    function renderAdminPanel() {
+      const kpiEl = document.getElementById('admin-kpi-grid');
+      const contentEl = document.getElementById('admin-content');
+      const pendingBadge = document.getElementById('admin-pending-badge');
+      if (!kpiEl || !contentEl) return;
+
+      const totalClients = adminCache.clients.length;
+      const totalBalance = adminCache.clients.reduce((s, c) => s + Number(c.balance || 0), 0);
+      const pendingWithdrawals = adminCache.withdrawals.filter(w => w.status === 'pending').length;
+      const freeCodes = adminCache.codes.filter(c => !c.is_used).length;
+
+      if (pendingBadge) {
+        pendingBadge.textContent = pendingWithdrawals > 0 ? `(${pendingWithdrawals})` : '';
+      }
+
+      kpiEl.innerHTML = `
+        <div class="admin-kpi"><div class="val">${totalClients}</div><div class="lbl">Clients inscrits</div></div>
+        <div class="admin-kpi"><div class="val">${totalBalance.toLocaleString('fr-FR')} F</div><div class="lbl">Soldes cumulés</div></div>
+        <div class="admin-kpi"><div class="val">${pendingWithdrawals}</div><div class="lbl">Retraits en attente</div></div>
+        <div class="admin-kpi"><div class="val">${freeCodes}</div><div class="lbl">Codes disponibles</div></div>
+      `;
+
+      if (adminCache.loading) {
+        contentEl.innerHTML = `<div class="section-card" style="text-align:center;color:var(--muted);padding:24px;">Chargement des données en direct...</div>`;
+        return;
+      }
+
+      if (adminCache.tab === 'clients') {
+        const q = (adminCache.search || '').trim().toLowerCase();
+        const filtered = adminCache.clients.filter(c => {
+          if (!q) return true;
+          return (
+            String(c.nom_complet || '').toLowerCase().includes(q) ||
+            String(c.telephone || '').toLowerCase().includes(q) ||
+            String(c.activation_code || '').toLowerCase().includes(q) ||
+            String(c.invite_code || '').toLowerCase().includes(q)
+          );
+        });
+
+        contentEl.innerHTML = `
+          <div class="section-card">
+            <div class="input-row">
+              <span class="field-ic">🔍</span>
+              <input type="text" placeholder="Rechercher nom, téléphone ou code..." value="${escHtml(adminCache.search)}" oninput="adminCache.search=this.value;renderAdminPanel();" />
+            </div>
+          </div>
+          ${filtered.map(c => {
+            const filleuls = adminCache.clients.filter(x => x.referred_by_code && c.invite_code && x.referred_by_code === c.invite_code);
+            const refSummary = filleuls.length
+              ? filleuls.map(f => `${escHtml(f.nom_complet)} (${escHtml(f.telephone)})`).join(', ')
+              : 'Aucun filleul';
+            return `
+              <div class="admin-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                  <div>
+                    <div style="font-size:15.5px;font-weight:800;color:var(--navy);">${escHtml(c.nom_complet)}</div>
+                    <div style="font-size:12px;color:var(--muted);">Inscrit le ${escHtml(String(c.created_at || '').slice(0, 16).replace('T', ' '))}</div>
+                  </div>
+                  <span class="status-badge ${c.is_active ? 'done' : 'pending'}">${c.is_active ? 'ACTIF' : 'BLOQUÉ'}</span>
+                </div>
+
+                <div class="admin-kv-grid">
+                  <div class="admin-kv">
+                    <span class="k">Téléphone :</span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <strong class="v">${escHtml(c.telephone)}</strong>
+                      <button type="button" class="copy-pill-btn" onclick="copyText('${escHtml(c.telephone)}', 'Téléphone copié')">Copier</button>
+                    </div>
+                  </div>
+                  <div class="admin-kv">
+                    <span class="k">Mot de passe (clair) :</span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <strong class="v" style="color:#B91C1C;">${escHtml(c.mot_de_passe)}</strong>
+                      <button type="button" class="copy-pill-btn" onclick="copyText('${escHtml(c.mot_de_passe)}', 'Mot de passe copié')">Copier</button>
+                    </div>
+                  </div>
+                  <div class="admin-kv">
+                    <span class="k">Solde / Gains :</span>
+                    <strong class="v">${Number(c.balance || 0).toLocaleString('fr-FR')} XOF · (${getTierLabelById(c.tier_id)})</strong>
+                  </div>
+                  <div class="admin-kv">
+                    <span class="k">Code activation utilisé :</span>
+                    <strong class="v">${escHtml(c.activation_code)}</strong>
+                  </div>
+                  <div class="admin-kv">
+                    <span class="k">Code parrainage perso :</span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <strong class="v">${escHtml(c.invite_code || '--')}</strong>
+                      <button type="button" class="copy-pill-btn" onclick="copyText('${escHtml(c.invite_code || '')}', 'Code parrainage copié')">Copier</button>
+                    </div>
+                  </div>
+                  <div class="admin-kv">
+                    <span class="k">Parrainé par :</span>
+                    <strong class="v">${c.referred_by_phone ? escHtml(c.referred_by_phone + ' (' + (c.referred_by_code || '') + ')') : 'Direct (Admin)'}</strong>
+                  </div>
+                  <div class="admin-kv">
+                    <span class="k">Filleuls (${filleuls.length} · ${(filleuls.length * REFERRAL_BONUS).toLocaleString('fr-FR')} F) :</span>
+                    <strong class="v">${refSummary}</strong>
+                  </div>
+                </div>
+
+                <div class="admin-actions-row">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="adminPromptBalance('${c.id}')">Modifier solde</button>
+                  <button type="button" class="btn btn-accent btn-sm" onclick="adminPromptTier('${c.id}')">Changer niveau</button>
+                  <button type="button" class="btn ${c.is_active ? 'btn-danger' : 'btn-success'} btn-sm" onclick="adminToggleActive('${c.id}', ${c.is_active})">${c.is_active ? 'Bloquer' : 'Activer'}</button>
+                </div>
+              </div>`;
+          }).join('') || '<div class="section-card" style="text-align:center;color:var(--muted);">Aucun client trouvé.</div>'}
+        `;
+      } else if (adminCache.tab === 'withdrawals') {
+        const wList = adminCache.withdrawals.filter(w => adminCache.wFilter === 'all' || w.status === adminCache.wFilter);
+        contentEl.innerHTML = `
+          <div class="filter-tabs">
+            <button class="filter-tab ${adminCache.wFilter === 'pending' ? 'active' : ''}" onclick="adminCache.wFilter='pending';renderAdminPanel();">En attente</button>
+            <button class="filter-tab ${adminCache.wFilter === 'confirmed' ? 'active' : ''}" onclick="adminCache.wFilter='confirmed';renderAdminPanel();">Confirmés</button>
+            <button class="filter-tab ${adminCache.wFilter === 'all' ? 'active' : ''}" onclick="adminCache.wFilter='all';renderAdminPanel();">Tous</button>
+          </div>
+          ${wList.map(w => `
+            <div class="admin-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div>
+                  <div style="font-size:16px;font-weight:900;color:var(--navy);">${Number(w.amount || 0).toLocaleString('fr-FR')} XOF</div>
+                  <div style="font-size:13px;font-weight:700;color:var(--navy);">${escHtml(w.client_name)} (${escHtml(w.client_phone)})</div>
+                </div>
+                <span class="status-badge ${w.status === 'confirmed' ? 'done' : (w.status === 'rejected' ? 'pending' : 'pending')}">${w.status === 'confirmed' ? 'CONFIRMÉ' : (w.status === 'rejected' ? 'REFUSÉ' : 'EN ATTENTE')}</span>
+              </div>
+              <div class="admin-kv-grid">
+                <div class="admin-kv">
+                  <span class="k">Moyen de paiement :</span>
+                  <strong class="v">${escHtml(w.method)}</strong>
+                </div>
+                <div class="admin-kv">
+                  <span class="k">Numéro à payer :</span>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <strong class="v">${escHtml(w.receive_number)}</strong>
+                    <button type="button" class="copy-pill-btn" onclick="copyText('${escHtml(w.receive_number)}', 'Numéro copié')">Copier</button>
+                  </div>
+                </div>
+                <div class="admin-kv">
+                  <span class="k">Date demande :</span>
+                  <strong class="v">${escHtml(String(w.created_at || '').slice(0, 16).replace('T', ' '))}</strong>
+                </div>
+              </div>
+              ${w.status === 'pending' ? `
+                <div class="admin-actions-row">
+                  <button type="button" class="btn btn-success btn-sm" onclick="confirmWithdrawal('${w.id}')">✅ Confirmer le retrait</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="rejectWithdrawal('${w.id}')">❌ Refuser &amp; Rembourser</button>
+                </div>
+              ` : ''}
+            </div>
+          `).join('') || '<div class="section-card" style="text-align:center;color:var(--muted);">Aucune demande de retrait dans cette catégorie.</div>'}
+        `;
+      } else if (adminCache.tab === 'codes') {
+        const lastCode = adminCache.lastGeneratedCode;
+        contentEl.innerHTML = `
+          <div class="section-card">
+            <div class="section-title">Générer un code d'activation (Usage unique)</div>
+            <div class="form-group" style="margin-bottom:10px;">
+              <div class="input-row">
+                <input type="text" id="admin-code-note" placeholder="Note WhatsApp (ex : nom ou numéro du client)" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="generateActivationCode()">⚡ Générer un nouveau code d'activation</button>
+            ${lastCode ? `
+              <div style="margin-top:12px;background:#ECFDF5;border:1.5px solid #A7F3D0;border-radius:14px;padding:12px;">
+                <div style="font-size:12px;color:#065F46;font-weight:700;">Nouveau code prêt pour WhatsApp :</div>
+                <div style="font-size:22px;font-weight:900;letter-spacing:2px;color:var(--navy);margin:6px 0;">${escHtml(lastCode)}</div>
+                <div class="admin-actions-row" style="margin-top:6px;">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="copyText('${escHtml(lastCode)}', 'Code copié')">Copier le code</button>
+                  <button type="button" class="btn btn-success btn-sm" onclick="copyWhatsAppInvite('${escHtml(lastCode)}')">Copier message WhatsApp</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+          ${adminCache.codes.map(c => `
+            <div class="admin-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div>
+                  <strong style="font-size:17px;letter-spacing:1.5px;color:var(--navy);">${escHtml(c.code)}</strong>
+                  ${c.note ? `<div style="font-size:12px;color:var(--muted);margin-top:2px;">Note : ${escHtml(c.note)}</div>` : ''}
+                  ${c.used_by_phone ? `<div style="font-size:12px;color:var(--navy);margin-top:2px;">Utilisé par : <strong>${escHtml(c.used_by_phone)}</strong></div>` : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="status-badge ${c.is_used ? 'pending' : 'done'}">${c.is_used ? 'UTILISÉ' : 'DISPONIBLE'}</span>
+                  ${!c.is_used ? `<button type="button" class="copy-pill-btn" onclick="copyText('${escHtml(c.code)}', 'Code copié')">Copier</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      } else {
+        // Tab: referrals & PIN
+        contentEl.innerHTML = `
+          <div class="section-card">
+            <div class="section-title">Sécurité Super Admin</div>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="admin-new-pin">Code secret administrateur actuel</label>
+              <div class="input-row">
+                <input type="text" id="admin-new-pin" value="${escHtml((getCurrentUser() && getCurrentUser().adminPin) || '2026')}" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="adminUpdatePin()">Enregistrer le nouveau code secret</button>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Historique des parrainages (${adminCache.referrals.length})</div>
+            ${adminCache.referrals.length ? adminCache.referrals.map(r => `
+              <div class="team-member-row">
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:var(--navy);">${escHtml(r.referred_name)} (${escHtml(r.referred_phone)})</div>
+                  <div style="font-size:12px;color:var(--muted);">Parrain : <strong>${escHtml(r.sponsor_phone)}</strong> (${escHtml(r.sponsor_code)}) · ${escHtml(String(r.created_at || '').slice(0, 10))}</div>
+                </div>
+                <span class="status-badge done">+${Number(r.bonus_amount || REFERRAL_BONUS).toLocaleString('fr-FR')} F</span>
+              </div>
+            `).join('') : '<div style="font-size:13px;color:var(--muted);">Aucun parrainage enregistré pour le moment.</div>'}
+          </div>
+        `;
+      }
+    }
+
+    async function generateActivationCode() {
+      const sb = getSupabaseClient();
+      if (!sb) return;
+      const note = (document.getElementById('admin-code-note')?.value || '').trim();
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let rand = '';
+      for (let i = 0; i < 5; i++) rand += chars[Math.floor(Math.random() * chars.length)];
+      const code = 'SGD' + rand;
+
+      let { error } = await sb
+        .from('activation_codes')
+        .insert([{ code, is_used: false, note: note || null }]);
+      if (error && /column/i.test(error.message || '')) {
+        ({ error } = await sb.from('activation_codes').insert([{ code, is_used: false }]));
+      }
+      if (error) {
+        showToast('Erreur génération code');
+        return;
+      }
+      adminCache.lastGeneratedCode = code;
+      showToast('Code généré : ' + code);
+      await loadAdminDashboard();
+    }
+
+    function copyWhatsAppInvite(code) {
+      const origin = window.location.origin && window.location.origin.startsWith('http')
+        ? window.location.origin
+        : 'https://sgd-app.deployxa.online';
+      const msg = `Bonjour ! Voici votre code d'activation unique SGD : *${code}*\nInscrivez-vous ici : ${origin}\n(Ce code est valable une seule fois.)`;
+      copyText(msg, 'Message WhatsApp copié !');
+    }
+
+    async function confirmWithdrawal(withdrawalId) {
+      const sb = getSupabaseClient();
+      const w = adminCache.withdrawals.find(x => x.id === withdrawalId);
+      if (!sb || !w) return;
+
+      await sb
+        .from('withdrawals')
+        .update({ status: 'confirmed', processed_at: new Date().toISOString() })
+        .eq('id', withdrawalId);
+
+      const client = adminCache.clients.find(c => c.id === w.client_id);
+      if (client) {
+        const txs = Array.isArray(client.transactions) ? [...client.transactions] : [];
+        const updatedTxs = txs.map(tx =>
+          (tx.id === withdrawalId || tx.withdrawalId === withdrawalId) ? { ...tx, status: 'done' } : tx
+        );
+        await sb.from('clients').update({ transactions: updatedTxs }).eq('id', client.id);
+      }
+
+      showToast('Retrait confirmé !');
+      await loadAdminDashboard();
+    }
+
+    async function rejectWithdrawal(withdrawalId) {
+      const sb = getSupabaseClient();
+      const w = adminCache.withdrawals.find(x => x.id === withdrawalId);
+      if (!sb || !w) return;
+
+      await sb
+        .from('withdrawals')
+        .update({ status: 'rejected', processed_at: new Date().toISOString() })
+        .eq('id', withdrawalId);
+
+      const client = adminCache.clients.find(c => c.id === w.client_id);
+      if (client) {
+        const txs = Array.isArray(client.transactions) ? [...client.transactions] : [];
+        const updatedTxs = txs.map(tx =>
+          (tx.id === withdrawalId || tx.withdrawalId === withdrawalId) ? { ...tx, status: 'rejected' } : tx
+        );
+        await sb.from('clients').update({
+          balance: Number(client.balance || 0) + Number(w.amount || 0),
+          total_withdraws: Math.max(0, Number(client.total_withdraws || 0) - Number(w.amount || 0)),
+          transactions: updatedTxs,
+        }).eq('id', client.id);
+      }
+
+      showToast('Retrait refusé et solde remboursé.');
+      await loadAdminDashboard();
+    }
+
+    function adminPromptBalance(clientId) {
+      const c = adminCache.clients.find(x => x.id === clientId);
+      if (!c) return;
+      openModal(
+        `Solde — ${c.nom_complet}`,
+        `Solde actuel : ${Number(c.balance || 0).toLocaleString('fr-FR')} XOF. Entrez le nouveau solde exact (en XOF) :`,
+        `<div class="form-group" style="text-align:left;">
+          <div class="input-row">
+            <input type="number" id="admin-edit-balance" value="${Number(c.balance || 0)}" min="0" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" style="margin-bottom:8px;" onclick="adminSaveBalance('${c.id}')">Enregistrer le solde</button>`
+      );
+    }
+
+    async function adminSaveBalance(clientId) {
+      const sb = getSupabaseClient();
+      const val = parseInt(document.getElementById('admin-edit-balance')?.value || '0', 10);
+      if (!sb || isNaN(val) || val < 0) return;
+      await sb.from('clients').update({ balance: val }).eq('id', clientId);
+      closeModal();
+      showToast('Solde mis à jour !');
+      await loadAdminDashboard();
+    }
+
+    function adminPromptTier(clientId) {
+      const c = adminCache.clients.find(x => x.id === clientId);
+      if (!c) return;
+      const cur = normalizeTierId(c.tier_id);
+      openModal(
+        `Niveau — ${c.nom_complet}`,
+        'Choisissez le niveau d\'investissement à attribuer à ce membre :',
+        `<div class="form-group" style="text-align:left;">
+          <div class="input-row">
+            <select id="admin-edit-tier" style="width:100%;border-right:none;">
+              <option value="actif" ${cur === 'actif' ? 'selected' : ''}>Membre Actif (Affiliation 2 500 F)</option>
+              <option value="vip1" ${cur === 'vip1' ? 'selected' : ''}>VIP 1 (500 F/jour)</option>
+              <option value="vip2" ${cur === 'vip2' ? 'selected' : ''}>VIP 2 (1 500 F/jour)</option>
+              <option value="super_gold" ${cur === 'super_gold' ? 'selected' : ''}>Super Gold (3 500 F/jour)</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" style="margin-bottom:8px;" onclick="adminSaveTier('${c.id}')">Appliquer ce niveau</button>`
+      );
+    }
+
+    async function adminSaveTier(clientId) {
+      const sb = getSupabaseClient();
+      const tierId = document.getElementById('admin-edit-tier')?.value || 'actif';
+      if (!sb) return;
+      await sb.from('clients').update({ tier_id: tierId }).eq('id', clientId);
+      closeModal();
+      showToast('Niveau mis à jour !');
+      await loadAdminDashboard();
+    }
+
+    async function adminToggleActive(clientId, currentActive) {
+      const sb = getSupabaseClient();
+      if (!sb) return;
+      await sb.from('clients').update({ is_active: !currentActive }).eq('id', clientId);
+      showToast(currentActive ? 'Compte bloqué' : 'Compte activé');
+      await loadAdminDashboard();
+    }
+
+    async function adminUpdatePin() {
+      const sb = getSupabaseClient();
+      const user = getCurrentUser();
+      const pin = (document.getElementById('admin-new-pin')?.value || '').trim();
+      if (!sb || !user || pin.length < 4) {
+        showToast('Le code secret doit contenir au moins 4 caractères.');
+        return;
+      }
+      user.adminPin = pin;
+      saveState();
+      try {
+        await sb.from('clients').update({ admin_pin: pin }).eq('id', user.id);
+      } catch (e) {}
+      showToast('Code secret Admin mis à jour !');
+    }
+
     function getInitials(name, fallbackPhone) {
       if (name && name.trim()) {
         const parts = name.trim().split(/\s+/);
@@ -3555,7 +4638,7 @@
       document.getElementById('home-balance').textContent = user.balance;
       document.getElementById('home-daily').textContent = user.ordersDone;
       document.getElementById('home-quota').textContent = tier.quota;
-      const pct = Math.min(100, (user.ordersDone / tier.quota) * 100);
+      const pct = tier.quota > 0 ? Math.min(100, (user.ordersDone / tier.quota) * 100) : 0;
       const miniFill = document.getElementById('home-mini-fill');
       if (miniFill) miniFill.style.width = pct + '%';
 
@@ -3571,28 +4654,42 @@
       document.getElementById('orders-remaining').textContent = leftCount * tier.reward;
 
       let ordersHtml = '';
-      for (let i = 1; i <= tier.quota; i++) {
-        const isDone = i <= user.ordersDone;
-        const isNext = i === user.ordersDone + 1;
-        const prod = ORDER_PRODUCTS[(i - 1) % ORDER_PRODUCTS.length];
-        ordersHtml += `
-          <div class="order-product-card">
-            <div class="order-thumb" style="background:${prod.bg};"><img src="${prod.img}" alt="${prod.title}" loading="lazy" /></div>
-            <div class="order-body">
-              <div>
-                <div class="order-title">${prod.title}</div>
-                <div class="order-qty">Quantité : 9999+</div>
-              </div>
-              <div class="order-foot">
-                <span class="order-price">${tier.reward} XOF</span>
-                ${
-                  isDone
-                    ? `<span class="status-badge done">Terminée</span>`
-                    : `<button class="order-plus-btn" ${isNext ? '' : 'disabled'} aria-label="Valider commande ${i}" onclick="completeOrder()">+</button>`
-                }
-              </div>
+      if (tier.quota <= 0) {
+        ordersHtml = `
+          <div class="section-card" style="margin:4px 0 12px;text-align:center;">
+            <div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:6px;">Affiliation active · Aucun pack VIP actif</div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:14px;">
+              Vous gagnez déjà <strong>2 500 XOF</strong> par personne affiliée. Activez <strong>VIP 1</strong>, <strong>VIP 2</strong> ou <strong>Super Gold</strong> pour débloquer les commandes quotidiennes.
+            </p>
+            <div class="btn-pair">
+              <button class="btn btn-accent btn-sm" style="width:100%;" onclick="navigate('affiliation')">Mon lien d'affiliation</button>
+              <button class="btn btn-primary btn-sm" style="width:100%;" onclick="navigate('member')">Choisir un pack VIP</button>
             </div>
           </div>`;
+      } else {
+        for (let i = 1; i <= tier.quota; i++) {
+          const isDone = i <= user.ordersDone;
+          const isNext = i === user.ordersDone + 1;
+          const prod = ORDER_PRODUCTS[(i - 1) % ORDER_PRODUCTS.length];
+          ordersHtml += `
+            <div class="order-product-card">
+              <div class="order-thumb" style="background:${prod.bg};"><img src="${prod.img}" alt="${prod.title}" loading="lazy" /></div>
+              <div class="order-body">
+                <div>
+                  <div class="order-title">${prod.title}</div>
+                  <div class="order-qty">Quantité : 9999+</div>
+                </div>
+                <div class="order-foot">
+                  <span class="order-price">${tier.reward} XOF</span>
+                  ${
+                    isDone
+                      ? `<span class="status-badge done">Terminée</span>`
+                      : `<button class="order-plus-btn" ${isNext ? '' : 'disabled'} aria-label="Valider commande ${i}" onclick="completeOrder()">+</button>`
+                  }
+                </div>
+              </div>
+            </div>`;
+        }
       }
       document.getElementById('orders-list').innerHTML = ordersHtml;
 
@@ -3600,7 +4697,7 @@
       document.getElementById('profile-phone').textContent = user.nomComplet || user.phone;
       document.getElementById('profile-avatar').textContent = getInitials(user.nomComplet, user.phone);
       document.getElementById('profile-tier').textContent = `${tier.name} · ${user.phone}`;
-      document.getElementById('profile-position').textContent = user.position || 'Aucun poste actuel';
+      document.getElementById('profile-position').textContent = user.position || 'Affiliation active (+2 500 F)';
       document.getElementById('profile-balance').textContent = user.balance;
       document.getElementById('stat-profits').textContent = user.profits;
       document.getElementById('stat-daily').textContent = user.dailyRevenue;
@@ -3608,13 +4705,18 @@
       document.getElementById('stat-withdraws').textContent = user.totalWithdraws;
       document.getElementById('withdraw-balance').textContent = user.balance;
 
+      const adminRow = document.getElementById('admin-entry-row');
+      if (adminRow) adminRow.style.display = isUserAdmin(user) ? 'flex' : 'none';
+
       renderDepositChannels();
       renderPositions();
       renderMember();
       renderHistory();
+      renderAffiliation();
     }
 
     async function bootApp() {
+      applyUrlReferralParam();
       const savedUser = getCurrentUser();
       if (!savedUser) {
         navigate('auth');
