@@ -1884,6 +1884,93 @@
       background: #DC2626;
       color: #FFFFFF;
     }
+    .btn-wa {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    /* Ressources & Formations gratuites */
+    .res-hero {
+      background: linear-gradient(155deg, #0B192C 0%, #153156 100%);
+      color: var(--white);
+      padding: 18px 16px 22px;
+    }
+    .res-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 10px 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(11, 25, 44, 0.05);
+    }
+    .res-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .res-icon.app { background: #EFF6FF; color: #2563EB; }
+    .res-icon.pdf { background: #FEF3C7; color: #B45309; }
+    .res-icon.video { background: #ECFDF5; color: #059669; }
+    .res-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .res-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .res-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+    .res-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #065F46;
+    }
+
+    /* Admin alerts */
+    .admin-alert-banner {
+      margin: 12px 16px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      color: #991B1B;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-badge-count {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
 
     /* Bottom nav */
     .bottom-nav {
@@ -2192,6 +2279,11 @@
         </div>
       </div>
 
+      <div id="admin-home-alert" class="admin-alert-banner" style="display:none;" onclick="promptAdminUnlock()">
+        <span>🔔 <span id="admin-home-alert-text">Demande(s) de retrait en attente</span></span>
+        <span>Ouvrir →</span>
+      </div>
+
       <div class="section-card home-anim home-anim-2">
         <div class="section-title">Aperçu rapide</div>
         <div class="stats-grid" style="margin-top:0;">
@@ -2210,50 +2302,14 @@
       <div class="section-card home-anim home-anim-3">
         <div class="section-title">Services</div>
         <div class="quick-grid">
-          <button class="quick-item" onclick="openInfoModal('À propos de SGD', 'SGD est une plateforme web mobile dédiée à la gestion des commandes, des niveaux membres et du suivi financier.')">
-            <div class="quick-icon qi-blue">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="4" y="3" width="11" height="18" rx="2" fill="#2563EB"/>
-                <rect x="13" y="8" width="7" height="13" rx="1.5" fill="#60A5FA"/>
-                <rect x="6.5" y="6" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
-                <rect x="10.5" y="6" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
-                <rect x="6.5" y="10.5" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
-                <rect x="10.5" y="10.5" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
-              </svg>
-            </div>
-            <span>À propos</span>
-          </button>
-          <button class="quick-item" onclick="navigate('benefits')">
+          <button class="quick-item" onclick="navigate('resources')">
             <div class="quick-icon qi-emerald">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M8 4h8l-1.4 3.5H9.4L8 4z" fill="#34D399"/>
-                <path d="M4.5 14.5c0-4 3-7 7.5-7s7.5 3 7.5 7c0 4.2-2.8 6.5-7.5 6.5s-7.5-2.3-7.5-6.5z" fill="#059669"/>
-                <circle cx="12" cy="14.2" r="3.6" fill="#ECFDF5"/>
-                <path d="M12 11.8v4.8M10.4 13.1c0-.6.7-1 1.6-1s1.6.4 1.6 1-.7.9-1.6 1c-.9.1-1.6.4-1.6 1s.7 1 1.6 1 1.6-.4 1.6-1" stroke="#059669" stroke-width="1.3" stroke-linecap="round"/>
+                <rect x="4" y="4" width="16" height="16" rx="4" fill="#059669"/>
+                <path d="M8 9h8M8 13h6M8 17h4" stroke="#ECFDF5" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
-            <span>Avantages membres</span>
-          </button>
-          <button class="quick-item" onclick="openInfoModal('Produits Financiers', 'Trois niveaux d\'investissement disponibles : VIP 1 (10 000 F -> 500 F/jour), VIP 2 (25 000 F -> 1 500 F/jour) et Super Gold (50 000 F -> 3 500 F/jour).')">
-            <div class="quick-icon qi-amber">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="4" y="4" width="14" height="17" rx="3" fill="#D97706"/>
-                <rect x="12" y="10" width="8" height="11" rx="2" fill="#FBBF24"/>
-                <path d="M7 13l3-3 2.5 2L16 8.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span>Produits financiers</span>
-          </button>
-          <button class="quick-item" onclick="navigate('positions')">
-            <div class="quick-icon qi-cyan">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3" y="7" width="18" height="13" rx="3" fill="#0891B2"/>
-                <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" stroke="#0E7490" stroke-width="2"/>
-                <circle cx="12" cy="12" r="2" fill="#ECFEFF"/>
-                <path d="M8.5 17c.6-1.5 2-2.2 3.5-2.2s2.9.7 3.5 2.2" stroke="#ECFEFF" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span>Gestion des postes</span>
+            <span>Outils &amp; Formations</span>
           </button>
           <button class="quick-item" onclick="navigate('affiliation')">
             <div class="quick-icon qi-gold">
@@ -2267,6 +2323,16 @@
             </div>
             <span>Affiliations &amp; Équipe</span>
           </button>
+          <button class="quick-item" onclick="navigate('member')">
+            <div class="quick-icon qi-amber">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="14" height="17" rx="3" fill="#D97706"/>
+                <rect x="12" y="10" width="8" height="11" rx="2" fill="#FBBF24"/>
+                <path d="M7 13l3-3 2.5 2L16 8.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span>Niveaux VIP</span>
+          </button>
           <button class="quick-item" onclick="navigate('deposit')">
             <div class="quick-icon qi-indigo">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -2275,7 +2341,51 @@
                 <rect x="14" y="13.5" width="5" height="3" rx="1" fill="#E0E7FF"/>
               </svg>
             </div>
-            <span>Dépôt</span>
+            <span>Dépôt WhatsApp</span>
+          </button>
+          <button class="quick-item" onclick="navigate('benefits')">
+            <div class="quick-icon qi-emerald">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 4h8l-1.4 3.5H9.4L8 4z" fill="#34D399"/>
+                <path d="M4.5 14.5c0-4 3-7 7.5-7s7.5 3 7.5 7c0 4.2-2.8 6.5-7.5 6.5s-7.5-2.3-7.5-6.5z" fill="#059669"/>
+                <circle cx="12" cy="14.2" r="3.6" fill="#ECFDF5"/>
+                <path d="M12 11.8v4.8M10.4 13.1c0-.6.7-1 1.6-1s1.6.4 1.6 1-.7.9-1.6 1c-.9.1-1.6.4-1.6 1s.7 1 1.6 1 1.6-.4 1.6-1" stroke="#059669" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span>Avantages</span>
+          </button>
+          <button class="quick-item" onclick="navigate('positions')">
+            <div class="quick-icon qi-cyan">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="7" width="18" height="13" rx="3" fill="#0891B2"/>
+                <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" stroke="#0E7490" stroke-width="2"/>
+                <circle cx="12" cy="12" r="2" fill="#ECFEFF"/>
+                <path d="M8.5 17c.6-1.5 2-2.2 3.5-2.2s2.9.7 3.5 2.2" stroke="#ECFEFF" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span>Postes</span>
+          </button>
+          <button class="quick-item" onclick="openWhatsAppAdmin()">
+            <div class="quick-icon qi-emerald">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="#16A34A"/>
+                <path d="M8.5 10.5c1 2.4 2.6 4 5 5l1.6-1.6c.3-.3.8-.3 1.1-.1l1.5.9c.4.2.5.7.2 1.1-.8 1.2-2.2 1.8-3.7 1.4-4-1.1-7.2-4.3-8.3-8.3-.4-1.5.2-2.9 1.4-3.7.4-.3.9-.2 1.1.2l.9 1.5c.2.3.2.8-.1 1.1l-1.7 1.5z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span>WhatsApp Admin</span>
+          </button>
+          <button class="quick-item" onclick="openInfoModal('À propos de SGD', 'SGD est une plateforme dédiée à l\'affiliation, aux formations gratuites et aux investissements VIP 1, VIP 2 et Super Gold.')">
+            <div class="quick-icon qi-blue">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="3" width="11" height="18" rx="2" fill="#2563EB"/>
+                <rect x="13" y="8" width="7" height="13" rx="1.5" fill="#60A5FA"/>
+                <rect x="6.5" y="6" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
+                <rect x="10.5" y="6" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
+                <rect x="6.5" y="10.5" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
+                <rect x="10.5" y="10.5" width="2.5" height="2.5" rx="0.5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span>À propos</span>
           </button>
         </div>
       </div>
@@ -2618,6 +2728,13 @@
           </div>
           <span>›</span>
         </div>
+        <div class="list-row" onclick="navigate('resources')">
+          <div class="list-row-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Outils &amp; Formations Gratuits</span>
+          </div>
+          <span>›</span>
+        </div>
         <div class="list-row" onclick="navigate('affiliation')">
           <div class="list-row-left">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
@@ -2636,6 +2753,7 @@
           <div class="list-row-left">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.5"/></svg>
             <span>Super Administrateur SGD</span>
+            <span id="admin-pending-pill" class="admin-badge-count" style="display:none;">0</span>
           </div>
           <span>›</span>
         </div>
@@ -2654,73 +2772,56 @@
       </button>
     </section>
 
-    <!-- DEPOSIT VIEW -->
+    <!-- DEPOSIT VIEW (Validation 100% par l'Administrateur via WhatsApp) -->
     <section id="view-deposit" class="view">
       <div class="top-bar">
         <button class="icon-btn" onclick="navigate('profile')">‹</button>
-        <h1>Dépôt</h1>
+        <h1>Dépôt &amp; Activation VIP</h1>
         <span></span>
       </div>
-      <div id="deposit-channels-step">
-        <div style="padding:14px 16px 2px;font-size:13px;font-weight:700;color:var(--muted);">Choisir la méthode de recharge</div>
-        <div id="deposit-channels-list"></div>
+      <div class="section-card" style="background:var(--accent-soft);border:1px solid #BFDBFE;">
+        <div style="font-size:13px;color:var(--navy);line-height:1.5;">
+          <strong>Validation sécurisée par l'administrateur :</strong><br/>
+          Aucun dépôt ne se crédite automatiquement. Choisissez le montant ou le niveau VIP souhaité puis envoyez votre demande sur le <strong>WhatsApp officiel SGD</strong> pour paiement et activation.
+        </div>
       </div>
-      <div id="deposit-form-step" style="display:none;">
-        <div class="section-card" style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-size:12px;color:var(--muted);">Canal sélectionné</div>
-            <strong id="selected-channel-label" style="color:var(--navy);font-size:15px;">Canal S-X</strong>
-          </div>
-          <button class="btn btn-accent btn-sm" onclick="showDepositChannels()">Changer</button>
+      <div class="section-card">
+        <div class="section-title">Montant ou Pack souhaité (XOF)</div>
+        <div class="amount-grid">
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 2000, this)">2 000</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 5000, this)">5 000</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 10000, this)">10 000 (VIP 1)</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 25000, this)">25 000 (VIP 2)</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 50000, this)">50 000 (Gold)</button>
+          <button class="amount-btn" onclick="selectAmount('deposit-input', 100000, this)">100 000</button>
         </div>
-        <div class="section-card" style="background:var(--accent-soft);border:1px solid #BFDBFE;display:flex;align-items:center;gap:8px;padding:12px 16px;">
-          <span style="width:10px;height:10px;border-radius:50%;background:var(--success);display:inline-block;"></span>
-          <span style="font-size:13px;font-weight:600;color:var(--navy);">Ratio de recharge : 1 XOF = 1 XOF</span>
+        <div class="form-group">
+          <label for="deposit-input">Montant à déposer (XOF)</label>
+          <div class="input-row">
+            <input type="number" id="deposit-input" placeholder="Ex : 10000" min="2000" step="100" />
+          </div>
         </div>
-        <div class="section-card">
-          <div class="section-title">Choisir un montant (XOF)</div>
-          <div class="amount-grid">
-            <button class="amount-btn" onclick="selectAmount('deposit-input', 2000, this)">2 000</button>
-            <button class="amount-btn" onclick="selectAmount('deposit-input', 5000, this)">5 000</button>
-            <button class="amount-btn" onclick="selectAmount('deposit-input', 10000, this)">10 000</button>
-            <button class="amount-btn" onclick="selectAmount('deposit-input', 20000, this)">20 000</button>
-            <button class="amount-btn" onclick="selectAmount('deposit-input', 50000, this)">50 000</button>
-            <button class="amount-btn" onclick="selectAmount('deposit-input', 100000, this)">100 000</button>
+        <div class="form-group">
+          <label for="deposit-method">Votre moyen de paiement Mobile Money</label>
+          <div class="input-row">
+            <select id="deposit-method" style="width:100%;border-right:none;">
+              <option>Flooz (Moov Money)</option>
+              <option>TMoney (Mixx by Yas)</option>
+              <option>Orange Money</option>
+              <option>Wave</option>
+            </select>
           </div>
-          <div class="form-group">
-            <label>Montant de recharge</label>
-            <div class="input-row">
-              <input type="number" id="deposit-input" placeholder="Veuillez entrer le montant de recharge" min="2000" step="100" />
-            </div>
-          </div>
-          <div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px;">
-            Montant minimum : 2 000 XOF · Maximum : 1 000 000 XOF<br/>
-            Le montant de recharge doit être un multiple de 100.
-          </div>
-          <div class="form-group">
-            <label>Moyen de paiement</label>
-            <div class="input-row">
-              <select id="deposit-method" style="width:100%;border-right:none;">
-                <option>Flooz (Moov Money)</option>
-                <option>TMoney (Mixx by Yas)</option>
-                <option>Orange Money</option>
-                <option>Wave</option>
-              </select>
-            </div>
-          </div>
-          <button class="btn btn-primary" onclick="handleDeposit()">Recharger maintenant</button>
         </div>
-        <div class="section-card" onclick="openInfoModal('Comment recharger', '1. Choisissez votre canal (S-X, S-Q, S-F ou S-T).\n2. Saisissez un montant multiple de 100 entre 2 000 et 1 000 000 XOF.\n3. Validez le paiement Mobile Money pour créditer votre compte.')" style="cursor:pointer;">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-            <span style="width:30px;height:30px;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;">▶</span>
-            <div>
-              <div style="font-weight:800;font-size:14px;color:var(--navy);">Comment recharger</div>
-              <div style="font-size:12px;color:var(--muted);">Appuyez pour voir les étapes</div>
-            </div>
-          </div>
-          <div style="background:linear-gradient(145deg,#060E1A,#122640);color:var(--gold);border-radius:12px;padding:20px;text-align:center;font-weight:900;font-size:18px;letter-spacing:1px;">
-            <span id="deposit-tutorial-canal">Canal S-X</span> · Guide
-          </div>
+        <button type="button" class="btn btn-wa" onclick="requestDepositViaWhatsApp()">
+          <span>💬 Envoyer la demande sur WhatsApp</span>
+        </button>
+      </div>
+      <div class="section-card">
+        <div class="section-title">Comment ça fonctionne ?</div>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.6;">
+          1. Sélectionnez votre montant ou pack VIP (VIP 1, VIP 2 ou Super Gold).<br/>
+          2. Appuyez sur <strong>Envoyer la demande sur WhatsApp</strong>.<br/>
+          3. Après réception du paiement, l'administrateur crédite votre solde ou active votre niveau directement sur votre compte.
         </div>
       </div>
     </section>
@@ -2880,6 +2981,34 @@
       </div>
     </section>
 
+    <!-- RESOURCES / OUTILS & FORMATIONS GRATUITS VIEW -->
+    <section id="view-resources" class="view">
+      <div class="top-bar">
+        <button class="icon-btn" onclick="navigate('home')">‹</button>
+        <h1>Outils &amp; Formations</h1>
+        <button class="icon-btn" title="Actualiser" onclick="loadResources()">↻</button>
+      </div>
+
+      <div class="res-hero">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:17px;font-weight:800;">Espace Gratuit Membres SGD</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-top:3px;">Applications utiles, PDF / Ebooks et formations vidéo inclus avec votre compte activé.</div>
+          </div>
+          <span class="aff-bonus-pill" style="margin-bottom:0;">🎁 100% Gratuit</span>
+        </div>
+      </div>
+
+      <div class="admin-tabs" id="res-tabs" style="margin-bottom:14px;">
+        <button type="button" class="admin-tab active" data-restab="all" onclick="setResourceFilter('all')">Tout</button>
+        <button type="button" class="admin-tab" data-restab="app" onclick="setResourceFilter('app')">Applications</button>
+        <button type="button" class="admin-tab" data-restab="pdf" onclick="setResourceFilter('pdf')">PDF &amp; Ebooks</button>
+        <button type="button" class="admin-tab" data-restab="video" onclick="setResourceFilter('video')">Formations Vidéo</button>
+      </div>
+
+      <div id="resources-list"></div>
+    </section>
+
     <!-- SUPER ADMIN VIEW (Accès caché réservé au propriétaire) -->
     <section id="view-admin" class="view">
       <div class="top-bar">
@@ -2888,11 +3017,13 @@
         <button class="icon-btn" title="Actualiser" onclick="loadAdminDashboard()">↻</button>
       </div>
 
+      <div id="admin-live-alert" class="admin-alert-banner" style="display:none;" onclick="switchAdminTab('withdrawals')"></div>
+
       <div class="admin-hero">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <div>
             <div style="font-size:16px;font-weight:800;">Contrôle total SGD</div>
-            <div style="font-size:12px;color:rgba(255,255,255,0.75);">Base clients complète, retraits, codes d'activation &amp; parrainages</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.75);">Base clients complète, retraits, codes d'activation, ressources &amp; WhatsApp</div>
           </div>
           <span class="aff-bonus-pill" style="margin-bottom:0;">🛡 Accès Super Admin</span>
         </div>
@@ -2903,7 +3034,8 @@
         <button type="button" class="admin-tab active" data-admintab="clients" onclick="switchAdminTab('clients')">Clients (BDD)</button>
         <button type="button" class="admin-tab" data-admintab="withdrawals" onclick="switchAdminTab('withdrawals')">Retraits <span id="admin-pending-badge"></span></button>
         <button type="button" class="admin-tab" data-admintab="codes" onclick="switchAdminTab('codes')">Codes d'activation</button>
-        <button type="button" class="admin-tab" data-admintab="referrals" onclick="switchAdminTab('referrals')">Parrainages &amp; PIN</button>
+        <button type="button" class="admin-tab" data-admintab="resources" onclick="switchAdminTab('resources')">Ressources &amp; Formations</button>
+        <button type="button" class="admin-tab" data-admintab="referrals" onclick="switchAdminTab('referrals')">WhatsApp &amp; Parrainages</button>
       </div>
 
       <div id="admin-content"></div>
@@ -3151,19 +3283,187 @@
       return st;
     }
 
+    const DEFAULT_ADMIN_WHATSAPP = '+22891613816';
     let state = loadState();
+    let appSettings = {
+      admin_whatsapp: DEFAULT_ADMIN_WHATSAPP,
+      callmebot_apikey: '',
+    };
     let affTeamCache = [];
+    let resourcesCache = [];
+    let resFilter = 'all';
+    let adminPendingCount = 0;
+    let adminRealtimeChannel = null;
+    let adminPollingTimer = null;
     let adminCache = {
       clients: [],
       withdrawals: [],
       codes: [],
       referrals: [],
+      resources: [],
       tab: 'clients',
       search: '',
       wFilter: 'pending',
       lastGeneratedCode: null,
       loading: false,
     };
+
+    function normalizeWaPhone(phone) {
+      return String(phone || DEFAULT_ADMIN_WHATSAPP).replace(/\D+/g, '');
+    }
+
+    function getAdminWhatsApp() {
+      return (appSettings && appSettings.admin_whatsapp) || DEFAULT_ADMIN_WHATSAPP;
+    }
+
+    function buildWhatsAppUrl(customMessage) {
+      const waDigits = normalizeWaPhone(getAdminWhatsApp());
+      const msg = customMessage || 'Bonjour Administrateur SGD, j\'ai besoin d\'assistance.';
+      return `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function openWhatsAppAdmin(customMessage) {
+      const user = getCurrentUser();
+      const defaultMsg = user
+        ? `Bonjour Admin SGD, je suis ${user.nomComplet || ''} (${user.phone}). Je vous contacte depuis l'application SGD.`
+        : 'Bonjour Admin SGD, je souhaite des informations sur SGD.';
+      window.open(buildWhatsAppUrl(customMessage || defaultMsg), '_blank', 'noopener');
+    }
+
+    async function loadAppSettings() {
+      const sb = getSupabaseClient();
+      if (!sb) return;
+      try {
+        const { data } = await sb.from('app_settings').select('key, value');
+        if (Array.isArray(data)) {
+          data.forEach(row => {
+            if (row && row.key) appSettings[row.key] = row.value || '';
+          });
+          if (!appSettings.admin_whatsapp) appSettings.admin_whatsapp = DEFAULT_ADMIN_WHATSAPP;
+        }
+      } catch (e) {}
+    }
+
+    function notifyAdminCallMeBot(text) {
+      const apiKey = String((appSettings && appSettings.callmebot_apikey) || '').trim();
+      const waDigits = normalizeWaPhone(getAdminWhatsApp());
+      if (!apiKey || !waDigits) return;
+      try {
+        const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent('+' + waDigits)}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(apiKey)}`;
+        fetch(url, { mode: 'no-cors' }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function playAdminAlertChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(1174, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (e) {}
+    }
+
+    function updateAdminAlertBadges(count) {
+      adminPendingCount = Math.max(0, Number(count || 0));
+      const user = getCurrentUser();
+      const show = isUserAdmin(user) && adminPendingCount > 0;
+
+      const pill = document.getElementById('admin-pending-pill');
+      if (pill) {
+        pill.style.display = show ? 'inline-flex' : 'none';
+        pill.textContent = String(adminPendingCount);
+      }
+
+      const tabBadge = document.getElementById('admin-pending-badge');
+      if (tabBadge) {
+        tabBadge.textContent = adminPendingCount > 0 ? `(${adminPendingCount})` : '';
+      }
+
+      const alertHtml = `
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">🔔</span>
+          <div>
+            <strong>${adminPendingCount} demande${adminPendingCount > 1 ? 's' : ''} de retrait en attente</strong><br/>
+            <span style="font-size:12px;opacity:0.9;">Appuyez ici pour ouvrir le Super Admin et confirmer</span>
+          </div>
+        </div>
+        <span style="font-weight:900;font-size:18px;">›</span>
+      `;
+
+      const homeBanner = document.getElementById('admin-home-alert');
+      if (homeBanner) {
+        homeBanner.style.display = show ? 'flex' : 'none';
+        if (show) homeBanner.innerHTML = alertHtml;
+      }
+
+      const adminBanner = document.getElementById('admin-live-alert');
+      if (adminBanner) {
+        adminBanner.style.display = show ? 'flex' : 'none';
+        if (show) {
+          adminBanner.innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:20px;">🔔</span>
+              <div>
+                <strong>${adminPendingCount} retrait${adminPendingCount > 1 ? 's' : ''} à traiter maintenant</strong><br/>
+                <span style="font-size:12px;opacity:0.9;">Appuyez pour afficher la file des retraits</span>
+              </div>
+            </div>
+            <span style="font-weight:900;font-size:18px;">›</span>
+          `;
+        }
+      }
+    }
+
+    async function fetchPendingWithdrawalsCount() {
+      const user = getCurrentUser();
+      const sb = getSupabaseClient();
+      if (!user || !isUserAdmin(user) || !sb) return;
+      try {
+        const { count } = await sb
+          .from('withdrawals')
+          .select('id', { count: 'exact', head: true })
+          .eq('status', 'pending');
+        if (typeof count === 'number') {
+          updateAdminAlertBadges(count);
+        }
+      } catch (e) {}
+    }
+
+    function initAdminRealtime() {
+      const user = getCurrentUser();
+      const sb = getSupabaseClient();
+      if (!user || !isUserAdmin(user) || !sb) return;
+      if (!adminRealtimeChannel && typeof sb.channel === 'function') {
+        try {
+          adminRealtimeChannel = sb
+            .channel('sgd-admin-withdrawals')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'withdrawals' }, payload => {
+              fetchPendingWithdrawalsCount();
+              if (payload && payload.eventType === 'INSERT' && payload.new) {
+                playAdminAlertChime();
+                showToast(`🔔 Nouveau retrait : ${Number(payload.new.amount || 0).toLocaleString('fr-FR')} XOF (${payload.new.client_name || ''})`);
+              }
+              if (state.adminUnlocked && document.getElementById('view-admin')?.classList.contains('active')) {
+                loadAdminDashboard();
+              }
+            })
+            .subscribe();
+        } catch (e) {}
+      }
+      if (!adminPollingTimer) {
+        adminPollingTimer = setInterval(fetchPendingWithdrawalsCount, 30000);
+      }
+    }
 
     function saveState() {
       try {
@@ -3599,6 +3899,11 @@
         state.currentUser = mapClientRow(client);
         state.adminUnlocked = false;
         saveState();
+        loadAppSettings();
+        if (isUserAdmin(state.currentUser)) {
+          fetchPendingWithdrawalsCount();
+          initAdminRealtime();
+        }
         showToast('Connexion réussie !');
         navigate('home');
       } finally {
@@ -3610,7 +3915,13 @@
     function handleLogout() {
       state.currentUser = null;
       state.adminUnlocked = false;
+      adminPendingCount = 0;
+      if (adminPollingTimer) {
+        clearInterval(adminPollingTimer);
+        adminPollingTimer = null;
+      }
       saveState();
+      updateAdminAlertBadges(0);
       navigate('auth');
     }
 
@@ -3636,8 +3947,8 @@
       const floatMsg = document.getElementById('floating-msg-btn');
       if (floatMsg) floatMsg.classList.toggle('show', viewName === 'profile');
 
-      if (viewName === 'deposit') {
-        showDepositChannels();
+      if (viewName === 'resources') {
+        loadResources();
       }
       if (viewName === 'withdraw' && user) {
         const wn = document.getElementById('withdraw-number');
@@ -3696,39 +4007,7 @@
       btn.classList.add('active');
     }
 
-    function renderDepositChannels() {
-      const list = document.getElementById('deposit-channels-list');
-      if (!list) return;
-      list.innerHTML = DEPOSIT_CHANNELS.map(ch => `
-        <button class="channel-card ${state.selectedChannel === ch.code ? 'selected' : ''}" onclick="selectDepositChannel('${ch.code}')">
-          <div class="channel-tile">
-            <strong>${ch.code}</strong>
-            <span>Canal</span>
-          </div>
-          <div style="flex:1;">
-            <div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:6px;">${ch.name}</div>
-            <div style="font-size:12px;color:var(--muted);">Limite de recharge : ${ch.limit}</div>
-          </div>
-          <span style="color:var(--muted);font-size:18px;">›</span>
-        </button>
-      `).join('');
-    }
-
-    function selectDepositChannel(code) {
-      state.selectedChannel = code;
-      document.getElementById('deposit-channels-step').style.display = 'none';
-      document.getElementById('deposit-form-step').style.display = 'block';
-      document.getElementById('selected-channel-label').textContent = `Canal ${code}`;
-      document.getElementById('deposit-tutorial-canal').textContent = `Canal ${code}`;
-    }
-
-    function showDepositChannels() {
-      document.getElementById('deposit-channels-step').style.display = 'block';
-      document.getElementById('deposit-form-step').style.display = 'none';
-      renderDepositChannels();
-    }
-
-    function handleDeposit() {
+    function requestDepositViaWhatsApp() {
       const user = getCurrentUser();
       if (!user) return;
       const amount = parseInt(document.getElementById('deposit-input').value, 10);
@@ -3741,24 +4020,18 @@
         showToast('Montant maximum : 1 000 000 XOF');
         return;
       }
-      if (amount % 100 !== 0) {
-        showToast('Le montant doit être un multiple de 100');
-        return;
-      }
-      user.balance += amount;
-      user.transactions.unshift({
-        id: 'D' + Date.now(),
-        type: 'deposit',
-        label: `Dépôt Canal ${state.selectedChannel} (${method})`,
-        amount,
-        status: 'done',
-        date: formatNow(),
-      });
-      saveState();
-      syncClientToSupabase();
-      document.getElementById('deposit-input').value = '';
-      openModal('Dépôt confirmé', `${amount} XOF ont été crédités via Canal ${state.selectedChannel}.`);
-      navigate('profile');
+      const tier = getUserTier(user);
+      const msg =
+        `Bonjour Administrateur SGD,\n` +
+        `Je souhaite effectuer un dépôt / rechargement sur mon compte :\n` +
+        `• Nom : ${user.nomComplet || '--'}\n` +
+        `• Téléphone : ${user.phone}\n` +
+        `• Niveau actuel : ${tier.name}\n` +
+        `• Montant : ${amount.toLocaleString('fr-FR')} XOF\n` +
+        `• Moyen Mobile Money : ${method}\n` +
+        `Merci de m'indiquer le numéro de paiement et d'activer mon compte après réception.`;
+      openWhatsAppAdmin(msg);
+      showToast('Redirection vers WhatsApp Admin...');
     }
 
     async function handleWithdraw() {
@@ -3825,9 +4098,24 @@
       saveState();
       await syncClientToSupabase();
       document.getElementById('withdraw-input').value = '';
+
+      const waMsg =
+        `🔔 NOUVELLE DEMANDE DE RETRAIT SGD\n` +
+        `• Client : ${user.nomComplet || '--'}\n` +
+        `• Compte : ${user.phone}\n` +
+        `• Montant : ${amount.toLocaleString('fr-FR')} XOF\n` +
+        `• Paiement : ${method}\n` +
+        `• Numéro à payer : ${receiveNumber}\n` +
+        `Merci de valider ce retrait sur l'espace Super Admin SGD.`;
+
+      notifyAdminCallMeBot(waMsg);
+      window._lastWithdrawWaMsg = waMsg;
+      if (isUserAdmin(user)) fetchPendingWithdrawalsCount();
+
       openModal(
         'Demande envoyée',
-        `Votre demande de retrait de ${amount} XOF vers ${method} (${receiveNumber}) a été envoyée à l'administrateur pour confirmation.`
+        `Votre demande de retrait de ${amount.toLocaleString('fr-FR')} XOF vers ${method} (${receiveNumber}) est enregistrée pour l'administrateur.`,
+        `<button type="button" class="btn btn-wa" style="margin-bottom:10px;" onclick="openWhatsAppAdmin(window._lastWithdrawWaMsg)">💬 Notifier l'admin sur WhatsApp</button>`
       );
       renderAll();
     }
@@ -3907,7 +4195,7 @@
       if (detail) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    async function activateInvestmentTier(tierId) {
+    function requestTierViaWhatsApp(tierId) {
       const user = getCurrentUser();
       const tier = TIERS.find(t => t.id === tierId);
       if (!user || !tier) return;
@@ -3918,30 +4206,19 @@
         return;
       }
 
-      if (user.balance < tier.price) {
-        openModal(
-          `Activer ${tier.name} (${tier.price.toLocaleString('fr-FR')} XOF)`,
-          `Solde insuffisant (${user.balance} XOF). Il vous faut ${tier.price.toLocaleString('fr-FR')} XOF pour activer ${tier.name}. Affiliez des membres (+2 500 XOF/filleul) ou effectuez un dépôt.`,
-          `<button class="btn btn-accent" style="margin-bottom:10px;" onclick="closeModal();navigate('deposit');">Faire un dépôt</button>`
-        );
-        return;
-      }
+      const msg =
+        `Bonjour Administrateur SGD,\n` +
+        `Je souhaite passer au niveau d'investissement *${tier.name}* (${tier.price.toLocaleString('fr-FR')} XOF — ${tier.daily.toLocaleString('fr-FR')} XOF/jour) :\n` +
+        `• Nom : ${user.nomComplet || '--'}\n` +
+        `• Téléphone : ${user.phone}\n` +
+        `Merci de m'indiquer la procédure de paiement pour que vous activiez mon niveau ${tier.name}.`;
+      window._lastTierWaMsg = msg;
 
-      user.balance -= tier.price;
-      user.tierId = tier.id;
-      user.ordersDone = 0;
-      user.transactions.unshift({
-        id: 'VIP' + Date.now(),
-        type: 'withdraw',
-        label: `Activation niveau ${tier.name}`,
-        amount: tier.price,
-        status: 'done',
-        date: formatNow(),
-      });
-      saveState();
-      await syncClientToSupabase();
-      renderAll();
-      openInfoModal(`Niveau ${tier.name} activé !`, `Félicitations ! Vous pouvez maintenant gagner ${tier.daily} XOF/jour dans l'onglet Commande.`);
+      openModal(
+        `Demander ${tier.name} (${tier.price.toLocaleString('fr-FR')} XOF)`,
+        `L'activation des niveaux VIP est validée uniquement par l'administrateur SGD après paiement sur WhatsApp (${tier.daily.toLocaleString('fr-FR')} XOF/jour).`,
+        `<button type="button" class="btn btn-wa" style="margin-bottom:10px;" onclick="openWhatsAppAdmin(window._lastTierWaMsg);closeModal();">💬 Demander ${tier.name} sur WhatsApp</button>`
+      );
     }
 
     function renderMember() {
@@ -3954,7 +4231,7 @@
       const hintEl = document.getElementById('member-next-hint');
       if (hintEl) {
         if (current.id === 'actif') {
-          hintEl.textContent = 'Affiliation active (+2 500 XOF) · Choisissez VIP 1, VIP 2 ou Super Gold';
+          hintEl.textContent = 'Affiliation active (+2 500 XOF) · Demandez VIP 1, VIP 2 ou Super Gold via WhatsApp';
         } else if (currentIdx >= 0 && currentIdx < TIERS.length - 1) {
           hintEl.textContent = `Gain actuel : ${current.daily} XOF/jour · Prochain : ${TIERS[currentIdx + 1].name}`;
         } else {
@@ -3969,10 +4246,10 @@
           const isSelected = t.id === state.selectedTier;
           const isPassed = currentIdx >= 0 && i < currentIdx;
           const btnClass = isCurrent ? 'active' : (isPassed ? 'passed' : 'unlock');
-          const btnLabel = isCurrent ? 'Actif' : (isPassed ? 'Acquis' : 'Activer');
+          const btnLabel = isCurrent ? 'Actif' : (isPassed ? 'Acquis' : 'Demander');
           const btnAction = isCurrent
             ? `event.stopPropagation();selectAndInspectTier('${t.id}')`
-            : `event.stopPropagation();activateInvestmentTier('${t.id}')`;
+            : `event.stopPropagation();requestTierViaWhatsApp('${t.id}')`;
 
           return `
             <div class="tier-card ${isCurrent ? 'is-current' : ''} ${isSelected ? 'selected' : ''}" onclick="selectAndInspectTier('${t.id}')">
@@ -4013,6 +4290,76 @@
             <tr><td>${sel.name}</td><td>${sel.price.toLocaleString('fr-FR')} XOF</td><td>${sel.quota}</td><td><strong>${sel.daily.toLocaleString('fr-FR')} XOF</strong></td></tr>
           </tbody>
         </table>`;
+    }
+
+    async function loadResources() {
+      const sb = getSupabaseClient();
+      const listEl = document.getElementById('resources-list');
+      if (!sb) {
+        renderResources();
+        return;
+      }
+      if (listEl && !resourcesCache.length) {
+        listEl.innerHTML = `<div class="section-card" style="text-align:center;color:var(--muted);padding:24px;">Chargement des outils &amp; formations...</div>`;
+      }
+      try {
+        const { data } = await sb
+          .from('resources')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (Array.isArray(data)) resourcesCache = data;
+      } catch (e) {}
+      renderResources();
+    }
+
+    function setResourceFilter(cat) {
+      resFilter = cat;
+      document.querySelectorAll('#res-tabs .admin-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.restab === cat);
+      });
+      renderResources();
+    }
+
+    function renderResources() {
+      const listEl = document.getElementById('resources-list');
+      if (!listEl) return;
+      const items = resourcesCache.filter(r => resFilter === 'all' || r.category === resFilter);
+      if (!items.length) {
+        listEl.innerHTML = `
+          <div class="section-card" style="text-align:center;padding:24px;">
+            <div style="font-size:28px;margin-bottom:8px;">📚</div>
+            <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px;">Aucune ressource disponible ici pour l'instant</div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.5;">
+              Les applications gratuites, PDF / ebooks et formations vidéo ajoutés par l'administrateur apparaîtront ici automatiquement.
+            </div>
+          </div>`;
+        return;
+      }
+
+      const metaMap = {
+        app:   { icon: '📱', label: 'Application', bg: '#EFF6FF', color: '#1D4ED8', cta: 'Télécharger' },
+        pdf:   { icon: '📄', label: 'PDF / Ebook', bg: '#FEF3C7', color: '#B45309', cta: 'Ouvrir / PDF' },
+        video: { icon: '🎬', label: 'Formation Vidéo', bg: '#ECFDF5', color: '#047857', cta: 'Regarder' },
+      };
+
+      listEl.innerHTML = items.map(r => {
+        const m = metaMap[r.category] || metaMap.pdf;
+        return `
+          <div class="res-card">
+            <div class="res-icon" style="background:${m.bg};color:${m.color};">${m.icon}</div>
+            <div class="res-meta">
+              <div class="res-title">${escHtml(r.title)}</div>
+              ${r.description ? `<div class="res-desc">${escHtml(r.description)}</div>` : ''}
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                <span class="res-tag" style="background:${m.bg};color:${m.color};">${m.label}</span>
+                ${r.file_size ? `<span class="res-tag">${escHtml(r.file_size)}</span>` : ''}
+              </div>
+              <div style="margin-top:10px;">
+                <a href="${escHtml(r.file_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="display:inline-flex;width:auto;padding:8px 14px;text-decoration:none;">⬇ ${m.cta}</a>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function togglePositionBenefits(id) {
@@ -4209,7 +4556,7 @@
 
     function switchAdminTab(tab) {
       adminCache.tab = tab;
-      document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.admintab === tab));
+      document.querySelectorAll('#admin-tabs .admin-tab').forEach(b => b.classList.toggle('active', b.dataset.admintab === tab));
       renderAdminPanel();
     }
 
@@ -4221,16 +4568,20 @@
       renderAdminPanel();
 
       try {
-        const [cRes, wRes, codeRes, rRes] = await Promise.all([
+        const [cRes, wRes, codeRes, rRes, resRes] = await Promise.all([
           sb.from('clients').select('*').order('created_at', { ascending: false }),
           sb.from('withdrawals').select('*').order('created_at', { ascending: false }),
           sb.from('activation_codes').select('*').order('created_at', { ascending: false }),
           sb.from('referrals').select('*').order('created_at', { ascending: false }),
+          sb.from('resources').select('*').order('created_at', { ascending: false }),
+          loadAppSettings(),
         ]);
         adminCache.clients = cRes.data || [];
         adminCache.withdrawals = wRes.data || [];
         adminCache.codes = codeRes.data || [];
         adminCache.referrals = rRes.data || [];
+        adminCache.resources = resRes.data || [];
+        resourcesCache = adminCache.resources;
       } catch (e) {
         showToast('Erreur de chargement base admin');
       } finally {
@@ -4242,7 +4593,6 @@
     function renderAdminPanel() {
       const kpiEl = document.getElementById('admin-kpi-grid');
       const contentEl = document.getElementById('admin-content');
-      const pendingBadge = document.getElementById('admin-pending-badge');
       if (!kpiEl || !contentEl) return;
 
       const totalClients = adminCache.clients.length;
@@ -4250,9 +4600,7 @@
       const pendingWithdrawals = adminCache.withdrawals.filter(w => w.status === 'pending').length;
       const freeCodes = adminCache.codes.filter(c => !c.is_used).length;
 
-      if (pendingBadge) {
-        pendingBadge.textContent = pendingWithdrawals > 0 ? `(${pendingWithdrawals})` : '';
-      }
+      updateAdminAlertBadges(pendingWithdrawals);
 
       kpiEl.innerHTML = `
         <div class="admin-kpi"><div class="val">${totalClients}</div><div class="lbl">Clients inscrits</div></div>
@@ -4363,7 +4711,7 @@
                   <div style="font-size:16px;font-weight:900;color:var(--navy);">${Number(w.amount || 0).toLocaleString('fr-FR')} XOF</div>
                   <div style="font-size:13px;font-weight:700;color:var(--navy);">${escHtml(w.client_name)} (${escHtml(w.client_phone)})</div>
                 </div>
-                <span class="status-badge ${w.status === 'confirmed' ? 'done' : (w.status === 'rejected' ? 'pending' : 'pending')}">${w.status === 'confirmed' ? 'CONFIRMÉ' : (w.status === 'rejected' ? 'REFUSÉ' : 'EN ATTENTE')}</span>
+                <span class="status-badge ${w.status === 'confirmed' ? 'done' : 'pending'}">${w.status === 'confirmed' ? 'CONFIRMÉ' : (w.status === 'rejected' ? 'REFUSÉ' : 'EN ATTENTE')}</span>
               </div>
               <div class="admin-kv-grid">
                 <div class="admin-kv">
@@ -4429,9 +4777,88 @@
             </div>
           `).join('')}
         `;
-      } else {
-        // Tab: referrals & PIN
+      } else if (adminCache.tab === 'resources') {
+        const catLabels = { app: '📱 Application', pdf: '📄 PDF / Ebook', video: '🎬 Formation Vidéo' };
         contentEl.innerHTML = `
+          <div class="section-card">
+            <div class="section-title">Ajouter un outil ou une formation gratuite</div>
+            <div class="form-group">
+              <label for="admin-res-title">Titre</label>
+              <div class="input-row">
+                <input type="text" id="admin-res-title" placeholder="Ex : Guide du commerce mobile / App SGD APK" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="admin-res-category">Catégorie</label>
+              <div class="input-row">
+                <select id="admin-res-category" style="width:100%;border-right:none;">
+                  <option value="app">Application gratuite (APK / Outil)</option>
+                  <option value="pdf">PDF / Ebook / Livre</option>
+                  <option value="video">Formation Vidéo</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="admin-res-desc">Description courte</label>
+              <div class="input-row">
+                <input type="text" id="admin-res-desc" placeholder="Ex : Tutoriel complet pour débuter" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="admin-res-file">Uploader un fichier (APK, PDF, ZIP, Vidéo...)</label>
+              <div class="input-row" style="padding:8px 12px;">
+                <input type="file" id="admin-res-file" style="width:100%;font-size:13px;" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="admin-res-url">OU coller un lien direct (YouTube, Drive, Mega, etc.)</label>
+              <div class="input-row">
+                <input type="url" id="admin-res-url" placeholder="https://..." />
+              </div>
+            </div>
+            <button type="button" id="btn-admin-add-res" class="btn btn-primary" onclick="adminUploadAndAddResource()">Publier la ressource gratuite</button>
+          </div>
+          ${adminCache.resources.length ? adminCache.resources.map(r => `
+            <div class="admin-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                <div>
+                  <div style="font-size:15px;font-weight:800;color:var(--navy);">${escHtml(r.title)}</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px;">${catLabels[r.category] || r.category}${r.file_size ? ' · ' + escHtml(r.file_size) : ''}</div>
+                  ${r.description ? `<div style="font-size:12.5px;color:var(--navy);margin-top:4px;">${escHtml(r.description)}</div>` : ''}
+                </div>
+              </div>
+              <div class="admin-actions-row">
+                <a href="${escHtml(r.file_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="text-decoration:none;">Ouvrir le lien</a>
+                <button type="button" class="btn btn-danger btn-sm" onclick="adminDeleteResource('${r.id}')">Supprimer</button>
+              </div>
+            </div>
+          `).join('') : '<div class="section-card" style="text-align:center;color:var(--muted);">Aucune ressource publiée pour le moment.</div>'}
+        `;
+      } else {
+        // Tab: WhatsApp & Parrainages
+        contentEl.innerHTML = `
+          <div class="section-card">
+            <div class="section-title">Configuration WhatsApp Admin</div>
+            <div class="form-group">
+              <label for="admin-wa-number">Numéro WhatsApp officiel (avec indicatif, sans espace)</label>
+              <div class="input-row">
+                <input type="tel" id="admin-wa-number" value="${escHtml(getAdminWhatsApp())}" placeholder="+22891613816" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="admin-callmebot-key">Clé API CallMeBot (optionnel — alertes auto sur votre WhatsApp)</label>
+              <div class="input-row">
+                <input type="text" id="admin-callmebot-key" value="${escHtml((appSettings && appSettings.callmebot_apikey) || '')}" placeholder="Ex : 1234567" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-wa" style="margin-bottom:10px;" onclick="adminSaveWhatsAppSettings()">Enregistrer la config WhatsApp</button>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.5;">
+              <strong style="color:var(--navy);">Activer les alertes WhatsApp automatiques gratuites (CallMeBot) :</strong><br/>
+              1. Ajoutez <strong>+34 644 71 81 99</strong> dans vos contacts.<br/>
+              2. Envoyez-lui sur WhatsApp : <code>I allow callmebot to send me messages</code>.<br/>
+              3. Copiez la clé <em>apikey</em> reçue ci-dessus puis enregistrez : chaque demande de retrait vous enverra un message WhatsApp automatiquement !
+            </div>
+          </div>
           <div class="section-card">
             <div class="section-title">Sécurité Super Admin</div>
             <div class="form-group" style="margin-bottom:10px;">
@@ -4456,6 +4883,93 @@
           </div>
         `;
       }
+    }
+
+    async function adminUploadAndAddResource() {
+      const sb = getSupabaseClient();
+      if (!sb) return;
+      const title = (document.getElementById('admin-res-title')?.value || '').trim();
+      const category = document.getElementById('admin-res-category')?.value || 'app';
+      const description = (document.getElementById('admin-res-desc')?.value || '').trim();
+      const fileInput = document.getElementById('admin-res-file');
+      let fileUrl = (document.getElementById('admin-res-url')?.value || '').trim();
+      let fileSize = '';
+
+      if (!title) {
+        showToast('Veuillez saisir un titre.');
+        return;
+      }
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+      if (!file && !fileUrl) {
+        showToast('Choisissez un fichier à uploader ou entrez un lien URL.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-admin-add-res');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = file ? 'Upload en cours...' : 'Publication...';
+      }
+
+      try {
+        if (file) {
+          const mb = file.size / (1024 * 1024);
+          fileSize = mb >= 1 ? mb.toFixed(1) + ' Mo' : Math.max(1, Math.round(file.size / 1024)) + ' Ko';
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
+          const path = `${category}/${Date.now()}_${safeName}`;
+          const { error: upErr } = await sb.storage.from('sgd-resources').upload(path, file, { upsert: true });
+          if (upErr) {
+            showToast('Erreur upload fichier : vérifiez le bucket sgd-resources');
+            return;
+          }
+          const { data: pub } = sb.storage.from('sgd-resources').getPublicUrl(path);
+          fileUrl = pub && pub.publicUrl ? pub.publicUrl : fileUrl;
+        }
+
+        const { error: insErr } = await sb.from('resources').insert([{
+          title,
+          category,
+          description: description || null,
+          file_url: fileUrl,
+          file_size: fileSize || null,
+        }]);
+        if (insErr) {
+          showToast('Erreur enregistrement ressource');
+          return;
+        }
+        showToast('Ressource ajoutée !');
+        await loadAdminDashboard();
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Publier la ressource gratuite';
+        }
+      }
+    }
+
+    async function adminDeleteResource(id) {
+      const sb = getSupabaseClient();
+      if (!sb || !id) return;
+      await sb.from('resources').delete().eq('id', id);
+      showToast('Ressource supprimée');
+      await loadAdminDashboard();
+    }
+
+    async function adminSaveWhatsAppSettings() {
+      const sb = getSupabaseClient();
+      const waNum = (document.getElementById('admin-wa-number')?.value || '').trim();
+      const cmKey = (document.getElementById('admin-callmebot-key')?.value || '').trim();
+      if (!sb || normalizeWaPhone(waNum).length < 6) {
+        showToast('Numéro WhatsApp invalide.');
+        return;
+      }
+      await sb.from('app_settings').upsert([
+        { key: 'admin_whatsapp', value: waNum, updated_at: new Date().toISOString() },
+        { key: 'callmebot_apikey', value: cmKey, updated_at: new Date().toISOString() },
+      ]);
+      appSettings.admin_whatsapp = waNum;
+      appSettings.callmebot_apikey = cmKey;
+      showToast('Configuration WhatsApp enregistrée !');
     }
 
     async function generateActivationCode() {
@@ -4707,16 +5221,20 @@
 
       const adminRow = document.getElementById('admin-entry-row');
       if (adminRow) adminRow.style.display = isUserAdmin(user) ? 'flex' : 'none';
+      if (isUserAdmin(user)) {
+        updateAdminAlertBadges(adminPendingCount);
+      }
 
-      renderDepositChannels();
       renderPositions();
       renderMember();
       renderHistory();
       renderAffiliation();
+      renderResources();
     }
 
     async function bootApp() {
       applyUrlReferralParam();
+      await loadAppSettings();
       const savedUser = getCurrentUser();
       if (!savedUser) {
         navigate('auth');
@@ -4739,6 +5257,10 @@
           state.currentUser = mapClientRow(fresh);
           saveState();
         } catch (e) {}
+      }
+      if (isUserAdmin(state.currentUser)) {
+        fetchPendingWithdrawalsCount();
+        initAdminRealtime();
       }
       navigate('home');
     }

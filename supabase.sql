@@ -1,7 +1,6 @@
 -- ============================================================================
 -- SGD App — Script SQL Supabase complet et idempotent
 -- Exécutez ce script dans : Supabase Dashboard -> SQL Editor -> New Query
--- (Conserve les comptes existants et ajoute Super Admin, Parrainage & Retraits)
 -- ============================================================================
 
 -- 1. Table des codes d'activation (usage unique strict)
@@ -28,7 +27,6 @@ CREATE TABLE IF NOT EXISTS public.clients (
   is_active boolean NOT NULL DEFAULT true,
   created_at timestamptz NOT NULL DEFAULT now(),
 
-  -- Colonnes de suivi de l'application SGD
   ref text,
   invite_code text,
   referred_by_code text,
@@ -57,7 +55,6 @@ ALTER TABLE public.clients ADD COLUMN IF NOT EXISTS referral_earnings integer NO
 ALTER TABLE public.clients ADD COLUMN IF NOT EXISTS is_admin boolean NOT NULL DEFAULT false;
 ALTER TABLE public.clients ADD COLUMN IF NOT EXISTS admin_pin text NOT NULL DEFAULT '2026';
 
--- Marquer le compte propriétaire comme Super Administrateur
 UPDATE public.clients
 SET is_admin = true
 WHERE telephone = '+22891613816';
@@ -90,18 +87,65 @@ CREATE TABLE IF NOT EXISTS public.withdrawals (
   processed_at timestamptz
 );
 
--- 5. Désactivation du RLS pour accès direct depuis l'application et le Super Admin
+-- 5. Table des ressources gratuites (Applications, PDF/Ebooks, Formations vidéo)
+CREATE TABLE IF NOT EXISTS public.resources (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  title text NOT NULL,
+  category text NOT NULL DEFAULT 'app',
+  description text,
+  file_url text NOT NULL,
+  file_size text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 6. Table des paramètres de la plateforme (Numéro WhatsApp Admin, clé CallMeBot)
+CREATE TABLE IF NOT EXISTS public.app_settings (
+  key text PRIMARY KEY,
+  value text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+INSERT INTO public.app_settings (key, value)
+VALUES
+  ('admin_whatsapp', '+22891613816'),
+  ('callmebot_apikey', '')
+ON CONFLICT (key) DO NOTHING;
+
+-- 7. Désactivation du RLS et permissions d'accès direct
 ALTER TABLE public.activation_codes DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.clients DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.referrals DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.withdrawals DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.resources DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.app_settings DISABLE ROW LEVEL SECURITY;
 
 GRANT ALL ON TABLE public.activation_codes TO anon, authenticated;
 GRANT ALL ON TABLE public.clients TO anon, authenticated;
 GRANT ALL ON TABLE public.referrals TO anon, authenticated;
 GRANT ALL ON TABLE public.withdrawals TO anon, authenticated;
+GRANT ALL ON TABLE public.resources TO anon, authenticated;
+GRANT ALL ON TABLE public.app_settings TO anon, authenticated;
 
--- 6. Index utiles pour des requêtes rapides
+-- 8. Bucket Storage public pour uploader les applications (APK), PDF et vidéos
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('sgd-resources', 'sgd-resources', true)
+ON CONFLICT (id) DO NOTHING;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'objects' AND policyname = 'sgd_resources_public_all'
+  ) THEN
+    CREATE POLICY sgd_resources_public_all
+      ON storage.objects
+      FOR ALL
+      TO anon, authenticated
+      USING (bucket_id = 'sgd-resources')
+      WITH CHECK (bucket_id = 'sgd-resources');
+  END IF;
+END $$;
+
+-- 9. Index utiles
 CREATE INDEX IF NOT EXISTS idx_activation_codes_code ON public.activation_codes (code);
 CREATE INDEX IF NOT EXISTS idx_clients_telephone ON public.clients (telephone);
 CREATE INDEX IF NOT EXISTS idx_clients_invite_code ON public.clients (invite_code);
@@ -109,8 +153,9 @@ CREATE INDEX IF NOT EXISTS idx_clients_referred_by_code ON public.clients (refer
 CREATE INDEX IF NOT EXISTS idx_referrals_sponsor_id ON public.referrals (sponsor_id);
 CREATE INDEX IF NOT EXISTS idx_withdrawals_status ON public.withdrawals (status);
 CREATE INDEX IF NOT EXISTS idx_withdrawals_client_id ON public.withdrawals (client_id);
+CREATE INDEX IF NOT EXISTS idx_resources_category ON public.resources (category);
 
--- 7. Codes d'activation initiaux
+-- 10. Codes d'activation initiaux
 INSERT INTO public.activation_codes (code)
 VALUES
   ('SGD2026'),
